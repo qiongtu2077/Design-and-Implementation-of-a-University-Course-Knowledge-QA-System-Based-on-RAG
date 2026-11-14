@@ -11,7 +11,7 @@ def client(tmp_path, monkeypatch):
     """使用临时数据库与明确的测试模型替身，不依赖网络服务。"""
     monkeypatch.setattr(settings, "data_dir", tmp_path)
     monkeypatch.setattr(ModelService, "embed", lambda self, texts: [[1.0] + [0.0] * (settings.vector_size - 1) for text in texts])
-    monkeypatch.setattr(ModelService, "generate", lambda self, question, evidence, direct=False: (GeneratedAnswer(answer=f"{evidence[0]['text']} [1]", citations=[1], status="answered"), 20, [{"role": "user", "content": question}]))
+    monkeypatch.setattr(ModelService, "generate", lambda self, question, evidence, direct=False, model=None: (GeneratedAnswer(answer=f"{evidence[0]['text']} [1]", citations=[1], status="answered"), 20, [{"role": "user", "content": question}]))
     with TestClient(app) as test_client:
         yield test_client
 

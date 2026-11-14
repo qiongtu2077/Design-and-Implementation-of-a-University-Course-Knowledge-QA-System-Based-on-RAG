@@ -13,13 +13,13 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Requ
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from .auth import current_user, teacher, owned_course, hash_password, verify_password
-from .config import ROOT, settings
+from .config import ROOT, settings, save_model_settings
 from .db import connect, dumps, initialize, now, uid
 from .evaluation import demo_dataset, run_experiment, validate_dataset
 from .models import ModelService
 from .qa import answer_question
 from .retrieval import KnowledgeService
-from .schemas import CourseInput, ExperimentInput, FeedbackInput, Login, QuestionInput, Registration, ReviewInput
+from .schemas import CourseInput, ExperimentInput, FeedbackInput, Login, ModelSettingsInput, QuestionInput, Registration, ReviewInput
 
 
 @asynccontextmanager
@@ -348,6 +348,7 @@ def export_experiment(experiment_id: str, format: str = "json", user=Depends(tea
     return Response("\ufeff" + output.getvalue(), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="scores-{experiment_id}.csv"'})
 
 
+# -------------------- 服务状态与模型控制 -------------------- #
 @app.get("/api/health")
 def health():
     """提供启动脚本与部署探针的轻量存活状态。"""
@@ -359,15 +360,33 @@ def system_status(user=Depends(current_user), service=Depends(knowledge)):
     """显示真实模型服务、配置及模型安装状态。"""
     try:
         installed = service.models.status()
+        chat_models = service.models.chat_models(installed)
         running = service.models.running()
         names = [item["name"] for item in installed]
         ready = all(name in names or name + ":latest" in names for name in (settings.chat_model, settings.embed_model))
         error = "" if ready else "所需模型未安装，请运行 scripts/Setup.ps1"
     except httpx.HTTPError as exception:
-        ready, names, running, error = False, [], [], f"Ollama 服务不可用：{exception}"
+        ready, names, chat_models, running, error = False, [], [], [], f"Ollama 服务不可用：{exception}"
     return dict(ready=ready, error=error, installed=names, running=running, gpu_active=bool(running) and all(item["gpu_percent"] == 100 for item in running), chat_model=settings.chat_model, embedding_model=settings.embed_model,
                 vector_database="Qdrant Local", business_database="SQLite", chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap,
-                context_budget=settings.context_budget, min_similarity=settings.min_similarity)
+                context_budget=settings.context_budget, min_similarity=settings.min_similarity, chat_models=chat_models, keep_alive=settings.keep_alive)
+
+
+@app.patch("/api/system/model")
+def update_model_settings(body: ModelSettingsInput, user=Depends(teacher), service=Depends(knowledge)):
+    """切换已安装的回答模型和驻留时间，写入本地配置并立即生效。"""
+    names = service.models.chat_models(service.models.status())
+    if body.chat_model not in names:
+        raise HTTPException(422, "请选择 Ollama 中已安装且支持回答生成的模型")
+    save_model_settings(body.chat_model, body.keep_alive)
+    return system_status(user, service)
+
+
+@app.post("/api/system/release")
+def release_models(user=Depends(teacher), service=Depends(knowledge)):
+    """立即卸载本系统的驻留模型，保留资料、索引与嵌入缓存。"""
+    released = service.models.release()
+    return dict(released=released, system=system_status(user, service))
 
 
 # -------------------- 构建产物服务 -------------------- #

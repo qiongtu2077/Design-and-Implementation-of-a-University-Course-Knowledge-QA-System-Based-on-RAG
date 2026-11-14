@@ -18,6 +18,8 @@ export function useWorkspace() {
     experiments: [],
     experimentId: "",
     system: {},
+    modelForm: { chat_model: "", keep_alive: "30s" },
+    systemBusy: "",
     question: "",
     answer: null,
     asking: false,
@@ -135,10 +137,7 @@ export function useWorkspace() {
   async function initialize() {
     try {
       s.user = await api("/auth/me");
-      [s.courses, s.system] = await Promise.all([
-        api("/courses"),
-        api("/system"),
-      ]);
+      [s.courses] = await Promise.all([api("/courses"), refreshSystem(true)]);
       const saved = sessionStorage.getItem("ragqa-course");
       await selectCourse(
         s.courses.some((item) => item.id === saved)
@@ -195,10 +194,58 @@ export function useWorkspace() {
     s.search = "";
     s.error = "";
     try {
-      if (tab === "settings") s.system = await api("/system");
+      if (tab === "settings") await refreshSystem(true);
       else await loadCourse();
     } catch (error) {
       fail(error);
+    }
+  }
+
+  // -------------------- 模型与资源控制 -------------------- //
+  /** 刷新实际驻留状态，只有进入页面时同步设置表单。 */
+  async function refreshSystem(syncForm = false) {
+    s.system = await api("/system");
+    if (syncForm) {
+      s.modelForm = {
+        chat_model: s.system.chat_model,
+        keep_alive: s.system.keep_alive,
+      };
+    }
+  }
+
+  /** 保存回答模型与驻留时间，新的请求立即使用该配置。 */
+  async function saveModelSettings() {
+    s.systemBusy = "save";
+    s.error = "";
+    try {
+      s.system = await api("/system/model", {
+        method: "PATCH",
+        body: JSON.stringify(s.modelForm),
+      });
+      notify(`已保存：${s.system.chat_model}，空闲驻留 ${s.system.keep_alive}`);
+    } catch (error) {
+      fail(error);
+    } finally {
+      s.systemBusy = "";
+    }
+  }
+
+  /** 卸载本系统驻留模型并显示 Ollama 返回的实际释放结果。 */
+  async function releaseModels() {
+    s.systemBusy = "release";
+    s.error = "";
+    try {
+      const result = await api("/system/release", { method: "POST" });
+      s.system = result.system;
+      notify(
+        result.released.length
+          ? "模型已释放，下次提问时自动加载"
+          : "当前没有需要释放的模型",
+      );
+    } catch (error) {
+      fail(error);
+    } finally {
+      s.systemBusy = "";
     }
   }
 
@@ -223,7 +270,7 @@ export function useWorkspace() {
       });
       s.feedbackComment = "";
       await loadCourse();
-      s.system = await api("/system");
+      await refreshSystem();
     } catch (error) {
       fail(error);
     } finally {
@@ -437,19 +484,21 @@ export function useWorkspace() {
     if (s.token) await initialize();
     else s.ready = true;
     timer = setInterval(async () => {
-      if (!s.user || !s.courseId) return;
-      if (
-        s.documents.some((item) =>
-          ["queued", "processing"].includes(item.status),
-        ) ||
-        s.experiments.some((item) => item.status === "running")
-      ) {
-        try {
+      if (!s.user) return;
+      try {
+        if (s.tab === "settings" && !s.systemBusy) await refreshSystem();
+        if (
+          s.courseId &&
+          (s.documents.some((item) =>
+            ["queued", "processing"].includes(item.status),
+          ) ||
+            s.experiments.some((item) => item.status === "running"))
+        ) {
           await loadCourse();
           s.courses = await api("/courses");
-        } catch (error) {
-          fail(error);
         }
+      } catch (error) {
+        fail(error);
       }
     }, 4000);
   });
@@ -471,6 +520,9 @@ export function useWorkspace() {
     signIn,
     signOut,
     navigate,
+    refreshSystem,
+    saveModelSettings,
+    releaseModels,
     ask,
     openHistory,
     createCourse,

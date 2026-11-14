@@ -1977,6 +1977,61 @@ td .file-name {
   line-height: 1.8;
   color: #92a581;
 }
+/* -------------------- 模型选择、驻留与资源释放 -------------------- */
+.model-controls {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.model-controls-heading,
+.model-release-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.model-controls-heading h3 {
+  color: var(--green-dark);
+}
+.model-controls-heading p,
+.model-settings-help,
+.model-release-row p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.model-controls-heading p {
+  margin-top: 7px;
+}
+.model-settings-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 24px 0 12px;
+}
+.model-settings-form label {
+  flex: 1 1 180px;
+  min-width: 0;
+  color: var(--green-dark);
+}
+.model-settings-form select {
+  width: 100%;
+  min-width: 0;
+}
+.model-release-row {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.model-release-row p {
+  flex: 1 1 220px;
+}
+.model-expiry {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+}
 .system-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

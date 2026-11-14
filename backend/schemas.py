@@ -1,6 +1,13 @@
 """API 请求与实验标注格式。"""
 from typing import Literal
 from pydantic import BaseModel, Field, model_validator
+from .config import KeepAlive
+
+
+class ModelSettingsInput(BaseModel):
+    """教师选择已安装的回答模型和空闲驻留时间。"""
+    chat_model: str = Field(min_length=1, max_length=200)
+    keep_alive: KeepAlive
 
 
 class Login(BaseModel):

@@ -34,6 +34,8 @@ def validate_dataset(dataset, course_id):
 
 def run_experiment(knowledge, experiment_id, course_id, dataset, split, generate_answers):
     """在固定版本上记录逐题排名、Hit@5、MRR、耗时与可选生成结果。"""
+    # 一次实验固定回答模型，页面切换只影响之后创建的问答与实验。
+    chat_model = settings.chat_model
     try:
         samples = [sample for sample in dataset.samples if sample.split == split]
         if not samples:
@@ -42,7 +44,7 @@ def run_experiment(knowledge, experiment_id, course_id, dataset, split, generate
         corpus = sorted({(chunk["document_id"], chunk["document_name"], chunk["version"], chunk["sha256"]) for chunk in snapshots["structure"]})
         result = dict(dataset=dataset.name, provenance=dataset.provenance, split=split, count=len(samples),
                       dataset_sha256=hashlib.sha256(dataset.model_dump_json().encode()).hexdigest(), corpus=corpus,
-                      config=dict(embedding_model=settings.embed_model, chat_model=settings.chat_model, chunk_size=settings.chunk_size,
+                      config=dict(embedding_model=settings.embed_model, chat_model=chat_model, chunk_size=settings.chunk_size,
                                   chunk_overlap=settings.chunk_overlap, context_budget=settings.context_budget, top_k=5, rrf_k=60, seed=42, temperature=0),
                       timing="retrieval_ms 包含分词/查询嵌入/向量查询/融合；使用预计算的同题查询向量时加回其实际生成耗时；不包含回答生成。", groups=[], generation_enabled=generate_answers)
         # 同题共用查询向量控制变量；每个向量检索方案都计入同一次嵌入成本。
@@ -52,7 +54,7 @@ def run_experiment(knowledge, experiment_id, course_id, dataset, split, generate
             vectors[sample.id] = knowledge.models.embed([sample.question])[0]
             embed_ms[sample.id] = (time.perf_counter() - started) * 1000
         result["config"].update(embedding_digest=knowledge.models.embedding_digest,
-                                 chat_digest=knowledge.models.model_digests.get(settings.chat_model, ""),
+                                 chat_digest=knowledge.models.model_digests.get(chat_model, ""),
                                  answer_contract="supported-claims-v1", num_ctx=8192, num_predict=700)
         for key, label, strategy, mode in GROUPS:
             rows = []
@@ -73,7 +75,7 @@ def run_experiment(knowledge, experiment_id, course_id, dataset, split, generate
                         used += len(text)
                     started = time.perf_counter()
                     if evidence and (mode == "bm25" or max(hit["semantic_score"] for hit in evidence) >= settings.min_similarity):
-                        generated, tokens, messages = knowledge.models.generate(sample.question, evidence)
+                        generated, tokens, messages = knowledge.models.generate(sample.question, evidence, model=chat_model)
                         answer, citations, refused = validate_citations(generated, evidence)
                     else:
                         answer, citations, refused, tokens, messages = REFUSAL, [], True, 0, []
@@ -93,7 +95,7 @@ def run_experiment(knowledge, experiment_id, course_id, dataset, split, generate
             direct = []
             for sample in samples:
                 started = time.perf_counter()
-                generated, tokens, messages = knowledge.models.generate(sample.question, [], direct=True)
+                generated, tokens, messages = knowledge.models.generate(sample.question, [], direct=True, model=chat_model)
                 direct.append(dict(sample=sample.model_dump(), answer=generated.answer, refused=None, tokens=tokens, messages=messages,
                                    generation_ms=round((time.perf_counter() - started) * 1000, 2), human_correctness=None, human_citation_support=None, human_notes=""))
             result["direct_baseline"] = direct

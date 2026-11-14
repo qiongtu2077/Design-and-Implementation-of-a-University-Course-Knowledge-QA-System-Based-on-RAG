@@ -43,10 +43,14 @@ const {
   visibleDocuments,
   suggestions,
   notify,
+  fail,
   selectCourse,
   signIn,
   signOut,
   navigate,
+  refreshSystem,
+  saveModelSettings,
+  releaseModels,
   ask,
   openHistory,
   createCourse,
@@ -1111,6 +1115,99 @@ function rate(value) {
             >
           </div>
           <p v-if="s.system.error" class="inline-error">{{ s.system.error }}</p>
+          <section
+            v-if="s.user.role === 'teacher'"
+            class="panel model-controls"
+          >
+            <div class="model-controls-heading">
+              <div>
+                <h3>模型控制</h3>
+                <p>切换回答模型，设置空闲时间，按需释放内存与显存。</p>
+              </div>
+              <button
+                type="button"
+                class="secondary small"
+                :disabled="!!s.systemBusy"
+                @click="refreshSystem().catch(fail)"
+              >
+                <RefreshCw :size="14" />刷新状态
+              </button>
+            </div>
+            <form
+              class="model-settings-form"
+              @submit.prevent="saveModelSettings"
+            >
+              <label for="chat-model"
+                >回答模型
+                <select
+                  id="chat-model"
+                  v-model="s.modelForm.chat_model"
+                  :disabled="!!s.systemBusy || !s.system.chat_models?.length"
+                >
+                  <option
+                    v-for="name in s.system.chat_models"
+                    :key="name"
+                    :value="name"
+                  >
+                    {{ name }}
+                  </option>
+                </select>
+              </label>
+              <label for="keep-alive"
+                >空闲驻留时间
+                <select
+                  id="keep-alive"
+                  v-model="s.modelForm.keep_alive"
+                  :disabled="!!s.systemBusy"
+                >
+                  <option value="30s">30 秒</option>
+                  <option value="1m">1 分钟</option>
+                  <option value="5m">5 分钟</option>
+                  <option value="10m">10 分钟</option>
+                </select>
+              </label>
+              <button
+                class="primary"
+                type="submit"
+                :disabled="
+                  !!s.systemBusy ||
+                  !s.system.chat_models?.includes(s.modelForm.chat_model)
+                "
+              >
+                <LoaderCircle
+                  v-if="s.systemBusy === 'save'"
+                  :size="16"
+                  class="spin"
+                />
+                <RefreshCw v-else :size="16" />
+                {{ s.systemBusy === "save" ? "正在保存" : "切换并保存" }}
+              </button>
+            </form>
+            <p class="model-settings-help">
+              保存后用于新的问答与实验；已开始的任务继续使用原模型。每次推理结束后按所选时间自动卸载，下次使用时重新加载。
+            </p>
+            <div class="model-release-row">
+              <p>
+                问答结束后可以立即释放模型。课程资料、向量索引和嵌入缓存会保留。
+              </p>
+              <button
+                type="button"
+                class="secondary"
+                :disabled="
+                  !!s.systemBusy || s.asking || !s.system.running?.length
+                "
+                @click="releaseModels"
+              >
+                <LoaderCircle
+                  v-if="s.systemBusy === 'release'"
+                  :size="16"
+                  class="spin"
+                />
+                <Layers v-else :size="16" />
+                {{ s.systemBusy === "release" ? "正在释放" : "释放模型" }}
+              </button>
+            </div>
+          </section>
           <div class="system-grid">
             <article class="panel">
               <MessageSquare :size="25" /><span>回答生成模型</span
@@ -1177,6 +1274,11 @@ function rate(value) {
                   >{{ model.gpu_percent }}% GPU</span
                 >
                 · {{ (model.size_vram / 1024 ** 3).toFixed(2) }} GB 显存
+                <small class="model-expiry"
+                  >空闲自动释放：{{
+                    new Date(model.expires_at).toLocaleTimeString("zh-CN")
+                  }}</small
+                >
               </dd>
             </div>
             <div v-if="!s.system.running?.length">
