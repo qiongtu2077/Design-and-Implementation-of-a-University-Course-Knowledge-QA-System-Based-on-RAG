@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-14",
+  "tests_passed": 10,
+  "frontend_build": "passed",
+  "python_environment": "RAGQA / Python 3.11.18",
+  "ollama_version": "0.40.16",
+  "ollama_url": "http://127.0.0.1:11434",
+  "gpu": "RTX 4060 Laptop / Vulkan",
+  "actual_model_devices": [
+    {
+      "name": "qwen2.5:3b",
+      "gpu_percent": 100,
+      "size_vram": 2411567513
+    },
+    {
+      "name": "bge-m3:latest",
+      "gpu_percent": 100,
+      "size_vram": 609243627
+    }
+  ],
+  "documents": {
+    "pdf_pages": 20,
+    "pptx_slides": 5,
+    "total_chunks": 36
+  },
+  "test_samples": 96,
+  "answerable_samples": 80,
+  "outside_samples": 16,
+  "cache_state": "持久化查询向量缓存已预热；BM25复用已构建索引",
+  "retrieval_groups": [
+    {
+      "key": "fixed_vector",
+      "label": "固定分块 + 向量",
+      "hit_at_5": 0.9375,
+      "mrr": 0.7591666666666667,
+      "mean_retrieval_ms": 4.45153125
+    },
+    {
+      "key": "structure_vector",
+      "label": "结构分块 + 向量",
+      "hit_at_5": 0.95,
+      "mrr": 0.89625,
+      "mean_retrieval_ms": 4.447041666666666
+    },
+    {
+      "key": "structure_bm25",
+      "label": "结构分块 + BM25",
+      "hit_at_5": 1,
+      "mrr": 0.9327083333333334,
+      "mean_retrieval_ms": 0.12005208333333334
+    },
+    {
+      "key": "structure_hybrid",
+      "label": "结构分块 + 融合检索",
+      "hit_at_5": 1,
+      "mrr": 0.94,
+      "mean_retrieval_ms": 4.6180208333333335
+    }
+  ],
+  "generation_smoke_samples": 5,
+  "rag_generated_answers": 20,
+  "direct_baseline_answers": 5,
+  "live_questions": [
+    {
+      "question": "TCP 和 UDP 有什么区别？",
+      "refused": false,
+      "retrieval_ms": 561.17,
+      "generation_ms": 12318.65
+    },
+    {
+      "question": "本学期计算机网络考试的具体日期是什么？",
+      "refused": true,
+      "retrieval_ms": 6.44,
+      "generation_ms": 276.11
+    }
+  ],
+  "cache_call_ms": [
+    21.2,
+    1.77
+  ],
+  "feedback_reviewed": true,
+  "research_data_provenance": "本项目自编计算机网络演示讲义与课件，仅用于系统演示、功能验收与实验流程验证，不是正式教学资料或独立人工标注研究数据。"
+}
