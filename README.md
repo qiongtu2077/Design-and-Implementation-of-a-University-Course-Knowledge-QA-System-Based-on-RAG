@@ -23,7 +23,17 @@
 | 演示教师 | teacher | teacher123 | 管理本人课程、资料、班级、实验与反馈 |
 | 演示学生 | student | student123 | 已自动加入“计科2301演示班”（加入码 `CSNET2301`） |
 
-登录页可自行注册学生账号，注册时可选填班级加入码；进入工作台后也可在“我的班级”中输入加入码。
+以上演示账号仅供本机使用。学生可以在登录页注册，注册时可选填班级加入码，也可以在“我的班级”中输入加入码。
+
+### 在新电脑上恢复项目
+
+只想体验系统时，克隆仓库后按上面的步骤安装即可。`Setup.ps1` 会初始化演示课程并重新生成样例 PDF 和 PPTX，因此 Git 可能显示这两个文件有变化。
+
+如果需要保留已有课程、问答和评分，请在安装前完成数据迁移。
+
+1. 在原电脑停止服务，把项目根目录的 `.env` 和完整的 `data/` 复制到新电脑的项目根目录。`data/` 中的 `ragqa.db`、`uploads/` 和 `vectors/` 分别保存业务记录、资料原件和向量索引，需要一起迁移。可选的重排序模型位于 `data/models/bge-reranker-base/`。
+2. 在新电脑启动 Ollama，运行 `.\scripts\Setup.ps1`。脚本按 `uv.lock` 和 `frontend/package-lock.json` 重建依赖并拉取模型，无需复制旧的 `.venv` 或 `frontend/node_modules/`。
+3. 运行 `.\scripts\Test.ps1`，确认后端测试和前端构建通过，再运行 `.\scripts\Start.ps1`。登录后检查原课程和资料是否齐全。
 
 ## 功能概览
 
@@ -49,7 +59,11 @@
 
 正式实验使用 [10 份课程资料](samples/real_corpus/)与[独立标注的数据集](samples/real_dataset.json)，格式见《05 测试与实验说明》。[来源清单](samples/real_corpus_sources.json)记录原作者、网址、许可说明、下载日期和 SHA-256。6 份 Markdown 笔记来自 [CyC2018 的 CS-Notes](https://github.com/CyC2018/CS-Notes)，保留原文，采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。另 4 份 PDF 来自上海交通大学和南京邮电大学的教师主页，来源页面未标明许可。
 
-本次正式实验的[原始导出、评分和消融结果](reports/raw/)已随 2.0 归档。查看已有结果可直接打开[正式实验摘要](reports/正式实验摘要.json)。以下为复现实验的命令，运行前请启动服务并另开终端。
+### 查看和复用正式实验结果
+
+正式实验 `66c80207-000b-4fc6-a16e-69e0035ac9b7` 已完成。查看[实验摘要](reports/正式实验摘要.json)，或使用[评分后的导出](reports/raw/66c80207-000b-4fc6-a16e-69e0035ac9b7-scored.json)、[分块消融结果](reports/raw/chunk_ablation_20261209_030040.json)和[评分一致性记录](reports/raw/scoring/66c80207-000b-4fc6-a16e-69e0035ac9b7/agreement.json)重新生成图表、答辩 PPT 和摘要，无需重跑测试集。实验摘要记录了模型的完整摘要值，换机后可据此核对模型版本。
+
+以下命令按需选用。通过接口运行新实验时，请先启动服务并另开终端。
 
 ```powershell
 . .\scripts\Activate.ps1
