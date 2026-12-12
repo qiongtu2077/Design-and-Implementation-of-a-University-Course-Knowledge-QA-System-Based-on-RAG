@@ -160,11 +160,11 @@ function openEvidence(item) {
       </div>
       <label v-else class="count-field"
         >题目数量<input v-model.number="s.quizForm.count" type="number" min="1" max="20"
-      /><small>多种题型时平均分配；超过 3 题会分批生成，约每批 20–60 秒。</small></label>
+      /><small>多种题型时平均分配。选择题会逐题复核，题量越大，等待时间越长。</small></label>
       <button class="primary full-width" :disabled="!canGenerate" @click="generateQuiz">
         <LoaderCircle v-if="s.quizBusy" :size="16" class="spin" /><Sparkles v-else :size="16" /> 基于课件生成练习
       </button>
-      <p class="panel-note">每道题绑定出题依据的原文片段；答案内容词需在原文中出现，未通过校验的题目会被丢弃并说明。</p>
+      <p class="panel-note">每题附课件依据。重复题和未通过校验的题目会重新生成，合格题目不足时会显示实际题数。</p>
     </section>
 
     <section class="panel quiz-history">
@@ -204,7 +204,7 @@ function openEvidence(item) {
     <LoaderCircle class="spin" :size="22" />
     <div>
       <strong>正在基于课件出题：{{ quiz.topic }}</strong>
-      <p>每批最多 3 道同题型题目，生成后逐题校验答案是否出自原文。</p>
+      <p>正在核对课件依据并排除重复题。选择题还会打乱选项，重新作答复核。</p>
       <MeterBar :current="quiz.progress_current" :total="quiz.progress_total" :label="`已通过校验 ${quiz.progress_current} / ${quiz.progress_total} 题`" />
     </div>
   </section>
@@ -222,6 +222,7 @@ function openEvidence(item) {
           >{{ readOnly ? `${quiz.student_name} 的练习 · ` : "" }}{{ date(quiz.created_at) }} · {{ quiz.items.length }} 题</span
         >
         <h3>{{ quiz.topic }}</h3>
+        <p v-for="note in quiz.config.notes" :key="note" class="panel-note">{{ note }}</p>
         <p v-if="quiz.error" class="panel-note">{{ quiz.error }}</p>
       </div>
       <div v-if="revealed" class="quiz-result">
@@ -248,6 +249,9 @@ function openEvidence(item) {
           ><component :is="verdict(item).icon" :size="14" />{{ verdict(item).label }} · {{ score(item.score) }} 分</span
         >
       </header>
+      <p v-if="item.question_type === 'single_choice' && item.prompt.includes('（　　）')" class="panel-note">
+        请选择与课件原文一致的选项，补全句子。
+      </p>
       <p class="quiz-prompt">{{ item.prompt }}</p>
       <div v-if="item.question_type.endsWith('choice')" class="option-list">
         <button
