@@ -1,9 +1,16 @@
 """隔离业务库与向量库的接口测试夹具。"""
 import pytest
 from fastapi.testclient import TestClient
-from backend.config import settings
+from backend.config import Settings, settings
 from backend.main import app
 from backend.models import GeneratedAnswer, ModelService
+
+
+@pytest.fixture(autouse=True)
+def default_settings(monkeypatch):
+    """每个测试都从代码默认配置开始，不受开发者本地 .env 或 RAGQA_ 环境变量影响。"""
+    for name, field in Settings.model_fields.items():
+        monkeypatch.setattr(settings, name, field.default)
 
 
 @pytest.fixture

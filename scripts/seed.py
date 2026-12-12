@@ -7,7 +7,7 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from backend.config import ROOT, settings
 from backend.db import connect, dumps, initialize, now, uid
-from backend.main import bootstrap_users
+from backend.bootstrap import bootstrap_demo_class, bootstrap_users
 from backend.models import ModelService
 from backend.retrieval import KnowledgeService
 
@@ -67,6 +67,8 @@ def seed():
         course_id = course[0] if course else uid()
         if not course:
             db.execute("INSERT INTO courses VALUES(?,?,?,?,?,?)", (course_id, "计算机网络", "CS-NET-01", "从网络分层到应用协议，结合教材与实验资料，理解网络通信的工作原理。", owner, now()))
+    # 演示班级“计科2301演示班”（加入码 CSNET2301），演示学生自动入班。
+    bootstrap_demo_class()
     model = ModelService()
     knowledge = KnowledgeService(model)
     try:
@@ -80,10 +82,11 @@ def seed():
                     version_id = existing["version_id"]
                 else:
                     document_id, version_id = uid(), uid()
-                    destination = settings.data_dir / "uploads" / f"{version_id}{path.suffix}"
+                    relative = f"uploads/{version_id}{path.suffix}"
+                    destination = settings.data_dir / relative
                     shutil.copyfile(path, destination)
                     db.execute("INSERT INTO documents VALUES(?,?,?,?,?)", (document_id, course_id, path.name, 0, now()))
-                    db.execute("INSERT INTO versions(id,document_id,version,filename,path,sha256,status,embedding_model,created_at) VALUES(?,?,?,?,?,?,?,?,?)", (version_id, document_id, 1, path.name, str(destination), hashlib.sha256(path.read_bytes()).hexdigest(), "queued", settings.embed_model, now()))
+                    db.execute("INSERT INTO versions(id,document_id,version,filename,path,sha256,status,embedding_model,created_at) VALUES(?,?,?,?,?,?,?,?,?)", (version_id, document_id, 1, path.name, relative, hashlib.sha256(path.read_bytes()).hexdigest(), "queued", settings.embed_model, now()))
             knowledge.process(version_id)
             with connect() as db:
                 version = db.execute("SELECT status,error,chunks FROM versions WHERE id=?", (version_id,)).fetchone()

@@ -1,0 +1,115 @@
+{
+  "created_at": "2026-12-08T16:24:29.917920+00:00",
+  "dpi": 300,
+  "inputs": [
+    {
+      "path": "reports\\raw\\66c80207-000b-4fc6-a16e-69e0035ac9b7-scored.json",
+      "sha256": "f7f1c1425fecc99f85b03912c5d686ef56da90ff4bea29663d6c32536b057185",
+      "dataset": "计算机网络公开课件正式评测集",
+      "dataset_sha256": "2602fe6079d5014a75c85fb3f589a853399aa0ebf72cf921702cc32b04789f7b",
+      "corpus": [
+        [
+          "2fc92c65-6b9c-4833-a56c-c37b0204d00f",
+          "CS-Notes_计算机网络-应用层.md",
+          4,
+          "a8e51f238c9d4167959078aa8341c0f047ccd3525e7b4e11247ae2af659c36e3"
+        ],
+        [
+          "65fc0ca0-8214-409c-b74a-afb6ede9ef78",
+          "SJTU_Chap5.pdf",
+          4,
+          "f47b59124e37f069d41aa1e89493d079488aa1029456bdfb22c58e64567d807b"
+        ],
+        [
+          "6eb5aab4-7dd4-4831-833e-71bc494cb651",
+          "SJTU_Chap6.pdf",
+          4,
+          "b604426ffaa647b777b413a3a9e51d0912dbe43cd202f9021591d51c86249a73"
+        ],
+        [
+          "a008f2c5-035e-42c1-8532-3edbf78c1197",
+          "NJUPT_第6章-传输层.pdf",
+          4,
+          "29aff238ef61c6cd6e26bb40291dbdeca06b7d5515b8064c5c1c759a20c6a4af"
+        ],
+        [
+          "ae232c00-8dfc-4499-a895-8d5044b58db9",
+          "NJUPT_第5章_网络互联-1.pdf",
+          4,
+          "42dfea7298853c7aeb5d72a0b0e5ceeb8d7791c3866ed8965e302e2ef1b08cc0"
+        ],
+        [
+          "bf9c4343-0649-4a6e-906f-e853474641a8",
+          "CS-Notes_计算机网络-物理层.md",
+          4,
+          "83d75bef06076177c9f82793750770b6d16b0639206b4dc5245f07648aca8d18"
+        ],
+        [
+          "c442335d-33f2-44e9-b3b6-04d2e216bcc5",
+          "CS-Notes_计算机网络-概述.md",
+          4,
+          "eab605a3b1c756716e7e4981d9af7037d53c9762a1e110e812489b94c5ae480d"
+        ],
+        [
+          "d51aaebe-ea1d-41a6-81bd-3893a96ab8f1",
+          "CS-Notes_计算机网络-链路层.md",
+          4,
+          "472e6f72855766318552d249342eec0618267ede75ff33d0103df4f0dec063ce"
+        ],
+        [
+          "d924341a-d714-4f3b-9fc2-2ddb51f3b880",
+          "CS-Notes_计算机网络-传输层.md",
+          4,
+          "3cc626b02a8dbc5563d25bd036c14aeb645e3ce8b9091d514ab78b48094f2863"
+        ],
+        [
+          "e6556333-dc0f-45a4-8fbe-342c14465f79",
+          "CS-Notes_计算机网络-网络层.md",
+          4,
+          "f086837f3b3b8da1b16a4287dee922ba35baf9df246435e0cf70d0ac1ca8c4da"
+        ]
+      ],
+      "split": "test",
+      "scoring": {
+        "gradable": 569,
+        "scored": 569,
+        "scorers": {
+          "AI 评审（Claude Opus 5.5，未经人工复核）": 538,
+          "规则判定：可回答问题被拒答，正确性记 0": 31
+        },
+        "provenance": "AI 评审（Claude Opus 5.5，未经人工复核）：538 条；规则判定：可回答问题被拒答，正确性记 0：31 条"
+      }
+    },
+    {
+      "path": "reports\\raw\\chunk_ablation_20261209_030040.json",
+      "sha256": "42387b0f07b875d492c92b13a58e82b8c02823cdd1e961b34f6e968683556a95",
+      "dataset_sha256": "2602fe6079d5014a75c85fb3f589a853399aa0ebf72cf921702cc32b04789f7b",
+      "config": {
+        "embedding_model": "bge-m3",
+        "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "sizes": [
+          300,
+          600,
+          1000
+        ],
+        "overlap": 100,
+        "top_k": 5,
+        "candidates": 20,
+        "rrf_k": 60,
+        "reproduced_at": {
+          "chunk_size": 600,
+          "overlap": 100,
+          "fixed": true,
+          "structure": true
+        }
+      }
+    }
+  ],
+  "charts": [
+    "fig1_retrieval_comparison.png",
+    "fig2_category_breakdown.png",
+    "fig3_rag_vs_direct.png",
+    "fig4_latency_breakdown.png",
+    "fig5_chunk_sensitivity.png"
+  ]
+}

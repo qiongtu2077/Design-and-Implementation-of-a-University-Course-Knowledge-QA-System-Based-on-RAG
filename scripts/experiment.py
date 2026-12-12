@@ -5,6 +5,8 @@ import time
 from pathlib import Path
 import httpx
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def main():
     """登录本地教师账号，运行选定数据集并导出真实实验产物。"""
@@ -16,7 +18,7 @@ def main():
     parser.add_argument("--split", choices=["dev", "test"], default="test")
     parser.add_argument("--dataset", type=Path)
     parser.add_argument("--generate", action="store_true")
-    parser.add_argument("--output", type=Path, default=Path("reports/raw"))
+    parser.add_argument("--output", type=Path, default=ROOT / "reports" / "raw")
     args = parser.parse_args()
     with httpx.Client(base_url=args.base_url, timeout=180, trust_env=False) as client:
         response = client.post("/api/auth/login", json={"username": args.username, "password": args.password})
@@ -31,12 +33,18 @@ def main():
         response.raise_for_status()
         experiment_id = response.json()["id"]
         print(f"实验已启动：{experiment_id}", flush=True)
+        last = None
         while True:
             response = client.get("/api/experiments", params={"course_id": course["id"]})
             response.raise_for_status()
             experiment = next(item for item in response.json() if item["id"] == experiment_id)
             if experiment["status"] != "running":
                 break
+            # 生成实验可能持续较久：进度变化时打印当前阶段与题数。
+            progress = (experiment.get("progress_stage"), experiment.get("progress_current"), experiment.get("progress_total"))
+            if progress != last and progress[2]:
+                print(f"  {time.strftime('%H:%M:%S')} {progress[0]}：{progress[1]} / {progress[2]}", flush=True)
+                last = progress
             time.sleep(3)
         if experiment["status"] == "failed":
             raise RuntimeError(experiment["error"])

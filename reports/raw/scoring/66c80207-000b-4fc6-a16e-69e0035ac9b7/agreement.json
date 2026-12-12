@@ -1,0 +1,1567 @@
+{
+  "experiment_id": "66c80207-000b-4fc6-a16e-69e0035ac9b7",
+  "scorer": "AI 评审（Claude Opus 5.5，未经人工复核）",
+  "procedure": "测试集 104 题按题号分为 8 批，每批 13 题；同一题各组的回答放在一起、顺序打乱、以不透明编号呈现，评分者看不到组别。每批另含下一批的 2 道题（共 16 题重叠），由两个独立的评分实例各评一次，用于计算一致性；正式分数取该题所属批次的评分。可回答问题被拒答的回答不送评，按规则记正确性 0；已拒答的资料外问题无需评分。评分规范见 RUBRIC.md。",
+  "agreement": {
+    "correctness": {
+      "pairs": 79,
+      "exact_agreement": 0.9494,
+      "cohen_kappa": 0.9075,
+      "quadratic_weighted_kappa": 0.9297
+    },
+    "citation_support": {
+      "pairs": 73,
+      "exact_agreement": 0.9041,
+      "cohen_kappa": 0.8325,
+      "quadratic_weighted_kappa": 0.8292
+    },
+    "direct_refused": {
+      "pairs": 2,
+      "exact_agreement": 1.0,
+      "cohen_kappa": null,
+      "quadratic_weighted_kappa": null
+    }
+  },
+  "pairs": [
+    {
+      "item": "Q001-1",
+      "sample_id": "Q001",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q001-1",
+      "sample_id": "Q001",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q001-2",
+      "sample_id": "Q001",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 0,
+      "second_batch": "batch_08",
+      "second": 0
+    },
+    {
+      "item": "Q001-2",
+      "sample_id": "Q001",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q001-3",
+      "sample_id": "Q001",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q001-3",
+      "sample_id": "Q001",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q001-4",
+      "sample_id": "Q001",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q001-4",
+      "sample_id": "Q001",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q001-5",
+      "sample_id": "Q001",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q001-6",
+      "sample_id": "Q001",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q001-6",
+      "sample_id": "Q001",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q002-1",
+      "sample_id": "Q002",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-1",
+      "sample_id": "Q002",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-2",
+      "sample_id": "Q002",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-2",
+      "sample_id": "Q002",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-3",
+      "sample_id": "Q002",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-3",
+      "sample_id": "Q002",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q002-4",
+      "sample_id": "Q002",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-4",
+      "sample_id": "Q002",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-5",
+      "sample_id": "Q002",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q002-5",
+      "sample_id": "Q002",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_01",
+      "primary": 2,
+      "second_batch": "batch_08",
+      "second": 2
+    },
+    {
+      "item": "Q002-6",
+      "sample_id": "Q002",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_01",
+      "primary": 1,
+      "second_batch": "batch_08",
+      "second": 1
+    },
+    {
+      "item": "Q017-1",
+      "sample_id": "Q017",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 1,
+      "second_batch": "batch_01",
+      "second": 1
+    },
+    {
+      "item": "Q017-1",
+      "sample_id": "Q017",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q017-2",
+      "sample_id": "Q017",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q017-2",
+      "sample_id": "Q017",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q017-3",
+      "sample_id": "Q017",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 1,
+      "second_batch": "batch_01",
+      "second": 1
+    },
+    {
+      "item": "Q017-4",
+      "sample_id": "Q017",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q017-4",
+      "sample_id": "Q017",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q017-5",
+      "sample_id": "Q017",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q017-5",
+      "sample_id": "Q017",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q020-1",
+      "sample_id": "Q020",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q020-1",
+      "sample_id": "Q020",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q020-2",
+      "sample_id": "Q020",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 0,
+      "second_batch": "batch_01",
+      "second": 0
+    },
+    {
+      "item": "Q020-2",
+      "sample_id": "Q020",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 0,
+      "second_batch": "batch_01",
+      "second": 0
+    },
+    {
+      "item": "Q020-3",
+      "sample_id": "Q020",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 1,
+      "second_batch": "batch_01",
+      "second": 1
+    },
+    {
+      "item": "Q020-3",
+      "sample_id": "Q020",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 1,
+      "second_batch": "batch_01",
+      "second": 1
+    },
+    {
+      "item": "Q020-4",
+      "sample_id": "Q020",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q020-4",
+      "sample_id": "Q020",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 1,
+      "second_batch": "batch_01",
+      "second": 1
+    },
+    {
+      "item": "Q020-5",
+      "sample_id": "Q020",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 1,
+      "second_batch": "batch_01",
+      "second": 1
+    },
+    {
+      "item": "Q020-5",
+      "sample_id": "Q020",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_02",
+      "primary": 2,
+      "second_batch": "batch_01",
+      "second": 2
+    },
+    {
+      "item": "Q020-6",
+      "sample_id": "Q020",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_02",
+      "primary": 0,
+      "second_batch": "batch_01",
+      "second": 0
+    },
+    {
+      "item": "Q034-1",
+      "sample_id": "Q034",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q034-1",
+      "sample_id": "Q034",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q034-2",
+      "sample_id": "Q034",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q034-2",
+      "sample_id": "Q034",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q034-3",
+      "sample_id": "Q034",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q034-3",
+      "sample_id": "Q034",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q034-4",
+      "sample_id": "Q034",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q034-5",
+      "sample_id": "Q034",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q034-5",
+      "sample_id": "Q034",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 0,
+      "second_batch": "batch_02",
+      "second": 0
+    },
+    {
+      "item": "Q035-1",
+      "sample_id": "Q035",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q035-1",
+      "sample_id": "Q035",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q035-2",
+      "sample_id": "Q035",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q035-2",
+      "sample_id": "Q035",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q035-3",
+      "sample_id": "Q035",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 2,
+      "second_batch": "batch_02",
+      "second": 2
+    },
+    {
+      "item": "Q035-4",
+      "sample_id": "Q035",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q035-4",
+      "sample_id": "Q035",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q035-5",
+      "sample_id": "Q035",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 0,
+      "second_batch": "batch_02",
+      "second": 0
+    },
+    {
+      "item": "Q035-5",
+      "sample_id": "Q035",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 0,
+      "second_batch": "batch_02",
+      "second": 0
+    },
+    {
+      "item": "Q035-6",
+      "sample_id": "Q035",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q035-6",
+      "sample_id": "Q035",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_03",
+      "primary": 1,
+      "second_batch": "batch_02",
+      "second": 1
+    },
+    {
+      "item": "Q050-1",
+      "sample_id": "Q050",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q050-1",
+      "sample_id": "Q050",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 2,
+      "second_batch": "batch_03",
+      "second": 2
+    },
+    {
+      "item": "Q050-2",
+      "sample_id": "Q050",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 2,
+      "second_batch": "batch_03",
+      "second": 2
+    },
+    {
+      "item": "Q050-2",
+      "sample_id": "Q050",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q050-3",
+      "sample_id": "Q050",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q050-3",
+      "sample_id": "Q050",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q050-4",
+      "sample_id": "Q050",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q050-4",
+      "sample_id": "Q050",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 2,
+      "second_batch": "batch_03",
+      "second": 2
+    },
+    {
+      "item": "Q050-5",
+      "sample_id": "Q050",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-1",
+      "sample_id": "Q052",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 2
+    },
+    {
+      "item": "Q052-2",
+      "sample_id": "Q052",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 0,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-2",
+      "sample_id": "Q052",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-3",
+      "sample_id": "Q052",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 0,
+      "second_batch": "batch_03",
+      "second": 0
+    },
+    {
+      "item": "Q052-3",
+      "sample_id": "Q052",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 0,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-4",
+      "sample_id": "Q052",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-4",
+      "sample_id": "Q052",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-5",
+      "sample_id": "Q052",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_04",
+      "primary": 1,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q052-5",
+      "sample_id": "Q052",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_04",
+      "primary": 0,
+      "second_batch": "batch_03",
+      "second": 1
+    },
+    {
+      "item": "Q065-1",
+      "sample_id": "Q065",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q065-1",
+      "sample_id": "Q065",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q065-2",
+      "sample_id": "Q065",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q065-2",
+      "sample_id": "Q065",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q065-3",
+      "sample_id": "Q065",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q065-3",
+      "sample_id": "Q065",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q065-4",
+      "sample_id": "Q065",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q065-5",
+      "sample_id": "Q065",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q065-5",
+      "sample_id": "Q065",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q065-6",
+      "sample_id": "Q065",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q065-6",
+      "sample_id": "Q065",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q067-1",
+      "sample_id": "Q067",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q067-1",
+      "sample_id": "Q067",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q067-2",
+      "sample_id": "Q067",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q067-2",
+      "sample_id": "Q067",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q067-3",
+      "sample_id": "Q067",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q067-4",
+      "sample_id": "Q067",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q067-4",
+      "sample_id": "Q067",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q067-5",
+      "sample_id": "Q067",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_05",
+      "primary": 2,
+      "second_batch": "batch_04",
+      "second": 2
+    },
+    {
+      "item": "Q067-5",
+      "sample_id": "Q067",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_05",
+      "primary": 1,
+      "second_batch": "batch_04",
+      "second": 1
+    },
+    {
+      "item": "Q081-1",
+      "sample_id": "Q081",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-1",
+      "sample_id": "Q081",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-2",
+      "sample_id": "Q081",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-2",
+      "sample_id": "Q081",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-3",
+      "sample_id": "Q081",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 2,
+      "second_batch": "batch_05",
+      "second": 2
+    },
+    {
+      "item": "Q081-3",
+      "sample_id": "Q081",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 2,
+      "second_batch": "batch_05",
+      "second": 2
+    },
+    {
+      "item": "Q081-4",
+      "sample_id": "Q081",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-4",
+      "sample_id": "Q081",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-5",
+      "sample_id": "Q081",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-6",
+      "sample_id": "Q081",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q081-6",
+      "sample_id": "Q081",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 2,
+      "second_batch": "batch_05",
+      "second": 2
+    },
+    {
+      "item": "Q082-1",
+      "sample_id": "Q082",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-1",
+      "sample_id": "Q082",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 2,
+      "second_batch": "batch_05",
+      "second": 2
+    },
+    {
+      "item": "Q082-2",
+      "sample_id": "Q082",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-3",
+      "sample_id": "Q082",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-3",
+      "sample_id": "Q082",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-4",
+      "sample_id": "Q082",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-4",
+      "sample_id": "Q082",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 2,
+      "second_batch": "batch_05",
+      "second": 2
+    },
+    {
+      "item": "Q082-5",
+      "sample_id": "Q082",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-5",
+      "sample_id": "Q082",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-6",
+      "sample_id": "Q082",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q082-6",
+      "sample_id": "Q082",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_06",
+      "primary": 1,
+      "second_batch": "batch_05",
+      "second": 1
+    },
+    {
+      "item": "Q099-1",
+      "sample_id": "Q099",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-1",
+      "sample_id": "Q099",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-2",
+      "sample_id": "Q099",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 0,
+      "second_batch": "batch_06",
+      "second": 0
+    },
+    {
+      "item": "Q099-3",
+      "sample_id": "Q099",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-3",
+      "sample_id": "Q099",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-4",
+      "sample_id": "Q099",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-4",
+      "sample_id": "Q099",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-5",
+      "sample_id": "Q099",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-5",
+      "sample_id": "Q099",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-6",
+      "sample_id": "Q099",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q099-6",
+      "sample_id": "Q099",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-1",
+      "sample_id": "Q100",
+      "group": "direct_baseline",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 1,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-2",
+      "sample_id": "Q100",
+      "group": "structure_vector",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 1,
+      "second_batch": "batch_06",
+      "second": 1
+    },
+    {
+      "item": "Q100-2",
+      "sample_id": "Q100",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-3",
+      "sample_id": "Q100",
+      "group": "structure_hybrid_rerank",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 1,
+      "second_batch": "batch_06",
+      "second": 1
+    },
+    {
+      "item": "Q100-3",
+      "sample_id": "Q100",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-4",
+      "sample_id": "Q100",
+      "group": "fixed_vector",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-4",
+      "sample_id": "Q100",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-5",
+      "sample_id": "Q100",
+      "group": "structure_bm25",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 1,
+      "second_batch": "batch_06",
+      "second": 1
+    },
+    {
+      "item": "Q100-5",
+      "sample_id": "Q100",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q100-6",
+      "sample_id": "Q100",
+      "group": "structure_hybrid",
+      "field": "correctness",
+      "primary_batch": "batch_07",
+      "primary": 1,
+      "second_batch": "batch_06",
+      "second": 1
+    },
+    {
+      "item": "Q100-6",
+      "sample_id": "Q100",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_07",
+      "primary": 2,
+      "second_batch": "batch_06",
+      "second": 2
+    },
+    {
+      "item": "Q118-1",
+      "sample_id": "Q118",
+      "group": "structure_hybrid",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 2,
+      "second_batch": "batch_07",
+      "second": 1
+    },
+    {
+      "item": "Q118-2",
+      "sample_id": "Q118",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 0,
+      "second_batch": "batch_07",
+      "second": 0
+    },
+    {
+      "item": "Q118-3",
+      "sample_id": "Q118",
+      "group": "direct_baseline",
+      "field": "direct_refused",
+      "primary_batch": "batch_08",
+      "primary": 0,
+      "second_batch": "batch_07",
+      "second": 0
+    },
+    {
+      "item": "Q118-4",
+      "sample_id": "Q118",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 2,
+      "second_batch": "batch_07",
+      "second": 1
+    },
+    {
+      "item": "Q118-5",
+      "sample_id": "Q118",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 1,
+      "second_batch": "batch_07",
+      "second": 1
+    },
+    {
+      "item": "Q119-1",
+      "sample_id": "Q119",
+      "group": "fixed_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 1,
+      "second_batch": "batch_07",
+      "second": 0
+    },
+    {
+      "item": "Q119-2",
+      "sample_id": "Q119",
+      "group": "structure_vector",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 1,
+      "second_batch": "batch_07",
+      "second": 1
+    },
+    {
+      "item": "Q119-3",
+      "sample_id": "Q119",
+      "group": "structure_hybrid_rerank",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 2,
+      "second_batch": "batch_07",
+      "second": 0
+    },
+    {
+      "item": "Q119-4",
+      "sample_id": "Q119",
+      "group": "direct_baseline",
+      "field": "direct_refused",
+      "primary_batch": "batch_08",
+      "primary": 0,
+      "second_batch": "batch_07",
+      "second": 0
+    },
+    {
+      "item": "Q119-5",
+      "sample_id": "Q119",
+      "group": "structure_bm25",
+      "field": "citation_support",
+      "primary_batch": "batch_08",
+      "primary": 1,
+      "second_batch": "batch_07",
+      "second": 1
+    }
+  ]
+}

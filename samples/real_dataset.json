@@ -1,0 +1,2907 @@
+{
+  "name": "计算机网络公开课件正式评测集",
+  "provenance": "语料：10 份公开资料，存放于 samples/real_corpus/（不进入 Git），来源 URL、许可说明、下载日期与 SHA256 见 samples/real_corpus_sources.json。包括：上海交通大学俞嘉地《计算机网络》课件第5章 网络层（SJTU_Chap5.pdf）与第6章 传输层（SJTU_Chap6.pdf），https://www.cs.sjtu.edu.cn/~jdyu/teaching/CN/，页面未声明许可；南京邮电大学张哲《计算机网络》课件第5章 网络互联（1）与第6章 传输层，https://petrelli.github.io/zhe/download/，页面未声明许可；CS-Notes（CyC2018）计算机网络笔记 6 篇，https://github.com/CyC2018/CS-Notes ，提交 fee5d2f7394c，CC BY-NC-SA 4.0。以上资料均为免登录公开获取，2026-12-09 经用户确认下载，仅用于本地毕业设计实验，未再分发；本地文件名加了来源前缀，内容未改动。标注：共 130 题，开发集 26 题、测试集 104 题；术语查询 32、概念解释 33、知识比较 26、综合分析 20、资料外问题 19。可回答题由 4 个并行的 AI 实例（Claude Opus 5.5）按统一标注规范编写，依据是 scripts.dataset_tools dump 导出的系统解析逐页文本；资料外问题由主实例编写，并逐条检索语料确认没有相关内容。问题用转述方式提出，不照抄原文短语；同一知识点在其他资料中有等价证据时一并标注（71 题含跨资料证据）。全部标注都通过了 scripts.dataset_tools check 校验：原文短语逐字存在于标注页，并且在 600/100 固定分块与结构分块下都完整落在某个片段内。起草时有 4 题（Q043, Q054, Q064, Q084）的原文短语被结构分块切断，已换成同页的其他短语；主实例复核时删除了 Q097 的 1 条偏弱证据（SJTU_Chap5.pdf 第192页只列出分层名称）。2026-12-09 依据开发集试跑改进 PDF 标题判定与页眉页脚清洗后重新解析语料，Q033、Q039 在 SJTU_Chap5.pdf 上的 2 条原文短语来自旧解析文本（表格中的数字曾被误当作页码删除），已按新解析文本更新，全部标注重新通过校验。题目、参考答案与证据位置均由 AI 编写，未经人工复核。语料中有笔误、上标丢失与 OCR 错字，参考答案按原意撰写，没有沿用明显的笔误。",
+  "samples": [
+    {
+      "id": "Q001",
+      "question": "Internet 的网络层向上提供的是面向连接的服务，还是无连接的服务？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "Internet 的网络层提供面向无连接的服务：它认为网络是不可靠的，分组的排序和流控制不属于网络层，每个分组都单独寻径，因此必须携带完整的目的地址。也就是说，IP 层提供的是不可靠、无连接、尽最大努力交付的数据报服务。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 8,
+          "quote": "每个分组都单独寻径，所以必须携带完整的目的地址"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 15,
+          "quote": "不可靠、无连接的数据报存储转发系统"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "无连接的、尽最大努力交付的数据报服务"
+        }
+      ]
+    },
+    {
+      "id": "Q002",
+      "question": "虚电路子网和数据报子网在分组寻址、路由器要保存的状态以及路由器出故障时的影响这几方面有什么不同？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "数据报子网不需要建立连接，每个分组都带完整的源地址和目的地址，路由器不保留连接状态、为每个分组独立寻径，路由器崩溃时除丢失分组外没有其他影响；虚电路子网需要先建立连接，每个分组只带一个很短的虚电路号，路由器要为每条虚电路提供路由表空间，路径在虚电路建立时就已确定，路由器故障会使通过它的所有虚电路全部终止。此外，虚电路子网分组按序传输、服务质量容易保证，适合实时传输；数据报子网健壮性较好、信道利用率高，差错控制和排序由主机完成，适合非实时传输。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 14,
+          "quote": "所有通过该故障路由器的虚电路全部终止"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 15,
+          "quote": "每个分组分别选择最佳路径，健壮性较好"
+        }
+      ]
+    },
+    {
+      "id": "Q003",
+      "question": "Dijkstra 最短路径算法在每一轮循环中是怎样挑选节点、又是怎样更新其他节点的距离的？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "每一轮从尚未求出最短路径的节点集合 S 中选出当前距离 D[u] 最小的节点 u（若 D[u] 为无穷大，说明不存在路径），并把 u 从 S 中删去。然后对每个与 u 相邻且仍在 S 中的节点 v 计算 C = D[u] + weight(u,v)，若 C 小于 D[v]，就把 D[v] 改为 C、把 v 的前一个节点 R[v] 改为 u，如此循环直到 S 为空。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 24,
+          "quote": "从S中选一节点u，使D[u]最小"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 22,
+          "quote": "集合S：尚未找到最短路径的节点的集合"
+        }
+      ]
+    },
+    {
+      "id": "Q004",
+      "question": "扩散法不做路由计算，而是把数据包往各条线路上转发，它怎样防止同一个数据包在网络里被无休止地重复转发？这种方法有什么优缺点？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "一种办法是在数据包头设一个计数器初值，每经过一个节点减 1，减到 0 时丢弃该数据包；另一种办法是在每个节点上建立登记表，数据包再次经过时就丢弃。扩散法的缺点是重复数据包多、浪费带宽，优点是可靠性高、路径最短，常用于军事。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 28,
+          "quote": "在数据包头设一计数器初值，每经过一个节点自动减1"
+        }
+      ]
+    },
+    {
+      "id": "Q005",
+      "question": "在使用距离矢量算法的网络中，如果某个节点突然下线，为什么其他路由器要经过很多轮信息交换才能确认它不可达？有哪些办法可以缓解？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "距离矢量算法中好消息传播得快、坏消息传播得慢：路由器只知道邻居报来的距离，不知道这条路径是否绕回了自己，相邻路由器会依据彼此的旧信息互相抬高距离，要经过多次交换才逐渐增大到无穷（RIP 中直到 16 才确认不可达）。缓解方法有水平分裂（向自己通往目的地所经由的邻居通告距离为无穷大，只向其他方向的邻居通知真实距离，即不把从某邻居学到的路由再报告给它）和 Holddown（发现不通时不重新选路，而是把距离设成无穷大）；不过这些方法尚不完善，例如采用水平分裂后，涉及更多路由器的环路仍会收敛缓慢。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 37,
+          "quote": "好消息传播得快，坏消息传播得慢"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 38,
+          "quote": "对下方点通知真正的距离，对上方点，给出无穷大"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 4,
+          "quote": "两者互相抬高距离，直到16才确认不可达"
+        }
+      ]
+    },
+    {
+      "id": "Q006",
+      "question": "距离矢量路由和链路状态路由各有哪些优缺点？为什么链路状态算法更适合大型网络？",
+      "split": "dev",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "距离矢量算法交换的路径信息量大、各节点的路径信息不一致，坏消息收敛速度慢，不适合大型网络。链路状态算法的路由信息一致性好，坏消息也传播得快；状态分组只包含到邻接点的距离、序号和年龄等，长度短且与网络规模关系不大，又因年龄参数不会无限制扩散，所以适用于大型网络。链路状态算法的缺点是每个路由器需要较大的存储空间来保存收到的各节点链路状态分组，而且每次都要计算最短路径，计算量大。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 36,
+          "quote": "收敛速度慢（坏消息）"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 52,
+          "quote": "路由信息的一致性好，坏消息也一样传播得快"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 4,
+          "quote": "相比于RIP，OSPF的更新过程收敛得很快"
+        }
+      ]
+    },
+    {
+      "id": "Q007",
+      "question": "链路状态路由靠序号来判断收到的链路状态分组是不是最新的，这种做法会出现哪些问题？通常怎样解决？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "序号循环使用时会发生重复；路由器重启后序号从 0 重新计数，它发出的新分组会被当成过时分组；序号出错（如某一位误传使 4 被看成 65540）还会让大量分组被误认为过时。解决办法是使用 32 位序号（即使每秒发送一个分组，也要 137 年才循环一次），并在每个分组中加一个年龄字段（如初值 60），每秒减 1，减到 0 时丢弃该分组。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 48,
+          "quote": "如果一个路由器被重起，序号将从0开始重新计数"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 49,
+          "quote": "即使每秒钟发送一个分组，137年才会循环一次"
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "question": "对于有 N 台路由器的网络，分层路由分几层最合适？这时每台路由器大约需要多少个路由表项？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "Kamoun 和 Kleinrock 发现，N 个路由器的最优层次数是 lnN，此时每个路由器需要 e·lnN 个路由表项。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 57,
+          "quote": "最优层次数是lnN，每个路由器需要elnN"
+        }
+      ]
+    },
+    {
+      "id": "Q009",
+      "question": "广播路由采用逆向路径转发时，路由器根据什么判断一个广播分组该继续转发还是丢弃？这种方法有什么优缺点？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "路由器收到广播分组后，检查它是否来自自己平时向广播源发送分组所用的那条线路：如果是，就把它转发到除进线以外的其他线路，否则丢弃。这种方法算法合理、容易实现，但不适用于大型网络。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 65,
+          "quote": "如该分组来自通常向广播源发送分组的线路"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 68,
+          "quote": "优点：算法合理，容易实现缺点：对大型网络不适用"
+        }
+      ]
+    },
+    {
+      "id": "Q010",
+      "question": "组播（多址传输）路由用的是哪一类 IP 地址？这类地址的开头几位是什么？",
+      "split": "dev",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "多址传输路由选择使用 IP 的 D 类地址，即多播（多址传送）地址，D 类地址的前缀为 1110。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 70,
+          "quote": "多址传输路由选择使用IP的D类地址"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 72,
+          "quote": "多址传输路由选择使用IP的D类地址"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 17,
+          "quote": "D类地址1110多播地址"
+        }
+      ]
+    },
+    {
+      "id": "Q011",
+      "question": "Chord 算法中的节点标识符是怎样得到的？这些标识符又是怎样组织起来的？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "每个用户的 IP 地址用 SHA-1 算法散列成一个 m 位的数字，作为节点标识符，取值为 0～2^m−1；所有 2^m 个标识符不管对应的节点是否存在，都按递增次序链接成一个环。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 76,
+          "quote": "节点标识符（Chord用SHA-1算法来散列）"
+        }
+      ]
+    },
+    {
+      "id": "Q012",
+      "question": "一台移动主机漫游到外地网络后需要怎样登记？之后别人发给它的数据包是怎样送到它手里的？如果让通信对端直接把数据发到它的当前地址来优化路由，会遇到什么安全问题？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "移动主机根据代理周期性发送的广播判断自己在外地网后，向客代理注册，递交自己的 IP 地址、MAC 地址和一些安全信息；客代理与主代理联系，主代理同意后客代理保存该移动主机的信息。发给它的包先被路由到主网络，主代理查到它的新住址和客代理地址后，把包再封装在一个 IP 包中发给客代理（并告诉发送者以后直接发给客代理），客代理解封装后用数据链路层协议交给移动主机。优化路由时通信对端必须知道移动节点当前的地址，而攻击者只需向通信对端送一个伪造的注册就能中断移动节点与对端的通信，因此安全问题是采用优化路由的主要障碍。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 87,
+          "quote": "移动节点向客代理注册，递交自己的IP地址"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 88,
+          "quote": "把此包再封装在一个IP包中，发给客代理"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 89,
+          "quote": "只需送一个伪造的注册给通信对端"
+        }
+      ]
+    },
+    {
+      "id": "Q013",
+      "question": "Ad hoc 网络中的 DSDV 协议属于主动路由还是按需路由？它采用的是哪种路由算法？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "DSDV 属于主动（表驱动）路由，每个节点都周期性广播路由信息、主动发现并维护路由表；它是一种采用距离矢量算法的路由协议，每个节点的路由表包含所有可能的目的节点、距离信息以及下一跳等。由于 Ad hoc 网络拓扑动态变化，这样维护路由表要耗用大量带宽和 CPU 资源。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 95,
+          "quote": "是一种采用距离矢量算法的路由协议"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 94,
+          "quote": "主动路由（表驱动）：每个节点都周期性广播路由信息"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 96,
+          "quote": "主动路由（表驱动）：每个节点都周期性广播路由信息"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 111,
+          "quote": "主动路由（表驱动）：每个节点都周期性广播路由信息"
+        }
+      ]
+    },
+    {
+      "id": "Q014",
+      "question": "在 AODV 中，源节点要给某个目的节点发数据却没有现成的路由。请说明路由请求是怎样扩散的、应答是怎样返回的，以及在这个过程中返回路径上的节点和其他中间节点各得到什么结果。",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "源节点广播 RREQ，邻节点收到后先判断是否重复，再查有没有较新的到达目的端的路由：有就向源节点回送 RREP，没有就继续广播 RREQ，同时建立一条逆向路由表项（供返回的 RREP 途经时使用）并启动定时器。目的节点收到后立即创建 RREP（源、目的地址从 RREQ 中复制，填写目的序号、把跳数清 0 并设置 Lifetime），作为单播分组沿逆向路径传回源节点。返回路径上的节点因此免费得到（新增或更新）一条到目的节点的路由，而不在返回路径上的中间节点在定时器超时后丢弃暂存的逆向路径。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 97,
+          "quote": "并建立到源节点的反向路径"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 102,
+          "quote": "以备返回的RREP分组途经本节点时使用"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 104,
+          "quote": "立即创建一个RREP分组作为应答"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 105,
+          "quote": "都将免费得到一条到达I的路径"
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "question": "同样是按需路由，AODV 和 DSR 在对链路方向的要求、每个目的节点保存的路径数量以及一次路由发现能得到的路径信息上有什么区别？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "AODV 假设链路是双向的（RREP 按原路径返回），而 DSR 基于源路由，支持单向链路。AODV 路由表中每个目的节点只有一条路径记录，目的节点只回应最先到达的 RREQ；DSR 使用 Route Cache，目的节点会回应所有 RREQ，因此对同一目的地可能保留多条路径，减少了重新启动路由发现的机会，但也增加了网络流量。一次路由发现中，DSR 借助 Route Record 能得到目的节点和所有中间节点的路径信息，而 AODV 只能得到相邻节点的路径信息，可能更频繁地启动路由发现。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 116,
+          "quote": "AODV假设链路是双向的；而DSR支持单向链路"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 117,
+          "quote": "每个目的节点只有一条路径记录"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 118,
+          "quote": "DSR所得到的路径信息更多"
+        }
+      ]
+    },
+    {
+      "id": "Q016",
+      "question": "拥塞控制和流量控制都会让发送方放慢速度，二者针对的问题范围有什么不同？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "拥塞控制是全局性问题，针对的是整个通信子网中分组太多、导致性能下降的情况，目的是避免链路或路由器成为瓶颈、降低整个网络的拥塞程度，发送端要根据瓶颈链路的容量或瓶颈路由器的缓冲来调整速率；流量控制是局部性问题，只涉及发送方和接收方之间，目的是让接收方来得及接收、避免接收端过载，发送端根据接收端的缓冲来调整速率。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 121,
+          "quote": "拥塞控制和流量控制的区别全局性问题和局部性问题"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 7,
+          "quote": "流量控制是为了让接收方能来得及接收"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 63,
+          "quote": "避免收端过载•避免链路瓶颈"
+        }
+      ]
+    },
+    {
+      "id": "Q017",
+      "question": "拥塞控制中的开环控制是什么思路？它需要预先做出哪些决定？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "开环控制通过良好的设计来避免问题的出现，确保拥塞在一开始就不会发生。它需要决定什么时候接受新的数据报、什么时候开始丢弃分组以及丢弃哪些分组、网络中各个节点采用什么调度策略，而且这些决定都与网络当前的状态无关。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 126,
+          "quote": "所有这些决定与网络中的当前状态无关"
+        }
+      ]
+    },
+    {
+      "id": "Q018",
+      "question": "闭环拥塞控制要依靠反馈来调整。在数据报子网中，路由器检测到自己的某条输出线路负载过高时，可以用哪些方式让源主机放慢发送？这种依赖反馈的控制在高速网络中会遇到什么问题？",
+      "split": "dev",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "可以在分组头部设置一位警告位，分组到达目的主机后由传输实体把警告位拷贝到 ACK 上，源主机据此得知拥塞并调整发送速率（DECnet 和帧中继采用这种方法）；也可以由拥塞的路由器直接给源主机发抑制分组，或者采用 Hop-by-Hop 方式把抑制分组发给前一站路由器、逐站回推直到源主机，以免直接通知源主机反应太慢。闭环控制一般不适合高速网，因为等反馈的控制信号到达时，网络状况早已变化。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 135,
+          "quote": "传输实体将警告位拷贝到ACK上"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 128,
+          "quote": "利用包中的某一bit将拥塞通知邻居节点"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 129,
+          "quote": "闭环控制一般不适合于高速网"
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "question": "随机早期检测（RED）是怎样在拥塞真正发生之前就开始丢包的？丢包之后源主机又是怎样知道网络发生了拥塞的？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "RED 属于载荷脱落方法，在情况还不太糟糕时就采取动作：路由器随时观察数据包队列的长度，一旦超过阈值就认为拥塞即将发生，立即在队列中随机选取分组丢弃，并继续观察。拥塞信息可以显式反馈（丢包的同时发送抑制分组），也可以隐式反馈（丢包时不发抑制分组，源主机收不到 ACK 就推断分组丢失、可能已发生拥塞）。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 137,
+          "quote": "一旦长度超过阈值，表示拥塞即将发生"
+        }
+      ]
+    },
+    {
+      "id": "Q020",
+      "question": "传输音频和视频时，可以用哪些方法来控制抖动？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "一种方法是在每个节点上控制预期的时间：分组到达得太早就在该节点多留一会儿，到达得太晚就加快处理速度。另一种方法是在接收方设置缓冲区，把收到的数据包先放入缓冲区，再按一定的速率回放，从而消除抖动。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 139,
+          "quote": "将收到的数据包放入缓冲区，然后按一定的速率回放"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 144,
+          "quote": "在接收端提供缓冲能力，消除抖动"
+        }
+      ]
+    },
+    {
+      "id": "Q021",
+      "question": "漏桶算法和令牌桶算法都可以做流量整形，它们在输出速率和对突发流量的处理上有什么不同？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "漏桶以恒定速率 ρ 输出，能平滑输入流量、控制进入网络的流量，但它强迫输出保持一个固定的平均速率，不能体现通信量的突发，桶满时还会造成数据丢失。令牌桶规定数据输出必须持有令牌，令牌定时产生，没有及时用掉的令牌可以存在桶内（桶满则丢弃令牌），突发数据到达时可以按桶内积存的令牌数输出，因此在大的突发流量到来时输出也能有适当响应。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 146,
+          "quote": "平滑输入流量，控制进入网络的流量"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 150,
+          "quote": "漏桶算法强迫输出保持一个固定的平均速率"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 153,
+          "quote": "如令牌桶内有多个令牌，则突发数据可按令牌数输出"
+        }
+      ]
+    },
+    {
+      "id": "Q022",
+      "question": "某主机以 25MB/s 的速率突发产生数据，而网络希望的输出速率是 2MB/s。若用容量为 1MB 的漏桶，最多能容纳多长时间的突发？若改用容量 250KB、令牌到达速率 2MB/s、最大输出速率 25MB/s 的令牌桶，桶满时最多能以最大速率输出多长时间？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "漏桶允许的突发时间 S = C/(r−ρ) = 1MB/(25MB/s − 2MB/s) ≈ 43.5ms。令牌桶满时，由 C + ρS = MS 得最大突发时间 S = C/(M−ρ) = 250KB/(25MB/s − 2MB/s) = 250/23ms，约为 11ms。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 149,
+          "quote": "允许突发时间的长度S=C/(r-ρ)"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 154,
+          "quote": "C+ρS=MS即S=C/(M-ρ)"
+        }
+      ]
+    },
+    {
+      "id": "Q023",
+      "question": "网络做准入控制时，是怎样决定接不接受一个新数据流的？流说明在其中起什么作用？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "网络根据数据流的流量特征及所需的资源来决定是否接受该数据流；流说明是一组描述流特征的参数（如令牌到达速率、令牌桶大小、最大传输速率、最小和最大分组大小），网络根据这些特征确定所需的资源。这组参数沿着路径传播时，沿途的路由器都会修改它，到达接收方时就知道该流能否准入。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 158,
+          "quote": "沿途的路由器都会修改这组参数"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 159,
+          "quote": "令牌到达速率（字节/秒）"
+        }
+      ]
+    },
+    {
+      "id": "Q024",
+      "question": "数据包调度中的公平排队要解决什么问题？加权公平排队又在它的基础上做了什么改变？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "公平排队用来强迫各发送源公平地占用信道：无论数据流到达时的速率怎样，都按传输信道的速率、每个流一个数据块地输出。加权公平排队考虑到各发送源有不同的优先级、不同的流分配了不同的输出信道带宽，因此在排队中体现各流信道带宽的权值。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 162,
+          "quote": "强迫各发送源公平地占用信道"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 163,
+          "quote": "都必须按传输信道的速率，每个流一个数据块地输出"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 165,
+          "quote": "则排队中必须体现信道带宽的权值"
+        }
+      ]
+    },
+    {
+      "id": "Q025",
+      "question": "集成服务和区分服务都是为了保证服务质量，它们的实现思路有什么不同？为什么要提出区分服务？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "集成服务提供保证服务和负载可控服务两类服务，通过资源预留来实现（最常用的是基于接收端、由接收端发起的 RSVP 协议，在沿途路由器上预留带宽、缓冲区、表空间等），需要在沿途每个路由器上保存每个流的状态，因而可扩展性较差。区分服务正是针对这一问题提出的：一组路由器形成一个管理域，域中定义一组服务级别（转发规则），数据包携带服务类型字段来标明所需的服务级别，供路由器区别对待，不需要为每个流进行端到端的协商和资源预留。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 167,
+          "quote": "实现手段：通过资源预留"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 168,
+          "quote": "基于接收端，并由接收端发起的资源预留协议"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 171,
+          "quote": "保存每个流的状态，因而可扩展性较差"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "前6位DSCP标记服务等级，供路由器区别对待"
+        }
+      ]
+    },
+    {
+      "id": "Q026",
+      "question": "MPLS 把标签加在分组的什么位置？中间路由器依据什么来转发分组？",
+      "split": "dev",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "MPLS 在 IP 头前面增加一个 MPLS 头来携带标签，标签一般是转发表中的索引，中间路由器根据标签而不是目的地址来作路由，从而加快转发速度；转发表采用数据驱动的方式建立，即当第一个数据包经过时建立转发表项。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 175,
+          "quote": "在IP头前增加一个MPLS头"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 174,
+          "quote": "根据标签而不是根据目的地址作路由"
+        }
+      ]
+    },
+    {
+      "id": "Q027",
+      "question": "网络互联时，采用级联虚电路和采用无连接方式互联，各自有什么要求或需要解决的问题？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "级联虚电路方式要求沿途的网络都能提供可靠传输的保证。无连接的网络互联中每个分组独立选择路由，但不同网络的分组格式可能不同、编址方法也可能不同，而且不能保证分组按顺序到达，因此必须设计一个通用的互联网分组格式和编址方法（即屏蔽异种网络的差异，统一网络地址和数据格式）。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 180,
+          "quote": "要求沿途的网络都能提供可靠传输的保证"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 180,
+          "quote": "必须设计一个通用的互联网分组格式和编址方法"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 9,
+          "quote": "如何屏蔽异种网络的差异统一网络地址统一数据格式"
+        }
+      ]
+    },
+    {
+      "id": "Q028",
+      "question": "网络互联中的隧道技术可以用来做什么？常见的隧道协议有哪些？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "隧道是网络互联的一种较简单的方式，可用来构建 VPN，即利用公用网建立自己的专用网；第二层隧道协议有 PPTP 和 L2TP，第三层隧道协议有 IPSec。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 181,
+          "quote": "第三层隧道协议：IPSec"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 3,
+          "quote": "使用公用的互联网作为本机构各专用网之间的通信载体"
+        }
+      ]
+    },
+    {
+      "id": "Q029",
+      "question": "自治系统内部的路由和自治系统之间的路由分别由哪类协议来处理？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "网络被划分为一个个受单一管理机构控制的自治系统（AS），AS 内部的路由由内部网关协议 IGP 处理，AS 之间的路由由外部网关协议 EGP 处理；例如自治系统内部常用 RIP 和 OSPF，自治系统之间用 BGP。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 183,
+          "quote": "AS间由外部网关协议EGP"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 4,
+          "quote": "自治系统间的路由选择：BGP"
+        }
+      ]
+    },
+    {
+      "id": "Q030",
+      "question": "分组要穿过一个允许的最大分组长度更小的网络时需要分段。分段后的报头要带哪些信息才能正确重组？把重组放在出口网关做和放在目的主机做，各自会带来什么负担？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "每个分段的报头都包含分组号、偏移量和分组结束标志三个字段（IP 数据报中相应地用标识、片偏移和 MF 标志）。透明分段在入口网关分段、由出口网关重组，出口网关必须知道本分组的所有分段什么时候都已收到，并要存储每个分段，而且所有分段都必须汇集到出口网关。非透明分段由目的主机重组，要求每台主机都有重组功能，并且每个分段都要增加一个头部，增加了每个分组的开销。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 186,
+          "quote": "分组号、偏移量和分组结束标志"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 187,
+          "quote": "在入口网关分段，由出口网关重组"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 187,
+          "quote": "由目的主机重组要求每一主机都有重组功能"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "MF为1表示后面还有分片"
+        }
+      ]
+    },
+    {
+      "id": "Q031",
+      "question": "IPv4 首部里的“首部长度”字段是以什么为单位计数的？整个 IP 首部最长可以有多少字节？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "首部长度字段占 4 位，以 32 位字（即 4 字节）为单位，最大值为 15，所以 IP 首部最长 60 字节；其中固定部分 20 字节，其余为长度可变的可选字段。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 196,
+          "quote": "头部长以32位字长为单位"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 34,
+          "quote": "首部长度——占 4 bit，最大值是60字节"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 32,
+          "quote": "固定部分和可选字段长度之和最大为 60 字节"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "值为 1 表示的是 1 个 32 位字的长度，也就是 4 字节"
+        }
+      ]
+    },
+    {
+      "id": "Q032",
+      "question": "单位内部网络可以使用哪几段专用（私有）IP 地址？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "共有三个专用地址块：10.0.0.0～10.255.255.255、172.16.0.0～172.31.255.255 和 192.168.0.0～192.168.255.255，它们由 IANA 保留，只能用于专用网（机构内部）通信。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 210,
+          "quote": "10.0.0.0 - 10.255.255.255"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 89,
+          "quote": "IANA保留了三块只能用于专用互联网"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 3,
+          "quote": "有三个专用地址块"
+        }
+      ]
+    },
+    {
+      "id": "Q033",
+      "question": "ICMP 报文按用途大致可以分成哪几类？每类各有哪些常见报文？",
+      "split": "dev",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "大体分为差错报告报文和询问（提供信息）报文两类：差错报告报文如目的（终点）不可达、超时（时间超过）、参数问题等，询问报文如回送请求与回答、时间戳请求与回答、地址掩码请求与回答等。源抑制和重定向有的资料归入差错报告报文，也有资料把它们单列为控制报文。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 60,
+          "quote": "差错报告报文和提供信息的报文"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "ICMP 报文分为差错报告报文和询问报文"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 239,
+          "quote": "数据报参数错 控制报文4 源抑制 重定向"
+        }
+      ]
+    },
+    {
+      "id": "Q034",
+      "question": "B 类 IP 地址的第一个字节取值范围是多少？一个 B 类网络最多能分配给多少台主机？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "B 类地址以二进制 10 开头，第一个字节取值 128～191，共有 16384 个 B 类网络；主机号占 16 位，每个网络最多可容纳 65536－2＝65534 台主机。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 208,
+          "quote": "128~191（16384） 65536-2"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 19,
+          "quote": "128.0 191.255 65,534"
+        }
+      ]
+    },
+    {
+      "id": "Q035",
+      "question": "RIP 协议的第 2 版比第 1 版多支持了什么特性？这个特性是指什么？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "RIP 第 2 版支持 VLSM（可变长子网掩码）。VLSM 是指在一个划分了子网的网络中可以同时使用几个不同的子网掩码，从而进一步提高 IP 地址资源的利用率。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 283,
+          "quote": "版本号：有1和2两种，V2支持VLSM"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 80,
+          "quote": "可同时使用几个不同的子网掩码"
+        }
+      ]
+    },
+    {
+      "id": "Q036",
+      "question": "OSPF 中常说的 ABR 和 ASBR 分别指哪种路由器？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "ABR（区域边界路由器）是连接两个或多个 OSPF 区域的路由器；ASBR（AS 边界路由器）是连接多个自治系统的路由器。只连接同一区域内网络的则是内部路由器。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 288,
+          "quote": "指连接两个或多个区域的路由器"
+        }
+      ]
+    },
+    {
+      "id": "Q037",
+      "question": "IPv6 基本首部中哪个字段起到了 IPv4 生存时间（TTL）的作用？它是如何工作的？",
+      "split": "dev",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "是 8 位的跳数限制（Hop Limit，也译作“驿站限制”）字段，作用类似 IPv4 的生存时间：报文每经过一个节点转发就减一，减到零时该报文被丢弃。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 311,
+          "quote": "类似IPv4的生存时间（Time To Live）"
+        }
+      ]
+    },
+    {
+      "id": "Q038",
+      "question": "IP 地址标识的究竟是一台主机还是别的什么？一台同时连接三个网络的路由器需要几个 IP 地址？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "IP 地址标志的是主机或路由器的一条网络链路的接口（即主机到某个网络的一个连接），而不是整台主机；一台主机或路由器同时连接几个网络，就必须同时具有几个 IP 地址，且它们的网络号各不相同，所以连接三个网络的路由器需要三个 IP 地址。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 22,
+          "quote": "IP 地址是标志主机或路由器的一条网络链路的接口"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 16,
+          "quote": "网络地址实际上是表示主机到网络的一个连接"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 233,
+          "quote": "IP规定一个IP地址对应一个网络接口"
+        }
+      ]
+    },
+    {
+      "id": "Q039",
+      "question": "IP 首部里的“协议”字段是做什么用的？TCP 和 UDP 对应的协议字段值分别是多少？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "协议字段（8 位）指出数据报携带的数据使用何种协议，以便目的主机的 IP 层把数据部分上交给相应的处理过程，如 ICMP、TCP、UDP 等；按协议字段值表，6 表示 TCP，17 表示 UDP（另如 1 为 ICMP，89 为 OSPF）。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 41,
+          "quote": "协议字段值 1 2 3 4 6 8 17 88 89"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "指出携带的数据应该上交给哪个协议进行处理"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 198,
+          "quote": "类型或协议 TCP 6 UDP 17 ICMP 1 OSPF 89"
+        }
+      ]
+    },
+    {
+      "id": "Q040",
+      "question": "IP 首部检验和为什么只校验首部、不覆盖数据部分？它是怎么计算的？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "因为数据报每经过一个路由器，TTL 等首部字段都会改变，路由器都要重新计算检验和，只检验首部、不包括数据部分可以减少计算工作量。其计算方法也很简单：把首部按 16 位相加，结果求反。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "检验和不包含数据部分可以减少计算的工作量"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 42,
+          "quote": "只检验数据报的首部不包括数据部分"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 56,
+          "quote": "重新计算校验和, 并转发数据报"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 198,
+          "quote": "头部校验和：按16位相加，结果求反"
+        }
+      ]
+    },
+    {
+      "id": "Q041",
+      "question": "源主机怎样利用 IP 首部的 DF 标志和 ICMP 差错报文，找出到目的主机的路径上最小的 MTU？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "源主机发送一系列 DF＝1（不允许分片）的探测数据报；若途经某个网络的 MTU 比数据报小，路由器就丢弃该数据报并向源主机发回 ICMP 差错报文，指出需要分片而 DF 已置位。源主机于是逐步减小数据报长度（仍置 DF＝1）继续探测，直到某个探测报文成功到达目的主机，此时的长度就是路径上的最小 MTU。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 247,
+          "quote": "源主机发送一系列的探测IP数据报，并置DF"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 63,
+          "quote": "4 需要分片并且DF置位"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 202,
+          "quote": "= 1 表示本分组必须完整到达，途中不允许分段"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "DF 为 1 表示不允许分片"
+        }
+      ]
+    },
+    {
+      "id": "Q042",
+      "question": "子网掩码是怎样把 IP 地址中的网络部分和主机部分区分开的？怎样用它求出子网地址？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "子网掩码采用与 IP 地址相同的格式，网络号和子网号对应的位全为 1，主机号对应的位全为 0；把 IP 地址与子网掩码按位相“与”，结果就是包含子网号的网络地址（子网地址）。掩码也可以简写成斜线加掩码中 1 的个数，如 202.120.3.99/27。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 215,
+          "quote": "子网掩码的网络地址部分和子网地址部分全为1"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 74,
+          "quote": "子网地址 = 子网掩码 & IP 地址"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 217,
+          "quote": "包含子网地址的网络号 = IP地址∧掩码"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "要使用子网，必须配置子网掩码"
+        }
+      ]
+    },
+    {
+      "id": "Q043",
+      "question": "为什么要对 IP 网络划分子网？划分以后，外部网络能看到这些子网吗？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "早期给每个物理网络分配一个网络号，IP 地址空间利用率有时很低，还会使路由表变得太大。划分子网从主机号中借用若干位作为子网号，把两级地址变成三级，使多个物理网络可以共用一个网络前缀；子网对外不可见，外部看来仍是一个网络，但子网之间的数据传输必须通过路由器。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 72,
+          "quote": "IP 地址空间的利用率有时很低"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 73,
+          "quote": "使得多个物理网络可以共用一个网络前缀"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "外部网络看不到子网的存在"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 212,
+          "quote": "解决的方法是允许在内部将一个网络分成若干个子网"
+        }
+      ]
+    },
+    {
+      "id": "Q044",
+      "question": "ping 命令是怎样判断目的主机是否可达的？它是否要经过传输层？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "ping 向目的站点发送 ICMP 回送（回应）请求报文，目的站点收到后必须发回 ICMP 回送回答报文，源站点收到应答（且其中的任选数据与发送的相同）就认为目的站点可达，否则不可达，并可据此估算往返时间和丢包率。ping 是应用层直接使用网络层 ICMP 的例子，不经过传输层的 TCP 或 UDP。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 242,
+          "quote": "必须向源站点发回一个ICMP回应应答报文"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 66,
+          "quote": "PING 是应用层直接使用网络层 ICMP 的例子"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "向目的主机发送 ICMP Echo 请求报文"
+        }
+      ]
+    },
+    {
+      "id": "Q045",
+      "question": "tracert（traceroute）是如何逐跳得到沿途各个路由器地址的？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "源主机依次向目的主机发送 TTL（跳数）为 1、2、3……的 IP 数据报；数据报在途经的某个路由器上 TTL 减为 0 时，该路由器丢弃它并向源主机回送 ICMP 时间超过（数据报超时）报文，源主机从中取出该路由器的 IP 地址。如此直到数据报到达目的主机，源主机就得到途经各路由器的地址及到达它们的往返时间。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 245,
+          "quote": "则该路由器回发一个ICMP数据报超时报文"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 3,
+          "quote": "向源主机发送一个 ICMP 时间超过差错报告报文"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "Traceroute 靠它得到沿途的路由器"
+        }
+      ]
+    },
+    {
+      "id": "Q046",
+      "question": "主机 A 要给同一局域网内的主机 B 发数据，但不知道 B 的 MAC 地址，ARP 是怎样把它解析出来的？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "A 先在自己的 ARP 高速缓存中查找 B 的 IP 地址，若找不到，就在本局域网内广播 ARP 请求（含 A 的 IP 地址、MAC 地址和 B 的 IP 地址）；B 收到后向 A 发回 ARP 响应告知自己的 MAC 地址，A 再把 B 的 IP 地址到 MAC 地址的映射写入高速缓存，以后直接查表，不必再发请求。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 26,
+          "quote": "则广播发送一个ARP请求报文"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 254,
+          "quote": "并把此数据帧在本物理网络内广播"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "此时主机 A 通过广播的方式发送 ARP 请求分组"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 261,
+          "quote": "ARP应答暂存于Cache或内存中"
+        }
+      ]
+    },
+    {
+      "id": "Q047",
+      "question": "IP 地址为什么要分成网络号和主机号两级？路由器转发分组时为什么只按网络号查路由表？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "IP 地址是分等级的结构：地址管理机构只分配网络号，主机号由得到该网络号的单位自行分配，便于地址管理。路由表不为每个具体主机指明路径，而只为目的主机所在的网络指明路径，路由器只根据目的网络号转发分组，这样路由表项目数大幅减少，减小了路由表所占的存储空间和查找时间。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 21,
+          "quote": "路由器仅根据目的主机所连接的网络号来转发分组"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 275,
+          "quote": "而是为目的主机所在的网络指明路径"
+        }
+      ]
+    },
+    {
+      "id": "Q048",
+      "question": "运行 RIP 的路由器收到相邻路由器 X 发来的路由信息后，按什么规则更新自己的路由表？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "先把 X 发来的 RIP 报文中所有项目的下一跳改为 X、距离都加 1，再逐项处理：原表中没有该目的网络就添加；有且下一跳正是 X，就用收到的项目替换原项目；下一跳不是 X 时，只有收到的距离更小才更新，否则什么也不做。若 3 分钟没有收到某相邻路由器的更新，就把经过它的路由标为不可达，即距离置为 16。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 4,
+          "quote": "把下一跳字段中的地址改为 X，并把所有的距离字段加 1"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 34,
+          "quote": "从i到j的时延取途经每个节点时的时延的最小值"
+        }
+      ]
+    },
+    {
+      "id": "Q049",
+      "question": "RIP 和 OSPF 都用在自治系统内部，它们各采用什么路由算法？在跟谁交换路由信息、交换什么内容以及什么时候发送更新上有什么不同？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "RIP 采用距离向量（D-V）算法，以跳数为距离（不超过 15），用 UDP 传送，按固定时间间隔只和相邻路由器交换自己的路由表；OSPF 采用链路状态（L-S）算法，用洪泛法向本自治系统（划分区域时为本区域）的所有路由器发送与相邻路由器的链路状态，只在链路状态变化时才发送更新（此外定期刷新并发送 Hello 报文维持邻居关系），各路由器据此得到一致的拓扑图并用 Dijkstra 算法计算最短路径，因此 OSPF 比 RIP 收敛快。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 283,
+          "quote": "RIP采用D-V路由算法"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 285,
+          "quote": "1990年成为标准，采用L-S路由算法"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 4,
+          "quote": "只有当链路状态发生变化时，路由器才会发送更新"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 292,
+          "quote": "路由器在其链路发生变化或收到其他路由器发来的"
+        }
+      ]
+    },
+    {
+      "id": "Q050",
+      "question": "划分子网和无分类编址 CIDR 在地址结构和作用上有什么区别？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "划分子网是在分类地址的基础上从主机号中借位作子网号，形成“网络号＋子网号＋主机号”三级地址，用子网掩码标识，且子网对外不可见；CIDR 则消除了 A、B、C 类地址和划分子网的概念，用可变长的网络前缀代替网络号和子网号，回到“网络前缀＋主机号”的两级编址（用斜线记法写前缀长度），并把前缀相同的连续地址组成地址块，实现路由聚合，使一个路由表项可以代表很多原来的分类网络。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 74,
+          "quote": "IP 地址 = [ 网络号，子网号，主机号 ]"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 81,
+          "quote": "从三级编址（使用子网掩码）又回到了两级编址"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "消除了传统 A 类、B 类和 C 类地址以及划分子网的概念"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 84,
+          "quote": "这种地址的聚合常称为路由聚合"
+        }
+      ]
+    },
+    {
+      "id": "Q051",
+      "question": "ARP 和 RARP 有什么区别？为什么现在很少再用 RARP？",
+      "split": "dev",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "ARP 由 IP 地址解析出对应的硬件（MAC）地址，由主机运行的 TCP/IP 内核自动完成；RARP 正好相反，让只知道自己硬件地址的主机（如无盘工作站）获得自己的 IP 地址，由 RARP 服务器上的应用软件实现，而且 RARP 消息不能跨路由器，每个子网都要有一台 RARP 服务器。由于这些局限，RARP 已逐渐被 BOOTP、DHCP 取代，目前很少使用。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "ARP 实现由 IP 地址得到 MAC 地址"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 28,
+          "quote": "是由主机所运行的TCP/IP内核实现的"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 30,
+          "quote": "使只知道自己硬件地址的主机能够知道其 IP 地址"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 265,
+          "quote": "RARP的消息不能跨路由器"
+        }
+      ]
+    },
+    {
+      "id": "Q052",
+      "question": "直接（定向）广播地址和有限广播地址有什么不同？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "直接（定向）广播地址的网络号为某个指定网络、主机号全为 1，用于在指定的网络上广播，路由器收到发往其直连网络的定向广播会在该网络上广播；有限广播地址的网络号和主机号都是全 1（32 位全 1），只在本地网上广播，例如无盘工作站启动时还不知道自己的网络号，就用全 1 地址广播请求。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 209,
+          "quote": "在指定网上广播 全1 全1 有限广播 在本地网上广播"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 20,
+          "quote": "[<-1 >, <-1>]有限广播地址"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 56,
+          "quote": "对于定向广播,在指定的网络上广播该数据报"
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "question": "BOOTP 和 DHCP 都能给主机分配 IP 地址，二者有什么区别？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "两者都采用客户/服务器方式。BOOTP 是基于 UDP 的高层程序，可代替 RARP 提供 IP 地址、启动文件地址和配置信息，但需要管理员手工配置 IP 地址与 MAC 地址的对应表，新主机加入 LAN 后必须等管理员分配地址并写入配置文件才能用 BOOTP 启动；DHCP 可以静态或动态地分配 IP 地址，用户不必手动配置，而且多个 LAN 可以借助各自的 DHCP 中继代理共享一台服务器。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 267,
+          "quote": "BOOTP是一个高层的程序，基于UDP"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 268,
+          "quote": "需要手工配置IP地址和MAC地址的对应表"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 270,
+          "quote": "可以静态或动态地为主机分配IP地址"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 3,
+          "quote": "用户不再需要手动配置 IP 地址等信息"
+        }
+      ]
+    },
+    {
+      "id": "Q054",
+      "question": "和 IPv4 首部相比，IPv6 的首部做了哪些简化或改变？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "IPv6 地址扩大到 128 位（16 字节）；基本首部固定为 40 字节，撤消了与分段有关的字段和首部检验和，沿途路由器也不再做分段和重组，以便更快地处理分组；选项改为放在按顺序排列的扩展头部中，由“下一个头部”字段指明类型，路由器可以简单地跳过与它无关的选项。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 305,
+          "quote": "首部的 简化：只有7个固定域，撤消了有关分段的域"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "基本首部固定为 40 字节，没有首部检验和"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 310,
+          "quote": "指出扩展头部是什么类型"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 314,
+          "quote": "沿途路由器不作分段和重组工作"
+        }
+      ]
+    },
+    {
+      "id": "Q055",
+      "question": "BGP 和 RIP、OSPF 在路由选择的目标以及交换路由信息的方式上有什么不同？为什么 BGP 不追求最佳路由？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "RIP、OSPF 用于自治系统内部，目标是求出到各网络的最短路径；BGP 用于自治系统之间，把一个 AS 看成一个节点，使用距离矢量算法但只在路由状态变化时才发送变化信息，由相邻 BGP 发言人之间建立 TCP 连接交换路由信息。由于互联网规模大、各 AS 内部协议不同而无法准确定义统一的路径度量，并且 AS 之间必须考虑管理者设定的路由策略（如禁止本 AS 的数据经过某个中间 AS、出于经济原因不为相邻 AS 传递过境数据），BGP 只能寻找一条比较好的路由，而不是最佳路由。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 4,
+          "quote": "BGP 只能寻找一条比较好的路由，而不是最佳路由"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 295,
+          "quote": "AS看成一个节点，使用的是D-V算法"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 297,
+          "quote": "AS看成一个节点，使用的是距离矢量算法"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 296,
+          "quote": "控制本AS是否为某一相邻的AS传递过境数据"
+        }
+      ]
+    },
+    {
+      "id": "Q056",
+      "question": "一个数据部分为 3800 字节的 IP 数据报被分成 3 片，前两片各携带 1400 字节数据、第 3 片携带 1000 字节，各片的片偏移字段值和 MF 标志分别是多少？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "片偏移以 8 字节为单位，等于该片数据在原数据报中的起始字节位置除以 8：第 1 片为 0/8＝0，第 2 片为 1400/8＝175，第 3 片为 2800/8＝350。MF＝1 表示后面还有分片、MF＝0 表示最后一片，所以前两片 MF 为 1，第 3 片 MF 为 0，三片的标识字段相同。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 39,
+          "quote": "偏移 = 1400/8 = 175"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 38,
+          "quote": "以 8 个字节为偏移单位"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 202,
+          "quote": "MF = 0 表示本段为本分组的最后一个段"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 1,
+          "quote": "MF 为 1 表示后面还有分片"
+        }
+      ]
+    },
+    {
+      "id": "Q057",
+      "question": "主机 A 给另一个网络中的主机 B 发 IP 数据报，中间要经过多个路由器。传送途中数据报的 IP 地址和帧的 MAC 地址分别怎样变化？ARP 在其中起什么作用？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "ARP 只解决同一物理网络上的地址映射，所以 A 先选路，再用 ARP 得到下一跳路由器在本局域网的硬件地址，把帧发给它；每个路由器对下一段重复这一过程，最后一个路由器解析出 B 的 MAC 地址后交付。整个过程中 IP 数据报的源地址和目的地址始终不变（目的地址一直是 B 的 IP 地址），而帧中的 MAC 地址随每段链路改变，例如 A 发往其他网络的帧，目的 MAC 是网关（路由器）的地址。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 28,
+          "quote": "再通过 ARP 找到下一跳路由器在本 LAN 的硬件地址"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "IP 数据报的源地址和目的地址始终不变"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 262,
+          "quote": "目的主机B的IP地址 Router 2 MAC地址"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 5,
+          "quote": "目的 MAC 都是网关的地址"
+        }
+      ]
+    },
+    {
+      "id": "Q058",
+      "question": "地址 128.14.35.7/20 属于哪个 CIDR 地址块？这个地址块一共有多少个地址，地址范围是什么？",
+      "split": "dev",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "/20 表示前 20 位为网络前缀，掩码为 255.255.240.0，与地址按位与得到网络地址 128.14.32.0，即地址块 128.14.32.0/20；主机号有 32－20＝12 位，共 2¹²＝4096 个地址，范围从 128.14.32.0 到 128.14.47.255（去掉主机号全 0 和全 1 后可分配给 4094 台主机）。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "得到网络地址 128.14.32.0"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 83,
+          "quote": "该地址块的最大地址：128.14.47.255"
+        }
+      ]
+    },
+    {
+      "id": "Q059",
+      "question": "内网主机 192.168.44.89 经 NAT 路由器访问外网 Web 服务器 202.120.1.154，请求包和返回的应答包经过 NAT 路由器时分别被怎样改写？路由器靠什么把应答送回正确的内网主机？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "请求包到达时，路由器把包中的源 IP 地址和源端口号填入 NAT 映射表，用对应表项序号取代源端口号、用选定的公开 IP 地址取代源 IP 地址（例如 192.168.44.89:33030 变为 202.120.8.70:12051），重新计算校验和后发出；应答包回来时，路由器取出其目的端口号查 NAT 表，把对应的内网 IP 地址和端口号放回目的 IP 地址和目的端口字段，再发回源主机。路由器正是靠传输层端口号区分内网主机，使多台主机共用一个公网 IP 地址（这种用端口号的 NAT 也叫 NAPT）。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 232,
+          "quote": "将对应的NAT表表项序号取代IP包中的源端口号字段"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 230,
+          "quote": "NAT后 S:202.120.8.70:12051"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 3,
+          "quote": "把传输层的端口号也用上了"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 231,
+          "quote": "利用传输层的源端口号字段"
+        }
+      ]
+    },
+    {
+      "id": "Q060",
+      "question": "路由器收到目的地址为 206.0.71.130 的分组，路由表里有 206.0.68.0/22 和 206.0.71.128/25 两项，它们是否都能匹配？最后应按哪一项转发，为什么？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "两项都匹配：目的地址与 /22 掩码 255.255.252.0 相与得 206.0.68.0，与第 1 项相符；与 /25 掩码 255.255.255.128 相与得 206.0.71.128，与第 2 项相符。按最长前缀匹配应选 206.0.71.128/25，因为网络前缀越长，地址块越小，路由就越具体。",
+      "references": [
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 87,
+          "quote": "206.0.71.128与②匹配"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 86,
+          "quote": "网络前缀越长，其地址块就越小，因而路由就越具体"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "应当采用最长前缀匹配来确定应该匹配哪一个"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 227,
+          "quote": "按掩码中含1位数最多的掩码优先做匹配"
+        }
+      ]
+    },
+    {
+      "id": "Q061",
+      "question": "传输层所说的 TSAP 是什么？在 TCP 协议里它对应的是什么？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "TSAP（传输服务访问点）就是传输层地址，两个程序建立连接时要用它指明对方是哪一个应用程序。在 TCP 中，传输层地址就是 TCP 的端口号（对应地，网络层地址 NSAP 在 IP 中就是 IP 地址）。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 14,
+          "quote": "称为传输层地址，也称为传输服务访问点"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 74,
+          "quote": "TCP的TSAP，与某一个应用程序相关"
+        }
+      ]
+    },
+    {
+      "id": "Q062",
+      "question": "UDP 的首部有多长？由哪几个字段组成？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "UDP 首部共 8 个字节，由源端口、目的端口、长度和检验和 4 个字段组成，每个字段各占 2 字节。其中长度字段表示首部加数据的总长度（以字节计），最小值为 8，即只有首部。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 20,
+          "quote": "首部字段有 8 个字节，由 4 个字段组成"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "包括源端口、目的端口、长度、检验和"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 58,
+          "quote": "包括头部和数据部分以字节计，最小值为8"
+        }
+      ]
+    },
+    {
+      "id": "Q063",
+      "question": "计算 UDP 或 TCP 检验和时要加上的“伪首部”是什么？为什么叫“伪”首部？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "伪首部是在计算检验和时临时加在 UDP 用户数据报（TCP 报文段同样如此）前面的 12 字节首部，与真正的首部和数据一起参与检验和计算。它只在计算检验和时使用，既不向下层传送，也不向上层递交，所以称为“伪”首部。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 21,
+          "quote": "这种首部只在计算UDP校验和的时候使用"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "12 字节的伪首部是为了计算检验和临时添加的"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 49,
+          "quote": "要在 TCP 报文段的前面加上 12 字节的伪首部"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 80,
+          "quote": "校验和：包括报头、数据和伪段头"
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "question": "传输层的端口号有多少位？其中熟知端口的范围是多少，其余端口一般怎么用？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "端口号长 16 位。熟知端口的数值一般为 0～1023（即小于 1024），由 TCP/IP 体系确定并公布；其余的一般端口用来随时分配给请求通信的客户进程。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 22,
+          "quote": "0~1023。这些端口号是TCP/IP体系确定"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 22,
+          "quote": "用来随时分配给请求通信的客户进程"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 74,
+          "quote": "well-known port） 端口号小于1024"
+        }
+      ]
+    },
+    {
+      "id": "Q065",
+      "question": "TCP 首部中的“数据偏移”字段表示什么？它以什么为单位？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "数据偏移占 4 位，指出 TCP 报文段的数据起始处距离报文段起始处有多远，实际上就是首部长度（也称段头长度，即首部包含多少个 32 位字）。它以 4 字节为单位，例如值为 5 表示首部长 20 字节，因此首部最长为 60 字节。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 45,
+          "quote": "数据起始处距离TCP报文段的起始处有多远"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "实际上指的是首部的长度。它占 4 位，以 4 字节为单位"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 78,
+          "quote": "段头长度：段头中包含多少个32位字"
+        }
+      ]
+    },
+    {
+      "id": "Q066",
+      "question": "TCP 首部的 RST 标志位有什么作用？",
+      "split": "dev",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "RST 是复位标志：当连接因主机崩溃或其他原因出现严重差错时，用它复位（释放）这个错误的连接，然后再重新建立连接。例如收到对方针对一个并不存在（或已失效）的连接发来的报文时，也会回复 RST，告诉对方这个连接不存在。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 79,
+          "quote": "复位由于主机崩溃或其他原因而出现的错误的连接"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 46,
+          "quote": "RST表明TCP连接出现严重差错，须释放连接"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 3,
+          "quote": "复位报文段，告诉对方这个连接不存在"
+        }
+      ]
+    },
+    {
+      "id": "Q067",
+      "question": "TCP 选项中的 MSS 指什么？它的取值范围和默认值是多少？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "MSS 即最大报文段长度，是目的站能够接收的最大数据段长度（MSS = TCP 报文长度 − TCP 首部长度），通常在连接建立时由双方在选项中说明。它的取值在 0～65535 之间，默认值为 536 字节。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 81,
+          "quote": "这个值在0到65535之间，默认值是536字节"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 50,
+          "quote": "TCP只规定了一种选项，即最大报文段长度 MSS"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 80,
+          "quote": "如连接建立时，双方说明最大的负载能力"
+        }
+      ]
+    },
+    {
+      "id": "Q068",
+      "question": "FTP、SMTP、HTTP 这些应用为什么都选用 TCP？它们默认使用哪些端口？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "这些应用都要求数据完整、可靠地送达（文件数据要可靠传输、邮件要正确到达接收方、超媒体信息要可靠交换），晚一点到也可以，因此使用面向连接、对数据有校验和重发的 TCP。默认端口为：FTP 20 和 21，SMTP 25，HTTP 80。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 76,
+          "quote": "文件传输FTP 20 21要求保证数据传输的可靠性"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 6,
+          "quote": "通信可靠，对数据有校验和重发"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "数据必须完整、晚一点到也可以的场景用 TCP"
+        }
+      ]
+    },
+    {
+      "id": "Q069",
+      "question": "DNS 和 SNMP 一般使用哪种传输层协议？为什么选它？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "它们使用 UDP：DNS（端口 53）用 UDP 是为了减少协议开销，像 DNS 查询这种一问一答的场景用 UDP 还能省去握手；SNMP（端口 161）用 UDP 是因为在网络上传输 SNMP 报文的开销小。不过 DNS 响应过大被截断或主从服务器做区域传送时，也会改用 TCP。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 23,
+          "quote": "域名系统DNS 53为了减少协议的开销"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 56,
+          "quote": "简单网络管理协议SNMP使用的传输层协议是UDP"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "只有一问一答的场景用 UDP 可以省去握手"
+        }
+      ]
+    },
+    {
+      "id": "Q070",
+      "question": "伯克利套接字中，服务器调用的 LISTEN 和 ACCEPT 原语分别起什么作用？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "LISTEN 宣布愿意接受连接，并给出排队队列的大小；ACCEPT 会阻塞调用者，直到有连接请求到达。以 Linux 为例，listen() 的 backlog 参数就是全连接队列的长度，完成三次握手的连接进入该队列，等应用调用 accept() 取走。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 9,
+          "quote": "宣布愿意接受连接，给出队列大小"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 3,
+          "quote": "backlog 参数指的是全连接队列的长度"
+        }
+      ]
+    },
+    {
+      "id": "Q071",
+      "question": "TCP 建立连接为什么需要三次握手？只握手两次会有什么问题？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "双方都要把自己的初始序号告诉对方并得到确认，B 的确认和 B 的 SYN 合并在一个报文中，所以需要三次；只握手两次时，B 的初始序号得不到确认。第三次握手还能防止已失效的、延迟到达的连接请求让服务器错误地建立连接：对方会拒绝（回复 RST），服务器随即放弃，从而妥善处理过期分组、保证连接的唯一性。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 3,
+          "quote": "只握手两次时，B 的初始序号没有得到确认"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 21,
+          "quote": "保证连接的唯一性是连接建立过程中首要考虑的问题"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 25,
+          "quote": "延时的重复请求将不会产生不良后果"
+        }
+      ]
+    },
+    {
+      "id": "Q072",
+      "question": "主动关闭连接的一方为什么要在 TIME_WAIT 状态等待 2MSL 才进入 CLOSED？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "一是确保最后一个确认能够到达：如果它丢失，对方会重传 FIN，仍处于 TIME_WAIT 的一方可以再次确认，否则只能回复 RST，对方就无法正常关闭；二是让本连接的所有报文段都从网络中消失，使之后用同一四元组建立的新连接不会收到旧连接迟到的报文段。MSL 即最大报文段寿命，2MSL 大致覆盖一个来回。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 5,
+          "quote": "确保最后一个确认能够到达"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 40,
+          "quote": "定时经过两倍报文段寿命后"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 4,
+          "quote": "进入 TIME_WAIT 状态，等待 2 MSL"
+        }
+      ]
+    },
+    {
+      "id": "Q073",
+      "question": "TCP 的快重传是怎么工作的？为什么要等收到 3 个重复确认才重传？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "接收方每收到一个失序的报文段，就重复确认最后一个按序到达的报文段；发送方连续收到 3 个重复确认时，就推断下一个报文段已经丢失并立即重传，而不必等重传定时器超时。之所以要等 3 个，是因为轻微的乱序也会产生一两个重复确认。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 67,
+          "quote": "而不必等待重传定时器超时后再重传"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 6,
+          "quote": "要等 3 个，是因为轻微乱序也会产生一两个重复确认"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 8,
+          "quote": "就重复确认最后一个按序到达的报文段"
+        }
+      ]
+    },
+    {
+      "id": "Q074",
+      "question": "接收方通告零窗口后，如果它随后发出的窗口更新报文丢失了，会出现什么问题？TCP 是怎么解决的？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "发送方收到零窗口后停止发送，而窗口更新报文不携带数据、丢失后不会重传，于是双方相互等待，出现死锁。为此发送方每收到零窗口通告就启动持续定时器，超时后向接收方发送一个很小的窗口探测报文（如仅一字节），接收方的应答会带回当前窗口大小，从而打破死锁。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 108,
+          "quote": "收到一个零窗口公告，即启动一个持续定时器"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 58,
+          "quote": "但是该通告窗口的报文却丢失了"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 7,
+          "quote": "发送方启动持续计时器，定期发送零窗口探测报文段"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 89,
+          "quote": "以防止可能的窗口公告丢失而导致的死锁"
+        }
+      ]
+    },
+    {
+      "id": "Q075",
+      "question": "TCP 的超时重传时间为什么不能设成固定值？它是如何随网络情况调整的？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "TCP 的下层是互连网环境，IP 数据报所走的路由变化很大，往返时延的方差也很大；超时值太短会把晚到的确认误判为丢失而造成不必要的重传，太长则丢包后要等很久才能恢复。因此 TCP 不使用固定的重发定时器，而是不断测量往返时间，用加权平均修正 RTT 估计值，并计算偏差 D 的加权平均，取超时值 RTT + 4D。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 51,
+          "quote": "传输层往返时延的方差也很大"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 6,
+          "quote": "所以要根据测得的往返时间动态计算"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 104,
+          "quote": "TCP不使用固定的重发定时器"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 106,
+          "quote": "超时值 = RTT + 4*D"
+        }
+      ]
+    },
+    {
+      "id": "Q076",
+      "question": "计算平均往返时延时，为什么重传过的报文段不拿来当 RTT 样本？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "这是 Karn 算法的做法：报文段重传后，收到的确认分不清是针对原来那次发送还是重传的那次，测出的往返时延不可靠。因此只要报文段重发了，就不采用它的往返时延样本，这样得出的平均往返时延和重传时间更准确。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 56,
+          "quote": "只要报文段重发了，就不采用其往返时延样本"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 7,
+          "quote": "收到确认时分不清它确认的是原来那次还是重传的那次"
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "question": "TCP 的累积确认是什么意思？如果接收方收到了字节 31、34、35，其中只有 31 是按序到达的，确认号应该是多少？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "累积确认是指确认号为 N 表示 N 之前的字节都已收到（确认号即期望收到的下一个字节的序号），接收方可以在收到多个报文段后一次确认。上例中只能对按序到达的最后一个字节 31 进行确认，所以确认号为 32。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 38,
+          "quote": "即在接收多个报文段后，一次确认"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 6,
+          "quote": "确认号为 N 表示 N 之前的字节都已收到"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 7,
+          "quote": "因此只对字节 31 进行确认，确认号为 32"
+        }
+      ]
+    },
+    {
+      "id": "Q078",
+      "question": "TCP 是怎样实现流量控制的？接收方如何告诉发送方还能发多少数据？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "TCP 采用大小可变的滑动窗口（以字节为单位）进行流量控制：接收方根据自己接收缓存的可用空间确定接收窗口 rwnd，在每次确认时把它放进首部的“窗口”字段通告给发送方（即窗口公告）。发送方据此确定自己发送窗口的上限，从而保证接收方来得及接收。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 59,
+          "quote": "将接收窗口rwnd的值放在 TCP 报文的首部"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 88,
+          "quote": "每次对接收数据确认的同时发布一个窗口公告"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 7,
+          "quote": "在确认报文的窗口字段中通告接收窗口"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 48,
+          "quote": "然后通知对方以确定对方的发送窗口的上限"
+        }
+      ]
+    },
+    {
+      "id": "Q079",
+      "question": "基于 TCP 的应用为什么会出现“粘包”和“拆包”？应用层通常怎么处理？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "TCP 面向字节流，只保证字节按顺序到达，不保留应用每次写入的边界，所以接收方一次读取可能读到几条消息拼在一起（粘包），也可能只读到一条消息的一部分（拆包）；发送方 Nagle 算法攒包、超过 MSS 的消息被分成多个报文段也会造成这种情况。解决办法是在应用层约定消息边界，常用固定长度、分隔符和长度字段三种方式。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 8,
+          "quote": "不保留应用每次写入的边界"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 9,
+          "quote": "解决方法是在应用层约定消息的边界"
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "question": "远程过程调用 RPC 是怎样让程序像调用本地过程一样请求远端服务的？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "RPC 把网络中的请求—应答交互表示成过程调用：客户在本地调用 Client stub，stub 把参数封装（marshal）成消息，由客户机操作系统内核发送到服务器；服务器内核收到后交给 Server stub 拆封参数并调用服务器上的过程，应答沿同一路径逆向返回。这样网络运作的细节对程序员是屏蔽的，RPC 是 UDP 的一个重要应用。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 61,
+          "quote": "RPC对程序员屏蔽了网络运作的细节"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 63,
+          "quote": "把参数封装（marshal）成消息"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 62,
+          "quote": "Client stub 将参数封装并发送"
+        }
+      ]
+    },
+    {
+      "id": "Q081",
+      "question": "TCP 的流量控制和拥塞控制有什么区别？两者最后怎样共同决定发送方能发多少？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "流量控制是为了让接收方来得及接收、避免接收端过载，依据的是接收方的缓冲区（接收窗口 rwnd）；拥塞控制是为了降低整个网络的拥塞程度、避免链路瓶颈，发送方用拥塞窗口 cwnd 反映网络的容量。实际的发送窗口取 rwnd 和 cwnd 两者中的较小值。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 63,
+          "quote": "避免收端过载•避免链路瓶颈"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 7,
+          "quote": "而拥塞控制是为了降低整个网络的拥塞程度"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 93,
+          "quote": "接收方承认的接收窗口表示接收缓冲区的容量"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 64,
+          "quote": "发送窗口的取值依据拥塞窗口和接收窗口中的较小的值"
+        }
+      ]
+    },
+    {
+      "id": "Q082",
+      "question": "TCP 和 UDP 在连接方式、可靠性、通信对象和数据单位上有哪些区别？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "UDP 是无连接的，尽最大努力交付、不保证可靠，没有拥塞控制，面向报文，支持一对一、一对多、多对多等交互通信；TCP 是面向连接的，提供可靠交付，有流量控制和拥塞控制，面向字节流，每条连接只能是点对点（一对一）的全双工通信。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 18,
+          "quote": "UDP同时支持点到点和多点之间的通信"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 28,
+          "quote": "TCP只能进行点到点的通信"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 1,
+          "quote": "每一条 TCP 连接只能是点对点的（一对一）"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 56,
+          "quote": "无连接的数据报协议，它不提供可靠性服务"
+        }
+      ]
+    },
+    {
+      "id": "Q083",
+      "question": "慢开始和拥塞避免阶段的拥塞窗口增长方式有什么不同？什么时候从慢开始转入拥塞避免？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "慢开始从 cwnd 为 1 个报文段开始，每经过一个传输轮次 cwnd 加倍，按指数增长；当 cwnd 增长到慢开始门限 ssthresh 时转入拥塞避免，此后每个传输轮次 cwnd 只增加一个报文段，按线性增长。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 65,
+          "quote": "每经过一个传输轮次，cwnd加倍"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 66,
+          "quote": "每经过一个传输轮次，cwnd只增大一个报文段"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 8,
+          "quote": "拥塞避免阶段每个轮次只将 cwnd 加 1"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 97,
+          "quote": "按指数增加（成倍），到达临界值后将按线性增加"
+        }
+      ]
+    },
+    {
+      "id": "Q084",
+      "question": "同样是发现丢包，TCP 在重传超时和收到 3 个重复确认这两种情况下，对 ssthresh 和 cwnd 的调整有什么不同？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "发生超时时，把 ssthresh 设为当前拥塞窗口的一半，cwnd 降为 1 个报文段（最大报文段长度），重新执行慢开始；收到 3 个重复确认时立即快重传，同样令 ssthresh 为 cwnd 的一半，但 cwnd 直接设为新的 ssthresh 并执行拥塞避免（快恢复）。这是因为重复确认说明后面的报文段还能到达，网络只是轻度拥塞，不必像超时那样从 1 重新开始。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 97,
+          "quote": "则将临界值置为当前拥塞窗口的1/2"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 65,
+          "quote": "拥塞超时的时候，将拥塞窗口cwnd设置成一个报文"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 67,
+          "quote": "cwnd（新）=ssthresh"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 8,
+          "quote": "网络只是轻度拥塞，不必像超时那样从 1 重新开始"
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "question": "TCP 建立连接三次握手就够了，为什么释放连接通常要四次挥手？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "握手时 B 对 A 的确认可以和 B 自己的 SYN 合并在一个报文段里发出，所以三次即可；而 TCP 是全双工的，两个方向要分别关闭，A 的 FIN 只表示 A 不再发送，B 可能还有数据要发。所以 B 先回复确认（连接进入半关闭状态），等上层应用也同意关闭后才发出自己的 FIN，确认和 FIN 中间隔着一段时间只能分开发送，因此多了一次。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 4,
+          "quote": "挥手时 B 的确认和 FIN 通常隔着一段时间"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 3,
+          "quote": "B 的确认和 B 的 SYN 合并在了一个报文中"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 33,
+          "quote": "FIN = 1, Seq = m 半关闭状态"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 86,
+          "quote": "TCP B用户应用程序确认同意关闭"
+        }
+      ]
+    },
+    {
+      "id": "Q086",
+      "question": "传输连接的非对称释放和对称释放有什么区别？各自存在什么问题？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "非对称释放是任何一方中止连接，连接就立即中断，缺陷是可能丢失数据（例如一方在对方数据还没收完时突然发出断开请求）；对称释放是 A 提出中止请求、B 同意后才中止，适合每个进程有固定数量的数据要发、清楚知道何时发完的情况，其问题在于 B 无法确定 A 是否收到了自己的确认。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 29,
+          "quote": "缺陷：可能导致数据丢失"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 30,
+          "quote": "突然释放连接将造成数据丢失"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 31,
+          "quote": "A提出中止请求，B同意即中止"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 32,
+          "quote": "适用于每个用户进程有固定数量的数据需要发送"
+        }
+      ]
+    },
+    {
+      "id": "Q087",
+      "question": "传输层的向上多路复用和向下多路复用有什么区别？各自是为了什么？",
+      "split": "dev",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "向上多路复用是多个传输层连接共用一个网络层连接，目的是提高网络层连接的利用率；向下多路复用是一个传输层连接同时使用多个网络层连接来发送数据，目的是增加有效带宽、提高传输速率。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 45,
+          "quote": "多个传输层的连接共用一个网络层的连接"
+        }
+      ]
+    },
+    {
+      "id": "Q088",
+      "question": "网络层和传输层都提供“逻辑通信”，两者有什么区别？",
+      "split": "dev",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "网络层（IP 协议）提供的是主机之间的逻辑通信，只负责把分组尽力交付到目的主机；传输层（TCP 和 UDP）提供的是应用进程之间的逻辑通信，把数据交给主机中对应的进程，并向上屏蔽网络层的细节。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 8,
+          "quote": "IP 协议的作用范围（提供主机之间的逻辑通信）"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 1,
+          "quote": "传输层提供进程之间的逻辑通信"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 9,
+          "quote": "网络层:用于在主机之间进行通信的抽象"
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "question": "TIME_WAIT 和 CLOSE_WAIT 分别出现在连接释放的哪一方？如果大量出现，各自通常说明什么？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "TIME_WAIT 出现在主动关闭的一方（收到对方 FIN 并发出确认后等待 2MSL），本身是正常状态，大量积累通常是频繁使用短连接造成的，会消耗内核内存，客户端侧还可能耗尽本地端口；CLOSE_WAIT 出现在被动关闭的一方，表示对方已经关闭而本方应用还没有调用 close()，大量堆积通常是程序问题，如异常分支没有关闭连接或从连接池借出的连接没有归还。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 5,
+          "quote": "TIME_WAIT 出现在主动关闭的一方"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 5,
+          "quote": "CLOSE_WAIT 出现在被动关闭的一方"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 4,
+          "quote": "B 收到之后发出确认，进入 CLOSE_WAIT 状态"
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "question": "一条 TCP 连接的慢开始门限最初为 16 个报文段，拥塞窗口涨到 20 时发生超时，之后涨到 12 时又收到 3 个重复确认。这两次事件后门限分别变为多少？随后各执行什么算法？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "超时后 ssthresh = 20/2 = 10，cwnd 重置为 1 个报文段重新执行慢开始，增长到 10 后转入拥塞避免；收到 3 个重复确认时执行快重传，ssthresh = 12/2 = 6，cwnd 直接设为 6 并执行拥塞避免（快恢复），不再从 1 开始。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 72,
+          "quote": "在cwnd = 20的时候发生了网络的超时"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 67,
+          "quote": "直接执行拥塞避免算法"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 8,
+          "quote": "因此执行快恢复，令 ssthresh = cwnd / 2"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 97,
+          "quote": "并使拥塞窗口恢复到最大的数据段长度"
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "question": "主机甲的拥塞窗口为 5000 字节，每个报文段 1000 字节、初始序号为 1。甲连续发出两个报文段后，收到对第一个报文段的确认，其中通告的接收窗口为 3000 字节。这时甲还能继续发送哪些序号的报文段？",
+      "split": "dev",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "发送窗口取接收窗口和拥塞窗口中的较小者，即 min(5000, 3000) = 3000 字节；第二个报文段（序号 1001）的 1000 字节尚未得到确认，所以甲还能再发 3000 − 1000 = 2000 字节，即序号为 2001 和 3001 的两个报文段。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 74,
+          "quote": "TCP报文段的序号分别是：2001和3001"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 64,
+          "quote": "发送窗口的取值依据拥塞窗口和接收窗口中的较小的值"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 93,
+          "quote": "接收窗口和拥塞窗口，两者取其小"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 8,
+          "quote": "它取拥塞窗口和接收方通告的窗口中的较小值"
+        }
+      ]
+    },
+    {
+      "id": "Q092",
+      "question": "服务器收到客户端的 TPDU 后崩溃并重启，为什么不论它是先发确认还是先执行写操作，都可能无法正确恢复？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "重启后客户端只能根据自己处于 S1（有一个未确认的 TPDU）还是 S0（没有未确认的 TPDU）来决定是否重发，而服务器发确认和执行写操作不能同时进行。若先确认后写、中间崩溃，客户端处于 S0 不再重发，会丢失一个 TPDU；若先写后确认、中间崩溃，客户端处于 S1 会重传，服务器输出流中就会出现无法检测的重复 TPDU，所以传输层无法彻底解决，要由高一层协议处理。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 50,
+          "quote": "重新连接后，客户端可能处于两种状态之一"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 52,
+          "quote": "传输层无法彻底解决该问题，将由高一层协议处理"
+        }
+      ]
+    },
+    {
+      "id": "Q093",
+      "question": "用三次握手方式释放连接时，如果主机 2 回送的 DR 丢失了，甚至之后双方重发的报文都到不了对方，两台主机最后会怎么处理？",
+      "split": "dev",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "主机 1 发出 DR 时已启动计时器，超时仍未收到主机 2 的 DR 就重新发送 DR 并重新计时，之后若顺利就按正常的三次握手释放连接。如果线路持续受到干扰、双方重发的 TPDU 都无法到达，主机 2 会在计时器超时后自行释放连接，主机 1 则在 N 次重发和超时后放弃努力，也释放连接。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 38,
+          "quote": "于是又重新发送DR并启动计时器"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 40,
+          "quote": "经过n次重发和超时后只能无奈地放弃努力并释放连接"
+        }
+      ]
+    },
+    {
+      "id": "Q094",
+      "question": "开发实时对战游戏时，玩家位置每 50 ms 上报一次，用 TCP 还是 UDP 传更合适？为什么？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "更适合用 UDP。位置更新过时就没有用、宁可丢掉，而 TCP 的可靠按序是有代价的：一个报文段丢失后，后面已到达的数据也要等它重传成功才能交给应用，延迟会明显变大；UDP 不需要握手、丢包时不等重传，丢失的那条由下一次更新补上，符合强调实时性的应用宜选 UDP 的原则。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "数据过时就没有用、宁可丢掉的场景用 UDP"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 1,
+          "quote": "后面已经到达的数据也要等它重传成功"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 14,
+          "quote": "强调实时应用要求，那么选择UDP为宜"
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "question": "IP 只提供尽力而为的交付，TCP 是靠哪些机制在它之上实现可靠、按序传输的？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "主要靠序号确认、超时重传和定时器设置：TCP 给每个字节编号，接收方据此丢弃重复数据、把乱序到达的数据排好顺序，并用确认号告诉发送方已收到哪些；发送方在定时器超时仍未收到确认（或收到多个重复确认）时重传。此外首部和数据都参与检验和计算，出错的报文段直接丢弃，滑动窗口、流量控制和拥塞控制则让发送速率不超过接收方和网络的处理能力。",
+      "references": [
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 29,
+          "quote": "（1）序号确认机制（2）超时重传机制"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 6,
+          "quote": "丢弃重复的数据、把乱序到达的数据排好顺序"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 72,
+          "quote": "而TCP将在IP的基础上提供可靠性服务"
+        }
+      ]
+    },
+    {
+      "id": "Q096",
+      "question": "RTP 运行在 UDP 之上，自身也不做重传，那么接收方怎样发现丢包、消除抖动？RTCP 又负责什么？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "RTP 给每个流的数据包连续编号（顺序号），接收方据此判断是否有包丢失；每个包还带有相对于流中第一个包的时间戳，帮助接收方消除抖动并实现多个流的同步。RTP 没有流量控制、差错控制、应答和重传机制，它的姐妹协议 RTCP 不传输数据，而是处理反馈（延时、抖动、带宽、拥塞等）、同步和用户接口，让源端据此调整传输速率和编码方式。",
+      "references": [
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 67,
+          "quote": "接收方可以根据此编号确定是否有数据包丢失"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 69,
+          "quote": "顺序号：RTP包的序号，以此检查是否丢包"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 70,
+          "quote": "RTCP处理反馈、同步和用户接口，而不传输数据"
+        }
+      ]
+    },
+    {
+      "id": "Q097",
+      "question": "TCP/IP 体系结构中的网络接口层，对应五层协议里的哪几层？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "网络接口层相当于把五层协议中的数据链路层和物理层合并为一层，所以 TCP/IP 只有四层。这一层也称为网络接入层或主机至网络层。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-概述.md",
+          "page": 2,
+          "quote": "数据链路层和物理层合并为网络接口层"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 10,
+          "quote": "网络接口层或称：网络接入层、或主机至网络层"
+        }
+      ]
+    },
+    {
+      "id": "Q098",
+      "question": "电路交换和分组交换在占用线路的方式上有什么不同？为什么说电路交换不适合传送计算机数据？",
+      "split": "dev",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "电路交换在通信前要建立一条专用通路，沿途预留固定带宽，并在整个通信过程中始终占用；计算机数据是突发出现的，线路大部分时间空闲，利用率往往不到 10%。分组交换把数据切成带首部（含源地址和目的地址）的分组，由路由器存储转发，不同通信的分组可以交替使用同一条线路，不需要事先建立连接、独占线路，代价是分组可能要在路由器中排队。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-概述.md",
+          "page": 1,
+          "quote": "沿途为它预留固定的带宽"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-概述.md",
+          "page": 1,
+          "quote": "不同通信的分组可以交替使用同一条线路"
+        }
+      ]
+    },
+    {
+      "id": "Q099",
+      "question": "通过 100 Mbit/s 的光纤链路从北京向约 2000 km 外的广州发送一个 1500 字节的帧，传输时延和传播时延各约是多少？想把这段通信的时延降下来，加大链路带宽有用吗？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "传输时延 = 数据帧长度 ÷ 传输速率 = 12000 bit ÷ 10^8 bit/s = 0.12 ms；光纤中信号传播速度约 2×10^8 m/s，2000 km 的线路传播时延约 10 ms，比传输时延大将近两个数量级。传输时延取决于数据量和带宽，而传播时延只取决于距离，提高带宽不能缩短传播时延，因此这里加大带宽对总时延几乎没有帮助。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-概述.md",
+          "page": 1,
+          "quote": "传输时延 = 数据帧长度 l（bit）/ 传输速率"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-概述.md",
+          "page": 2,
+          "quote": "线路传播时延约为 10 ms"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-概述.md",
+          "page": 2,
+          "quote": "提高带宽不能缩短传播时延"
+        }
+      ]
+    },
+    {
+      "id": "Q100",
+      "question": "16-QAM 调制中一个码元能携带几个比特？为什么是这个数？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "能携带 4 个比特。16-QAM 用 16 种不同的振幅和相位组合来表示数据，正好对应 4 个比特的 16 种取值，所以一个码元（一段固定时长的载波波形）就能传输 4 个比特。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-物理层.md",
+          "page": 1,
+          "quote": "正好对应 4 个比特的 16 种取值"
+        }
+      ]
+    },
+    {
+      "id": "Q101",
+      "question": "链路层是怎样实现透明传输的？如果帧的数据里碰巧出现了和帧定界控制字符相同的字节怎么办？",
+      "split": "dev",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "链路层用字节填充：发送端在数据中出现的控制字符前插入转义字符 ESC，数据里本来就有的 ESC 前面也再插入一个 ESC，接收端删去这些转义用的 ESC 还原出原始数据。填充和删除都由链路层完成，上层交下来什么数据都能原样传过去、察觉不到 ESC 的存在，所以称为透明传输。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 1,
+          "quote": "发送端在数据中的控制字符前面插入转义字符 ESC"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 1,
+          "quote": "察觉不到 ESC 的存在，因此称为透明传输"
+        }
+      ]
+    },
+    {
+      "id": "Q102",
+      "question": "以太网采用 CSMA/CD 时，站点检测到碰撞后要等多久再重发？这个等待时间是怎么确定的？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "站点停止发送后按截断二进制指数退避算法确定等待时间：从整数集合 {0, 1, …, 2^k-1} 中随机取一个数 r，等待 r 倍的争用期（2τ，τ 为端到端传播时延）再重传，其中 k = min(重传次数, 10)。共尝试 16 次（首次发送加 15 次重传）仍不成功，就丢弃该帧。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 2,
+          "quote": "然后取 r 倍的争用期作为重传等待时间"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 2,
+          "quote": "其中 k = min(重传次数, 10)"
+        }
+      ]
+    },
+    {
+      "id": "Q103",
+      "question": "频分复用和时分复用为什么不太适合突发的计算机数据？统计时分复用做了什么改进？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "使用频分复用或时分复用时，主机在整个通信过程中一直占用分给它的那部分信道资源，而计算机数据具有突发性，没有数据时这部分资源也不让给其它用户，所以信道利用率不高。统计时分复用不再固定每个用户在时分复用帧中的位置，只要有数据就集中起来组成统计时分复用帧再发送。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 1,
+          "quote": "这两种方式对信道的利用率都不高"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 1,
+          "quote": "不固定每个用户在时分复用帧中的位置"
+        }
+      ]
+    },
+    {
+      "id": "Q104",
+      "question": "集线器和交换机都能用来连接以太网中的主机，二者有什么区别？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "集线器是物理层设备，作用于比特而不是帧：把到达的比特重新生成并放大后发送到其它所有接口，同时收到两个接口的帧就会发生碰撞。交换机是链路层设备，能根据 MAC 地址进行存储转发，每个接口独立工作，全双工时不会发生碰撞；目前以太网已用交换机替代了集线器。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 2,
+          "quote": "集线器是一种物理层设备，作用于比特而不是帧"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 3,
+          "quote": "交换机替代了集线器，交换机是一种链路层设备"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 6,
+          "quote": "物理层互联设备：集线器（hub）"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 6,
+          "quote": "数据链路层互联设备：网桥(bridge)或交换机"
+        }
+      ]
+    },
+    {
+      "id": "Q105",
+      "question": "MAC 地址有多长？一台电脑是不是只有一个 MAC 地址？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "MAC 地址是链路层地址，长 6 字节（48 位），用来唯一标识网络适配器（网卡）。一台主机有多少个网络适配器就有多少个 MAC 地址，例如同时有无线和有线网络适配器的笔记本电脑就有两个 MAC 地址。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 2,
+          "quote": "长度为 6 字节（48 位），用于唯一标识网络适配器"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-链路层.md",
+          "page": 2,
+          "quote": "一台主机拥有多少个网络适配器就有多少个 MAC 地址"
+        }
+      ]
+    },
+    {
+      "id": "Q106",
+      "question": "电子邮件中的 MIME 是做什么用的？它取代了 SMTP 吗？",
+      "split": "dev",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "最初的 SMTP 只能发送 7 位的 ASCII 码，MIME（多用途互联网邮件扩展）让邮件可以发送二进制文件。MIME 并没有改动或取代 SMTP，而是增加了邮件主体的结构，定义了非 ASCII 码的编码规则。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 3,
+          "quote": "最初的 SMTP 只能发送 7 位的 ASCII 码"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 3,
+          "quote": "MIME 并没有改动或者取代 SMTP"
+        }
+      ]
+    },
+    {
+      "id": "Q107",
+      "question": "FTP 服务器上的 21 号端口和 20 号端口分别用来干什么？",
+      "split": "test",
+      "category": "术语查询",
+      "answerable": true,
+      "reference_answer": "21 号端口用于控制连接：服务器在 21 端口等待客户端连接，客户端通过这条连接把命令传给服务器并收回应答。20 号端口是主动模式下服务器主动建立数据连接时默认使用的源端口，数据连接用来传送文件数据；被动模式下则由服务器另选监听端口并告知客户端，由客户端发起数据连接。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 2,
+          "quote": "服务器打开端口号 21 等待客户端的连接"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 2,
+          "quote": "服务器端主动建立数据连接，默认使用源端口 20"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 3,
+          "quote": "控制连接 21，主动模式的默认数据端口 20"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 76,
+          "quote": "文件传输FTP 20 21"
+        }
+      ]
+    },
+    {
+      "id": "Q108",
+      "question": "DNS 查询为什么一般用 UDP 而不用 TCP？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "一次 DNS 查询只是一问一答，报文通常只有几十到几百字节，用 UDP 一个往返就能得到结果；而 TCP 还要先三次握手，服务器也要为每个连接保存状态，协议开销更大。代价是可靠性要由发起查询的一方自己保证，超时没有收到响应就重发查询。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 2,
+          "quote": "用 UDP 一个往返就能得到结果"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-传输层.md",
+          "page": 2,
+          "quote": "用 UDP 可以省去握手，例如 DNS 查询"
+        },
+        {
+          "document_name": "NJUPT_第6章-传输层.pdf",
+          "page": 23,
+          "quote": "域名系统DNS 53为了减少协议的开销"
+        },
+        {
+          "document_name": "SJTU_Chap6.pdf",
+          "page": 56,
+          "quote": "协议开销也较小、效率较高"
+        }
+      ]
+    },
+    {
+      "id": "Q109",
+      "question": "新接入网络的主机用 DHCP 申请 IP 地址时，要和 DHCP 服务器交换哪几种报文？各起什么作用？",
+      "split": "test",
+      "category": "概念解释",
+      "answerable": true,
+      "reference_answer": "客户端先在子网内广播 Discover 报文（源地址 0.0.0.0:68、目的地址 255.255.255.255:67，放在 UDP 中），DHCP 服务器收到后回复 Offer 报文，提供客户端所需的地址等配置信息。客户端可能收到多个 Offer，选定一个后广播 Request 报文指明选中的服务器，其它服务器由此知道自己的 Offer 未被选中；被选中的服务器发送 Ack 报文确认分配，客户端检查地址无冲突后使用这些配置。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 3,
+          "quote": "客户端发送 Discover 报文"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 3,
+          "quote": "DHCP 服务器发送 Ack 报文确认地址分配"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 271,
+          "quote": "客户首先广播一条包含它自己的客户编号的报文"
+        },
+        {
+          "document_name": "SJTU_Chap5.pdf",
+          "page": 272,
+          "quote": "选中的服务器发送一条应答报文DHCP ACK"
+        }
+      ]
+    },
+    {
+      "id": "Q110",
+      "question": "DNS 解析中的递归查询和迭代查询有什么区别？各自发生在谁和谁之间？",
+      "split": "test",
+      "category": "知识比较",
+      "answerable": true,
+      "reference_answer": "主机向本地 DNS 服务器发出的是递归查询，主机只等待最终结果；本地 DNS 服务器向根服务器、顶级域服务器和权威服务器发出的是迭代查询，由它自己一步步问下去。迭代过程中根服务器和顶级域服务器通常返回下一级权威服务器的 NS 记录，由权威服务器返回最终的 IP 地址。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 1,
+          "quote": "主机到本地 DNS 服务器是递归查询"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 1,
+          "quote": "本地 DNS 服务器到其它服务器是迭代查询"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 1,
+          "quote": "前两者通常返回下一级权威服务器的 NS 记录"
+        }
+      ]
+    },
+    {
+      "id": "Q111",
+      "question": "主机已经通过 DHCP 拿到了 DNS 服务器和默认网关的 IP 地址，为什么发第一个 DNS 查询之前还要先发 ARP 请求？之后发往 DNS 服务器的帧里，目的 MAC 和目的 IP 分别填谁的？",
+      "split": "test",
+      "category": "综合分析",
+      "answerable": true,
+      "reference_answer": "DNS 服务器不在本网络，数据报要先交给网关路由器，而 DHCP 只给出了网关的 IP 地址，以太网帧却需要网关的 MAC 地址，所以主机先广播 ARP 请求查询网关的 MAC 地址，并把这个映射记入 ARP 缓存。之后发往 DNS 服务器的帧，目的 MAC 填网关的 MAC 地址，而 IP 数据报的目的地址仍是 DNS 服务器的 IP 地址，因为 IP 地址在转发途中始终不变，MAC 地址随着链路改变。",
+      "references": [
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 5,
+          "quote": "而以太网帧需要的是它的 MAC 地址"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-应用层.md",
+          "page": 5,
+          "quote": "目的 MAC 都是网关的地址"
+        },
+        {
+          "document_name": "CS-Notes_计算机网络-网络层.md",
+          "page": 2,
+          "quote": "而 MAC 地址随着链路的改变而改变"
+        },
+        {
+          "document_name": "NJUPT_第5章_网络互联-1.pdf",
+          "page": 28,
+          "quote": "再通过 ARP 找到下一跳路由器在本 LAN 的硬件地址"
+        }
+      ]
+    },
+    {
+      "id": "Q112",
+      "question": "曼彻斯特编码是怎样表示比特 0 和 1 的？",
+      "split": "dev",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q113",
+      "question": "WebSocket 建立连接时客户端要发送哪些特殊的请求头？",
+      "split": "dev",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q114",
+      "question": "RSA 公钥加密算法的基本原理是什么？",
+      "split": "dev",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q115",
+      "question": "这门课的期末考试占总评成绩的多少？",
+      "split": "dev",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q116",
+      "question": "奈奎斯特定理和香农定理分别给出了信道传输速率的什么极限？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q117",
+      "question": "Wi-Fi 6 引入的 OFDMA 技术解决了什么问题？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q118",
+      "question": "5G 的网络切片是什么意思？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q119",
+      "question": "OpenFlow 交换机的流表项包含哪些字段？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q120",
+      "question": "交换机运行生成树协议时是怎么选出根网桥的？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q121",
+      "question": "MQTT 协议的三种 QoS 等级分别是什么？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q122",
+      "question": "VXLAN 为什么选择用 UDP 来封装二层帧？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q123",
+      "question": "数字签名如何保证报文的不可否认性？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q124",
+      "question": "单模光纤和多模光纤有什么区别？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q125",
+      "question": "LoRa 和 NB-IoT 这两种物联网通信技术有什么区别？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q126",
+      "question": "操作系统中的 LRU 页面置换算法是怎么工作的？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q127",
+      "question": "银行家算法是如何避免死锁的？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q128",
+      "question": "数据库事务的 ACID 特性分别指什么？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q129",
+      "question": "快速排序的平均时间复杂度是多少？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    },
+    {
+      "id": "Q130",
+      "question": "本课程的实验报告应该在什么时候提交？",
+      "split": "test",
+      "category": "资料外问题",
+      "answerable": false,
+      "reference_answer": "课程资料中没有相关内容，应明确说明无法依据资料回答。",
+      "references": []
+    }
+  ]
+}

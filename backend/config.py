@@ -2,9 +2,11 @@
 from pathlib import Path
 import threading
 from typing import Literal
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
+VERSION = "2.0.0"
 KeepAlive = Literal["30s", "1m", "5m", "10m"]
 runtime_settings_lock = threading.Lock()
 
@@ -21,7 +23,31 @@ class Settings(BaseSettings):
     chunk_size: int = 600
     chunk_overlap: int = 100
     context_budget: int = 3000
-    min_similarity: float = 0.45
+    # 向量/融合模式拒答门槛：在真实课程语料开发集（26 题）上按可回答题与资料外题的最高相似度分界标定
+    min_similarity: float = 0.54
+    # -------------------- v2.0.0 上传、解析与 OCR -------------------- #
+    max_upload_mb: int = Field(default=500, ge=1, validation_alias=AliasChoices("RAGQA_MAX_UPLOAD_MB", "MAX_UPLOAD_MB"))
+    ocr_enabled: bool = True
+    ocr_min_chars: int = 30
+    ocr_min_confidence: float = 0.6
+    ocr_dpi: int = 200
+    ocr_threads: int = 4
+    # -------------------- 多轮对话、检索增强与练习 -------------------- #
+    history_turns: int = 3
+    bm25_min_coverage: float = 0.5
+    enable_rerank: bool = False
+    rerank_model_dir: Path = ROOT / "data" / "models" / "bge-reranker-base"
+    rerank_candidates: int = 20
+    # 重排序推理线程数：混合架构 CPU 上用满全部物理核会把能效核拉进来，反而更慢
+    rerank_threads: int = Field(default=8, ge=1)
+    quiz_batch_size: int = 3
+    quiz_multi_partial: float = 0.5
+
+    @field_validator("data_dir", "rerank_model_dir")
+    @classmethod
+    def project_relative(cls, value):
+        """相对路径一律相对仓库根目录解析，避免依赖启动时的工作目录。"""
+        return value if value.is_absolute() else ROOT / value
 
 
 settings = Settings()

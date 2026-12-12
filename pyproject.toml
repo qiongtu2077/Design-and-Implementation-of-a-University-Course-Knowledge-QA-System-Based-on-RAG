@@ -1,0 +1,60 @@
+[project]
+name = "zhike-ragqa"
+version = "2.0.0"
+description = "知课 · 基于检索增强生成的高校课程知识问答系统"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic-settings>=2.8,<3",
+    "httpx>=0.28,<1",
+    "python-multipart>=0.0.20,<1",
+    "PyMuPDF>=1.26,<2",
+    "python-pptx>=1.0,<2",
+    "python-docx>=1.1,<2",
+    "qdrant-client>=1.15,<2",
+    "rank-bm25==0.2.2",
+    "jieba==0.42.1",
+    "rapidocr-onnxruntime>=1.4,<2",
+    "pillow>=10",
+    "numpy>=1.26",
+    "tokenizers>=0.21,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10"]
+report = ["matplotlib>=3.9,<4", "playwright>=1.50,<2"]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "report"]
+# 保持 v1.0.0 已在 RTX 4060 上验收过的依赖版本，新增依赖由 uv.lock 固定。
+constraint-dependencies = [
+    "fastapi==0.162.7",
+    "starlette==1.10.0",
+    "uvicorn==0.54.0",
+    "pydantic==2.14.3",
+    "pydantic-settings==2.16.3",
+    "pydantic_core==2.50.4",
+    "httpx==0.28.1",
+    "httpcore==1.0.9",
+    "python-multipart==0.0.33",
+    "pymupdf==1.28.2",
+    "python-pptx==1.0.2",
+    "qdrant-client==1.20.0",
+    "numpy==2.4.6",
+    "pillow==13.0.0",
+    "lxml==6.1.3",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest_tmp"
+filterwarnings = [
+    "ignore::DeprecationWarning:jieba.*",
+    "ignore::DeprecationWarning:fastapi.telemetry.*",
+    "ignore:invalid escape sequence:DeprecationWarning",
+    "ignore:invalid escape sequence:SyntaxWarning",
+]

@@ -1,0 +1,4543 @@
+{
+  "mapping": {
+    "Q001-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q001",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q001-2": {
+      "group": "structure_vector",
+      "sample_id": "Q001",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q001-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q001",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q001-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q001",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q001-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q001",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q001-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q001",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q002-1": {
+      "group": "structure_vector",
+      "sample_id": "Q002",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q002-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q002",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q002-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q002",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q002-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q002",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q002-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q002",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q002-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q002",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q003-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q003",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q003-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q003",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q003-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q003",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q003-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q003",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q005-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q005",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q005-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q005",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q005-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q005",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q005-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q005",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q005-5": {
+      "group": "structure_vector",
+      "sample_id": "Q005",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q005-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q005",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q007-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q007",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q007-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q007",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q007-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q007",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q007-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q007",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q008-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q008",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q008-2": {
+      "group": "structure_vector",
+      "sample_id": "Q008",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q008-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q008",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q008-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q008",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q008-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q008",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q008-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q008",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q009-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q009",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q009-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q009",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q009-3": {
+      "group": "structure_vector",
+      "sample_id": "Q009",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q009-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q009",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q009-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q009",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q009-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q009",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q011-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q011",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q011-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q011",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q011-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q011",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q011-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q011",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q011-5": {
+      "group": "structure_vector",
+      "sample_id": "Q011",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q011-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q011",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q012-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q012",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q012-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q012",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q012-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q012",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q012-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q012",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q012-5": {
+      "group": "structure_vector",
+      "sample_id": "Q012",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q012-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q012",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q013-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q013",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q013-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q013",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q013-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q013",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q014-1": {
+      "group": "structure_vector",
+      "sample_id": "Q014",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q014-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q014",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q014-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q014",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q014-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q014",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q014-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q014",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q014-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q014",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q015-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q015",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q015-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q015",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q015-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q015",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q015-4": {
+      "group": "structure_vector",
+      "sample_id": "Q015",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q015-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q015",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q015-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q015",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q016-1": {
+      "group": "structure_vector",
+      "sample_id": "Q016",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q016-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q016",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q016-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q016",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q016-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q016",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q016-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q016",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q016-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q016",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q017-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q017",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q017-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q017",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q017-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q017",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q017-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q017",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q017-5": {
+      "group": "structure_vector",
+      "sample_id": "Q017",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q020-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q020",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q020-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q020",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q020-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q020",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q020-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q020",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q020-5": {
+      "group": "structure_vector",
+      "sample_id": "Q020",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q020-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q020",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q021-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q021",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q021-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q021",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q021-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q021",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q021-4": {
+      "group": "structure_vector",
+      "sample_id": "Q021",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q021-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q021",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q021-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q021",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q022-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q022",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q022-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q022",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q022-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q022",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q022-4": {
+      "group": "structure_vector",
+      "sample_id": "Q022",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q022-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q022",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q022-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q022",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q023-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q023",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q023-2": {
+      "group": "structure_vector",
+      "sample_id": "Q023",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q023-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q023",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q023-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q023",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q023-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q023",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q024-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q024",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q024-2": {
+      "group": "structure_vector",
+      "sample_id": "Q024",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q024-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q024",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q024-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q024",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q024-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q024",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q024-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q024",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q025-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q025",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q025-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q025",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q025-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q025",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q025-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q025",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q025-5": {
+      "group": "structure_vector",
+      "sample_id": "Q025",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q025-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q025",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q027-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q027",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q027-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q027",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q027-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q027",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q027-4": {
+      "group": "structure_vector",
+      "sample_id": "Q027",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q027-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q027",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q027-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q027",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q028-1": {
+      "group": "structure_vector",
+      "sample_id": "Q028",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q028-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q028",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q028-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q028",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q028-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q028",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q028-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q028",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q028-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q028",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q029-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q029",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q029-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q029",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q029-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q029",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q029-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q029",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q029-5": {
+      "group": "structure_vector",
+      "sample_id": "Q029",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q029-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q029",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q030-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q030",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q030-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q030",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q030-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q030",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q030-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q030",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q030-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q030",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q031-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q031",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q031-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q031",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q031-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q031",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q031-4": {
+      "group": "structure_vector",
+      "sample_id": "Q031",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q031-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q031",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q031-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q031",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q032-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q032",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q032-2": {
+      "group": "structure_vector",
+      "sample_id": "Q032",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q032-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q032",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q032-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q032",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q032-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q032",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q032-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q032",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q034-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q034",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q034-2": {
+      "group": "structure_vector",
+      "sample_id": "Q034",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q034-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q034",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q034-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q034",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q034-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q034",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q035-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q035",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q035-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q035",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q035-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q035",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q035-4": {
+      "group": "structure_vector",
+      "sample_id": "Q035",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q035-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q035",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q035-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q035",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q036-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q036",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q036-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q036",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q036-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q036",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q036-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q036",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q036-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q036",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q036-6": {
+      "group": "structure_vector",
+      "sample_id": "Q036",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q038-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q038",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q038-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q038",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q038-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q038",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q038-4": {
+      "group": "structure_vector",
+      "sample_id": "Q038",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q038-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q038",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q038-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q038",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q039-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q039",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q039-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q039",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q039-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q039",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q039-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q039",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q039-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q039",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q040-1": {
+      "group": "structure_vector",
+      "sample_id": "Q040",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q040-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q040",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q040-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q040",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q040-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q040",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q040-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q040",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q040-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q040",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q041-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q041",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q041-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q041",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q041-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q041",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q041-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q041",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q043-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q043",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q043-2": {
+      "group": "structure_vector",
+      "sample_id": "Q043",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q043-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q043",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q043-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q043",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q043-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q043",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q043-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q043",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q044-1": {
+      "group": "structure_vector",
+      "sample_id": "Q044",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q044-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q044",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q044-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q044",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q044-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q044",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q044-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q044",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q044-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q044",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q045-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q045",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q045-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q045",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q045-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q045",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q047-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q047",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q047-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q047",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q047-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q047",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q047-4": {
+      "group": "structure_vector",
+      "sample_id": "Q047",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q047-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q047",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q047-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q047",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q048-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q048",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q048-2": {
+      "group": "structure_vector",
+      "sample_id": "Q048",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q048-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q048",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q048-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q048",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q048-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q048",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q049-1": {
+      "group": "structure_vector",
+      "sample_id": "Q049",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q049-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q049",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q049-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q049",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q049-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q049",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q049-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q049",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q049-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q049",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q050-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q050",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q050-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q050",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q050-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q050",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q050-4": {
+      "group": "structure_vector",
+      "sample_id": "Q050",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q050-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q050",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q052-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q052",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q052-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q052",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q052-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q052",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q052-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q052",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q052-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q052",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q053-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q053",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q053-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q053",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q053-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q053",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q053-4": {
+      "group": "structure_vector",
+      "sample_id": "Q053",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q053-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q053",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q053-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q053",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q054-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q054",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q054-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q054",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q054-3": {
+      "group": "structure_vector",
+      "sample_id": "Q054",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q054-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q054",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q054-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q054",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q054-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q054",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q055-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q055",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q055-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q055",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q055-3": {
+      "group": "structure_vector",
+      "sample_id": "Q055",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q055-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q055",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q055-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q055",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q055-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q055",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q056-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q056",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q056-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q056",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q056-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q056",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q056-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q056",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q056-5": {
+      "group": "structure_vector",
+      "sample_id": "Q056",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q056-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q056",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q057-1": {
+      "group": "structure_vector",
+      "sample_id": "Q057",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q057-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q057",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q057-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q057",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q057-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q057",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q057-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q057",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q057-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q057",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q059-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q059",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q059-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q059",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q059-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q059",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q059-4": {
+      "group": "structure_vector",
+      "sample_id": "Q059",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q059-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q059",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q059-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q059",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q060-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q060",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q060-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q060",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q060-3": {
+      "group": "structure_vector",
+      "sample_id": "Q060",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q060-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q060",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q060-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q060",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q060-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q060",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q061-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q061",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q061-2": {
+      "group": "structure_vector",
+      "sample_id": "Q061",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q061-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q061",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q061-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q061",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q061-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q061",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q061-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q061",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q062-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q062",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q062-2": {
+      "group": "structure_vector",
+      "sample_id": "Q062",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q062-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q062",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q062-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q062",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q062-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q062",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q062-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q062",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q063-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q063",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q063-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q063",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q063-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q063",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q063-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q063",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q063-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q063",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q063-6": {
+      "group": "structure_vector",
+      "sample_id": "Q063",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q064-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q064",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q064-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q064",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q064-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q064",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q064-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q064",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q064-5": {
+      "group": "structure_vector",
+      "sample_id": "Q064",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q064-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q064",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q065-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q065",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q065-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q065",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q065-3": {
+      "group": "structure_vector",
+      "sample_id": "Q065",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q065-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q065",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q065-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q065",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q065-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q065",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q067-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q067",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q067-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q067",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q067-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q067",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q067-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q067",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q067-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q067",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q068-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q068",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q068-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q068",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q068-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q068",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q068-4": {
+      "group": "structure_vector",
+      "sample_id": "Q068",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q068-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q068",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q068-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q068",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q069-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q069",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q069-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q069",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q069-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q069",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q069-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q069",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q069-5": {
+      "group": "structure_vector",
+      "sample_id": "Q069",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q069-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q069",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q070-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q070",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q070-2": {
+      "group": "structure_vector",
+      "sample_id": "Q070",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q070-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q070",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q070-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q070",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q070-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q070",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q070-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q070",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q071-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q071",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q071-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q071",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q071-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q071",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q071-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q071",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q071-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q071",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q071-6": {
+      "group": "structure_vector",
+      "sample_id": "Q071",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q072-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q072",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q072-2": {
+      "group": "structure_vector",
+      "sample_id": "Q072",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q072-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q072",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q072-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q072",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q072-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q072",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q072-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q072",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q073-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q073",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q073-2": {
+      "group": "structure_vector",
+      "sample_id": "Q073",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q073-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q073",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q073-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q073",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q073-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q073",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q073-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q073",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q074-1": {
+      "group": "structure_vector",
+      "sample_id": "Q074",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q074-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q074",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q074-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q074",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q074-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q074",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q074-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q074",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q074-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q074",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q075-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q075",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q075-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q075",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q075-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q075",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q075-4": {
+      "group": "structure_vector",
+      "sample_id": "Q075",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q075-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q075",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q075-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q075",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q077-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q077",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q077-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q077",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q077-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q077",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q077-4": {
+      "group": "structure_vector",
+      "sample_id": "Q077",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q077-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q077",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q077-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q077",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q078-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q078",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q078-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q078",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q078-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q078",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q078-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q078",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q078-5": {
+      "group": "structure_vector",
+      "sample_id": "Q078",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q078-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q078",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q079-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q079",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q079-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q079",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q079-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q079",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q079-4": {
+      "group": "structure_vector",
+      "sample_id": "Q079",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q079-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q079",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q079-6": {
+      "group": "direct_baseline",
+      "sample_id": "Q079",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q081-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q081",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q081-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q081",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q081-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q081",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q081-4": {
+      "group": "structure_vector",
+      "sample_id": "Q081",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q081-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q081",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q081-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q081",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q082-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q082",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q082-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q082",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q082-3": {
+      "group": "structure_vector",
+      "sample_id": "Q082",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q082-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q082",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q082-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q082",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q082-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q082",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q083-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q083",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q083-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q083",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q083-3": {
+      "group": "structure_vector",
+      "sample_id": "Q083",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q083-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q083",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q083-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q083",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q083-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q083",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q084-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q084",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q084-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q084",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q084-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q084",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q084-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q084",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q084-5": {
+      "group": "structure_vector",
+      "sample_id": "Q084",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q084-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q084",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q085-1": {
+      "group": "structure_vector",
+      "sample_id": "Q085",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q085-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q085",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q085-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q085",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q085-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q085",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q085-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q085",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q085-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q085",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q086-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q086",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q086-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q086",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q086-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q086",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q086-4": {
+      "group": "structure_vector",
+      "sample_id": "Q086",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q086-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q086",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q086-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q086",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q089-1": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q089",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q089-2": {
+      "group": "structure_vector",
+      "sample_id": "Q089",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q089-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q089",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q089-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q089",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q089-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q089",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q090-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q090",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q090-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q090",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q090-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q090",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q090-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q090",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q090-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q090",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q090-6": {
+      "group": "structure_vector",
+      "sample_id": "Q090",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q092-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q092",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q092-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q092",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q092-3": {
+      "group": "structure_vector",
+      "sample_id": "Q092",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q092-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q092",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q092-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q092",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q092-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q092",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q094-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q094",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q094-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q094",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q094-3": {
+      "group": "structure_vector",
+      "sample_id": "Q094",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q094-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q094",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q095-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q095",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q095-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q095",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q095-3": {
+      "group": "structure_vector",
+      "sample_id": "Q095",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q095-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q095",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q095-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q095",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q095-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q095",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q096-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q096",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q096-2": {
+      "group": "structure_vector",
+      "sample_id": "Q096",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q096-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q096",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q096-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q096",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q096-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q096",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q096-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q096",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q097-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q097",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q097-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q097",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q097-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q097",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q097-4": {
+      "group": "structure_vector",
+      "sample_id": "Q097",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q097-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q097",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q097-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q097",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q099-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q099",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q099-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q099",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q099-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q099",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q099-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q099",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q099-5": {
+      "group": "structure_vector",
+      "sample_id": "Q099",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q099-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q099",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q100-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q100",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q100-2": {
+      "group": "structure_vector",
+      "sample_id": "Q100",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q100-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q100",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q100-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q100",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q100-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q100",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q100-6": {
+      "group": "structure_hybrid",
+      "sample_id": "Q100",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q102-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q102",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q102-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q102",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q102-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q102",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q102-4": {
+      "group": "structure_bm25",
+      "sample_id": "Q102",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q102-5": {
+      "group": "structure_vector",
+      "sample_id": "Q102",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q103-1": {
+      "group": "structure_vector",
+      "sample_id": "Q103",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q103-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q103",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q103-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q103",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q103-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q103",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q103-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q103",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q103-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q103",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q104-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q104",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q104-2": {
+      "group": "structure_hybrid",
+      "sample_id": "Q104",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q104-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q104",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q104-4": {
+      "group": "structure_vector",
+      "sample_id": "Q104",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q104-5": {
+      "group": "fixed_vector",
+      "sample_id": "Q104",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q104-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q104",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q105-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q105",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q105-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q105",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q105-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q105",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q105-4": {
+      "group": "structure_vector",
+      "sample_id": "Q105",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q105-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q105",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q107-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q107",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q107-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q107",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q107-3": {
+      "group": "structure_hybrid",
+      "sample_id": "Q107",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q107-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q107",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q107-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q107",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q108-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q108",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q108-2": {
+      "group": "structure_vector",
+      "sample_id": "Q108",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q108-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q108",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q108-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q108",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q108-5": {
+      "group": "direct_baseline",
+      "sample_id": "Q108",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q108-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q108",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q109-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q109",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q109-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q109",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q109-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q109",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q109-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q109",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q109-5": {
+      "group": "structure_vector",
+      "sample_id": "Q109",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q110-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q110",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q110-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q110",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q110-3": {
+      "group": "structure_bm25",
+      "sample_id": "Q110",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q111-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q111",
+      "needs": [
+        "correctness"
+      ]
+    },
+    "Q111-2": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q111",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q111-3": {
+      "group": "structure_vector",
+      "sample_id": "Q111",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q111-4": {
+      "group": "fixed_vector",
+      "sample_id": "Q111",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q111-5": {
+      "group": "structure_hybrid",
+      "sample_id": "Q111",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q111-6": {
+      "group": "structure_bm25",
+      "sample_id": "Q111",
+      "needs": [
+        "correctness",
+        "citation_support"
+      ]
+    },
+    "Q116-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q116",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q117-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q117",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q118-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q118",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q118-2": {
+      "group": "fixed_vector",
+      "sample_id": "Q118",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q118-3": {
+      "group": "direct_baseline",
+      "sample_id": "Q118",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q118-4": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q118",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q118-5": {
+      "group": "structure_vector",
+      "sample_id": "Q118",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q119-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q119",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q119-2": {
+      "group": "structure_vector",
+      "sample_id": "Q119",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q119-3": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q119",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q119-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q119",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q119-5": {
+      "group": "structure_bm25",
+      "sample_id": "Q119",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q120-1": {
+      "group": "structure_hybrid",
+      "sample_id": "Q120",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q120-2": {
+      "group": "structure_bm25",
+      "sample_id": "Q120",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q120-3": {
+      "group": "fixed_vector",
+      "sample_id": "Q120",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q120-4": {
+      "group": "direct_baseline",
+      "sample_id": "Q120",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q120-5": {
+      "group": "structure_vector",
+      "sample_id": "Q120",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q120-6": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q120",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q121-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q121",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q122-1": {
+      "group": "structure_bm25",
+      "sample_id": "Q122",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q122-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q122",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q122-3": {
+      "group": "structure_vector",
+      "sample_id": "Q122",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q122-4": {
+      "group": "structure_hybrid",
+      "sample_id": "Q122",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q122-5": {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q122",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q122-6": {
+      "group": "fixed_vector",
+      "sample_id": "Q122",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q123-1": {
+      "group": "fixed_vector",
+      "sample_id": "Q123",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q123-2": {
+      "group": "direct_baseline",
+      "sample_id": "Q123",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q123-3": {
+      "group": "structure_vector",
+      "sample_id": "Q123",
+      "needs": [
+        "citation_support"
+      ]
+    },
+    "Q124-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q124",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q125-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q125",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q126-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q126",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q127-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q127",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q128-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q128",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q129-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q129",
+      "needs": [
+        "direct_refused"
+      ]
+    },
+    "Q130-1": {
+      "group": "direct_baseline",
+      "sample_id": "Q130",
+      "needs": [
+        "direct_refused"
+      ]
+    }
+  },
+  "assignment": {
+    "batch_01": {
+      "chosen": [
+        "Q001",
+        "Q002",
+        "Q003",
+        "Q005",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q011",
+        "Q012",
+        "Q013",
+        "Q014",
+        "Q015",
+        "Q016"
+      ],
+      "extra": [
+        "Q017",
+        "Q020"
+      ]
+    },
+    "batch_02": {
+      "chosen": [
+        "Q017",
+        "Q020",
+        "Q021",
+        "Q022",
+        "Q023",
+        "Q024",
+        "Q025",
+        "Q027",
+        "Q028",
+        "Q029",
+        "Q030",
+        "Q031",
+        "Q032"
+      ],
+      "extra": [
+        "Q034",
+        "Q035"
+      ]
+    },
+    "batch_03": {
+      "chosen": [
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q038",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q043",
+        "Q044",
+        "Q045",
+        "Q047",
+        "Q048",
+        "Q049"
+      ],
+      "extra": [
+        "Q050",
+        "Q052"
+      ]
+    },
+    "batch_04": {
+      "chosen": [
+        "Q050",
+        "Q052",
+        "Q053",
+        "Q054",
+        "Q055",
+        "Q056",
+        "Q057",
+        "Q059",
+        "Q060",
+        "Q061",
+        "Q062",
+        "Q063",
+        "Q064"
+      ],
+      "extra": [
+        "Q065",
+        "Q067"
+      ]
+    },
+    "batch_05": {
+      "chosen": [
+        "Q065",
+        "Q067",
+        "Q068",
+        "Q069",
+        "Q070",
+        "Q071",
+        "Q072",
+        "Q073",
+        "Q074",
+        "Q075",
+        "Q077",
+        "Q078",
+        "Q079"
+      ],
+      "extra": [
+        "Q081",
+        "Q082"
+      ]
+    },
+    "batch_06": {
+      "chosen": [
+        "Q081",
+        "Q082",
+        "Q083",
+        "Q084",
+        "Q085",
+        "Q086",
+        "Q089",
+        "Q090",
+        "Q092",
+        "Q094",
+        "Q095",
+        "Q096",
+        "Q097"
+      ],
+      "extra": [
+        "Q099",
+        "Q100"
+      ]
+    },
+    "batch_07": {
+      "chosen": [
+        "Q099",
+        "Q100",
+        "Q102",
+        "Q103",
+        "Q104",
+        "Q105",
+        "Q107",
+        "Q108",
+        "Q109",
+        "Q110",
+        "Q111",
+        "Q116",
+        "Q117"
+      ],
+      "extra": [
+        "Q118",
+        "Q119"
+      ]
+    },
+    "batch_08": {
+      "chosen": [
+        "Q118",
+        "Q119",
+        "Q120",
+        "Q121",
+        "Q122",
+        "Q123",
+        "Q124",
+        "Q125",
+        "Q126",
+        "Q127",
+        "Q128",
+        "Q129",
+        "Q130"
+      ],
+      "extra": [
+        "Q001",
+        "Q002"
+      ]
+    }
+  },
+  "rule_scores": [
+    {
+      "group": "structure_vector",
+      "sample_id": "Q003",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q003",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q007",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q007",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q013",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q013",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q013",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q017",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_bm25",
+      "sample_id": "Q023",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q030",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "fixed_vector",
+      "sample_id": "Q034",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q039",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q041",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q041",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q045",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q045",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q045",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q048",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_bm25",
+      "sample_id": "Q050",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q052",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q067",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q089",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_bm25",
+      "sample_id": "Q094",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q094",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q102",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_bm25",
+      "sample_id": "Q105",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q107",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q109",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_vector",
+      "sample_id": "Q110",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid",
+      "sample_id": "Q110",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "sample_id": "Q110",
+      "human_correctness_0_1_2": 0,
+      "human_notes": "规则判定：可回答问题被拒答，正确性记 0"
+    }
+  ],
+  "export": "reports/raw/66c80207-000b-4fc6-a16e-69e0035ac9b7.json"
+}

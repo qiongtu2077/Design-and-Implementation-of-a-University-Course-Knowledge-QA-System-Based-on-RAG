@@ -1,4 +1,4 @@
-"""密码摘要、会话认证与课程权限。"""
+"""密码摘要、会话认证与课程/班级权限。"""
 import hashlib
 import hmac
 import secrets
@@ -30,13 +30,20 @@ def current_user(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
         user = db.execute("SELECT u.id,u.username,u.name,u.role FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?", (credentials.credentials, time.time())).fetchone()
     if not user:
         raise HTTPException(401, "登录已过期，请重新登录")
-    return dict(user)
+    return dict(user, token=credentials.credentials)
 
 
 def teacher(user=Depends(current_user)):
     """要求当前用户具有教师角色。"""
     if user["role"] != "teacher":
         raise HTTPException(403, "该操作仅限教师")
+    return user
+
+
+def student(user=Depends(current_user)):
+    """要求当前用户具有学生角色。"""
+    if user["role"] != "student":
+        raise HTTPException(403, "该操作仅限学生")
     return user
 
 
@@ -49,3 +56,23 @@ def owned_course(course_id, user):
     if course["teacher_id"] != user["id"]:
         raise HTTPException(403, "只能管理本人课程")
     return dict(course)
+
+
+def existing_course(course_id):
+    """读取课程，不存在时返回 404。"""
+    with connect() as db:
+        course = db.execute("SELECT * FROM courses WHERE id=?", (course_id,)).fetchone()
+    if not course:
+        raise HTTPException(404, "课程不存在")
+    return dict(course)
+
+
+def owned_class(class_id, user):
+    """校验班级存在且由当前教师管理，跨教师访问返回 403。"""
+    with connect() as db:
+        row = db.execute("SELECT c.*,co.name course_name FROM classes c JOIN courses co ON co.id=c.course_id WHERE c.id=?", (class_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, "班级不存在")
+    if user["role"] != "teacher" or row["teacher_id"] != user["id"]:
+        raise HTTPException(403, "只能查看本人管理的班级")
+    return dict(row)

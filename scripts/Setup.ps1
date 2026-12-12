@@ -1,16 +1,16 @@
-# 在项目目录创建 RAGQA、安装依赖、构建界面并初始化演示课程。
+# 用 uv 创建项目 .venv、安装依赖、构建界面、拉取模型并初始化演示课程。
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
-$env:CONDA_ENVS_PATH = Join-Path $PWD '.conda\envs'
-if (-not (Test-Path -LiteralPath '.conda\envs\RAGQA\python.exe')) {
-    conda create --name RAGQA python=3.11 pip -y
-    if ($LASTEXITCODE -ne 0) { throw 'Conda 环境创建失败' }
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    throw '未找到 uv，请先安装：https://docs.astral.sh/uv/getting-started/installation/'
 }
-. "$PSScriptRoot\Activate.ps1"
-python -m pip install -r requirements.lock.txt
+if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
+# uv 按 .python-version 自动获取 Python 3.11，并严格按 uv.lock 安装依赖。
+uv sync --frozen
 if ($LASTEXITCODE -ne 0) { throw 'Python 依赖安装失败' }
+. "$PSScriptRoot\Activate.ps1"
 Push-Location frontend
 try {
     npm.cmd ci --no-fund --no-audit

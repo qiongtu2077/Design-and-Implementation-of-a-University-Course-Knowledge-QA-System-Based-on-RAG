@@ -1,4 +1,4 @@
-# 在隔离的临时数据目录中验证核心业务与检索算法。
+# 在隔离的临时数据目录中验证核心业务与检索算法，并完成前端生产构建。
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 . "$PSScriptRoot\Activate.ps1"

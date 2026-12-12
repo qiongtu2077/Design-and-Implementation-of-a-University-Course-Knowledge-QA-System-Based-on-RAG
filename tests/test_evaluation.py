@@ -19,7 +19,14 @@ def test_experiment_metrics_exports_and_reference_validation(client, teacher):
     vector = experiment["result"]["groups"][0]
     assert vector["hit_at_5"] == 1 and vector["mrr"] == 1
     assert vector["answerable_count"] == 1 and vector["outside_count"] == 1
-    assert client.get(f"/api/experiments/{experiment_id}/export", headers=teacher).json()["dataset"] == dataset["name"]
+    exported = client.get(f"/api/experiments/{experiment_id}/export", headers=teacher).json()
+    assert exported["dataset"] == dataset["name"]
+    # 逐题记录分阶段检索耗时：向量组含查询嵌入与向量查询，BM25 组不含嵌入，融合组两路都有。
+    timings = {group["key"]: group["rows"][0]["timing"] for group in exported["groups"]}
+    assert {"embed_ms", "vector_ms", "fusion_ms"} <= set(timings["fixed_vector"]) and "bm25_ms" not in timings["fixed_vector"]
+    assert timings["structure_bm25"]["embed_ms"] == 0 and "bm25_ms" in timings["structure_bm25"] and "vector_ms" not in timings["structure_bm25"]
+    assert {"embed_ms", "bm25_ms", "vector_ms", "fusion_ms"} <= set(timings["structure_hybrid"])
+    assert all(value >= 0 for timing in timings.values() for value in timing.values())
     csv = client.get(f"/api/experiments/{experiment_id}/export?format=csv", headers=teacher)
     assert "human_citation_support_0_1_2" in csv.text and "fixed_vector" in csv.text
     dataset["samples"][0]["references"][0]["quote"] = "资料中没有的原文"

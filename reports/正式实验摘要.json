@@ -1,0 +1,1209 @@
+{
+  "generated_at": "2026-12-08T16:25:27+00:00",
+  "generator": "scripts/experiment_summary.py（数字均从输入文件复制）",
+  "inputs": [
+    {
+      "kind": "experiment",
+      "path": "reports/raw/66c80207-000b-4fc6-a16e-69e0035ac9b7-scored.json",
+      "sha256": "f7f1c1425fecc99f85b03912c5d686ef56da90ff4bea29663d6c32536b057185"
+    },
+    {
+      "kind": "ablation",
+      "path": "reports/raw/chunk_ablation_20261209_030040.json",
+      "sha256": "42387b0f07b875d492c92b13a58e82b8c02823cdd1e961b34f6e968683556a95"
+    },
+    {
+      "kind": "charts_manifest",
+      "path": "reports/charts/charts_manifest.json",
+      "sha256": "31d691be529dca767dd7e30f23f7acd54cf4efb1317abec350887eb7eea1adc8"
+    },
+    {
+      "kind": "scoring_agreement",
+      "path": "reports/raw/scoring/66c80207-000b-4fc6-a16e-69e0035ac9b7/agreement.json",
+      "sha256": "0de7d1226b207c7c3cc822d398119758387da5ee0a59c5aee857ab89c608906e"
+    }
+  ],
+  "dataset": {
+    "name": "计算机网络公开课件正式评测集",
+    "provenance": "语料：10 份公开资料，存放于 samples/real_corpus/（不进入 Git），来源 URL、许可说明、下载日期与 SHA256 见 samples/real_corpus_sources.json。包括：上海交通大学俞嘉地《计算机网络》课件第5章 网络层（SJTU_Chap5.pdf）与第6章 传输层（SJTU_Chap6.pdf），https://www.cs.sjtu.edu.cn/~jdyu/teaching/CN/，页面未声明许可；南京邮电大学张哲《计算机网络》课件第5章 网络互联（1）与第6章 传输层，https://petrelli.github.io/zhe/download/，页面未声明许可；CS-Notes（CyC2018）计算机网络笔记 6 篇，https://github.com/CyC2018/CS-Notes ，提交 fee5d2f7394c，CC BY-NC-SA 4.0。以上资料均为免登录公开获取，2026-12-09 经用户确认下载，仅用于本地毕业设计实验，未再分发；本地文件名加了来源前缀，内容未改动。标注：共 130 题，开发集 26 题、测试集 104 题；术语查询 32、概念解释 33、知识比较 26、综合分析 20、资料外问题 19。可回答题由 4 个并行的 AI 实例（Claude Opus 5.5）按统一标注规范编写，依据是 scripts.dataset_tools dump 导出的系统解析逐页文本；资料外问题由主实例编写，并逐条检索语料确认没有相关内容。问题用转述方式提出，不照抄原文短语；同一知识点在其他资料中有等价证据时一并标注（71 题含跨资料证据）。全部标注都通过了 scripts.dataset_tools check 校验：原文短语逐字存在于标注页，并且在 600/100 固定分块与结构分块下都完整落在某个片段内。起草时有 4 题（Q043, Q054, Q064, Q084）的原文短语被结构分块切断，已换成同页的其他短语；主实例复核时删除了 Q097 的 1 条偏弱证据（SJTU_Chap5.pdf 第192页只列出分层名称）。2026-12-09 依据开发集试跑改进 PDF 标题判定与页眉页脚清洗后重新解析语料，Q033、Q039 在 SJTU_Chap5.pdf 上的 2 条原文短语来自旧解析文本（表格中的数字曾被误当作页码删除），已按新解析文本更新，全部标注重新通过校验。题目、参考答案与证据位置均由 AI 编写，未经人工复核。语料中有笔误、上标丢失与 OCR 错字，参考答案按原意撰写，没有沿用明显的笔误。",
+    "sha256": "2602fe6079d5014a75c85fb3f589a853399aa0ebf72cf921702cc32b04789f7b",
+    "split": "test",
+    "count": 104,
+    "answerable": 89,
+    "outside": 15,
+    "categories": {
+      "术语查询": 26,
+      "知识比较": 21,
+      "概念解释": 26,
+      "综合分析": 16,
+      "资料外问题": 15
+    }
+  },
+  "corpus": [
+    {
+      "document_id": "2fc92c65-6b9c-4833-a56c-c37b0204d00f",
+      "document": "CS-Notes_计算机网络-应用层.md",
+      "version": 4,
+      "sha256": "a8e51f238c9d4167959078aa8341c0f047ccd3525e7b4e11247ae2af659c36e3"
+    },
+    {
+      "document_id": "65fc0ca0-8214-409c-b74a-afb6ede9ef78",
+      "document": "SJTU_Chap5.pdf",
+      "version": 4,
+      "sha256": "f47b59124e37f069d41aa1e89493d079488aa1029456bdfb22c58e64567d807b"
+    },
+    {
+      "document_id": "6eb5aab4-7dd4-4831-833e-71bc494cb651",
+      "document": "SJTU_Chap6.pdf",
+      "version": 4,
+      "sha256": "b604426ffaa647b777b413a3a9e51d0912dbe43cd202f9021591d51c86249a73"
+    },
+    {
+      "document_id": "a008f2c5-035e-42c1-8532-3edbf78c1197",
+      "document": "NJUPT_第6章-传输层.pdf",
+      "version": 4,
+      "sha256": "29aff238ef61c6cd6e26bb40291dbdeca06b7d5515b8064c5c1c759a20c6a4af"
+    },
+    {
+      "document_id": "ae232c00-8dfc-4499-a895-8d5044b58db9",
+      "document": "NJUPT_第5章_网络互联-1.pdf",
+      "version": 4,
+      "sha256": "42dfea7298853c7aeb5d72a0b0e5ceeb8d7791c3866ed8965e302e2ef1b08cc0"
+    },
+    {
+      "document_id": "bf9c4343-0649-4a6e-906f-e853474641a8",
+      "document": "CS-Notes_计算机网络-物理层.md",
+      "version": 4,
+      "sha256": "83d75bef06076177c9f82793750770b6d16b0639206b4dc5245f07648aca8d18"
+    },
+    {
+      "document_id": "c442335d-33f2-44e9-b3b6-04d2e216bcc5",
+      "document": "CS-Notes_计算机网络-概述.md",
+      "version": 4,
+      "sha256": "eab605a3b1c756716e7e4981d9af7037d53c9762a1e110e812489b94c5ae480d"
+    },
+    {
+      "document_id": "d51aaebe-ea1d-41a6-81bd-3893a96ab8f1",
+      "document": "CS-Notes_计算机网络-链路层.md",
+      "version": 4,
+      "sha256": "472e6f72855766318552d249342eec0618267ede75ff33d0103df4f0dec063ce"
+    },
+    {
+      "document_id": "d924341a-d714-4f3b-9fc2-2ddb51f3b880",
+      "document": "CS-Notes_计算机网络-传输层.md",
+      "version": 4,
+      "sha256": "3cc626b02a8dbc5563d25bd036c14aeb645e3ce8b9091d514ab78b48094f2863"
+    },
+    {
+      "document_id": "e6556333-dc0f-45a4-8fbe-342c14465f79",
+      "document": "CS-Notes_计算机网络-网络层.md",
+      "version": 4,
+      "sha256": "f086837f3b3b8da1b16a4287dee922ba35baf9df246435e0cf70d0ac1ca8c4da"
+    }
+  ],
+  "config": {
+    "embedding_model": "bge-m3",
+    "chat_model": "qwen2.5:3b",
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "context_budget": 3000,
+    "top_k": 5,
+    "rrf_k": 60,
+    "seed": 42,
+    "temperature": 0,
+    "min_similarity": 0.54,
+    "bm25_min_coverage": 0.5,
+    "rerank": {
+      "enabled": true,
+      "candidates": 20,
+      "model": "bge-reranker-base/model_quantized.onnx"
+    },
+    "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "chat_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "answer_contract": "supported-claims-v1",
+    "num_ctx": 8192,
+    "num_predict": 700
+  },
+  "timing_definition": "retrieval_ms 包含分词/查询嵌入/向量查询/融合（重排组含重排耗时）；使用预计算的同题查询向量时加回其实际生成耗时；不包含回答生成。逐题 timing 记录分项：embed_ms 查询嵌入、bm25_ms 分词与 BM25 打分、vector_ms 向量查询、fusion_ms 排序与 RRF 融合、rerank_ms 交叉编码重排；各组计时前已预热 BM25 索引，排除一次性建索引开销。",
+  "environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.14",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "memory_gb": 31.7,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 596.21",
+    "ollama_version": "0.40.21",
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "parameter_size": "3.1B",
+        "quantization": "Q4_K_M"
+      },
+      {
+        "name": "bge-m3:latest",
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "parameter_size": "566.70M",
+        "quantization": "F16"
+      }
+    ]
+  },
+  "retrieval": [
+    {
+      "key": "fixed_vector",
+      "label": "固定分块 + 向量",
+      "answerable_count": 89,
+      "hit_at_5": 0.9662921348314607,
+      "mrr": 0.8389513108614233,
+      "mean_retrieval_ms": 179.3128846153846
+    },
+    {
+      "key": "structure_vector",
+      "label": "结构分块 + 向量",
+      "answerable_count": 89,
+      "hit_at_5": 0.9775280898876404,
+      "mrr": 0.8402621722846442,
+      "mean_retrieval_ms": 180.726
+    },
+    {
+      "key": "structure_bm25",
+      "label": "结构分块 + BM25",
+      "answerable_count": 89,
+      "hit_at_5": 0.9887640449438202,
+      "mrr": 0.8177902621722847,
+      "mean_retrieval_ms": 3.8109038461538463
+    },
+    {
+      "key": "structure_hybrid",
+      "label": "结构分块 + 融合检索",
+      "answerable_count": 89,
+      "hit_at_5": 1,
+      "mrr": 0.8945692883895131,
+      "mean_retrieval_ms": 169.34897115384615
+    },
+    {
+      "key": "structure_hybrid_rerank",
+      "label": "结构分块 + 融合检索 + 重排序",
+      "answerable_count": 89,
+      "hit_at_5": 0.9887640449438202,
+      "mrr": 0.9269662921348315,
+      "mean_retrieval_ms": 2743.913403846154
+    }
+  ],
+  "answers": {
+    "generation_enabled": true,
+    "groups": [
+      {
+        "key": "fixed_vector",
+        "label": "固定分块 + 向量",
+        "scored_count": 89,
+        "correctness_rate": 0.5617977528089888,
+        "correctness_full_rate": 0.29213483146067415,
+        "citation_scored": 93,
+        "citation_support_rate": 0.5913978494623656,
+        "citation_full_rate": 0.2903225806451613,
+        "outside_refusal_rate": 0.6666666666666666,
+        "answerable_refusal_rate": 0.011235955056179775,
+        "mean_generation_ms": 1342.0013461538463,
+        "mean_tokens": 2081.0096153846152,
+        "refusals": {
+          "answerable": {
+            "insufficient": 1
+          },
+          "outside": {
+            "guard": 8,
+            "insufficient": 2
+          }
+        }
+      },
+      {
+        "key": "structure_vector",
+        "label": "结构分块 + 向量",
+        "scored_count": 89,
+        "correctness_rate": 0.550561797752809,
+        "correctness_full_rate": 0.30337078651685395,
+        "citation_scored": 83,
+        "citation_support_rate": 0.6867469879518072,
+        "citation_full_rate": 0.40963855421686746,
+        "outside_refusal_rate": 0.6666666666666666,
+        "answerable_refusal_rate": 0.12359550561797752,
+        "mean_generation_ms": 1082.851826923077,
+        "mean_tokens": 1278.4903846153845,
+        "refusals": {
+          "answerable": {
+            "insufficient": 11
+          },
+          "outside": {
+            "guard": 8,
+            "insufficient": 2
+          }
+        }
+      },
+      {
+        "key": "structure_bm25",
+        "label": "结构分块 + BM25",
+        "scored_count": 89,
+        "correctness_rate": 0.6235955056179775,
+        "correctness_full_rate": 0.38202247191011235,
+        "citation_scored": 88,
+        "citation_support_rate": 0.6704545454545454,
+        "citation_full_rate": 0.4090909090909091,
+        "outside_refusal_rate": 0.8,
+        "answerable_refusal_rate": 0.0449438202247191,
+        "mean_generation_ms": 1116.9109615384616,
+        "mean_tokens": 1295.5865384615386,
+        "refusals": {
+          "answerable": {
+            "guard": 1,
+            "insufficient": 3
+          },
+          "outside": {
+            "guard": 7,
+            "insufficient": 5
+          }
+        }
+      },
+      {
+        "key": "structure_hybrid",
+        "label": "结构分块 + 融合检索",
+        "scored_count": 89,
+        "correctness_rate": 0.5561797752808989,
+        "correctness_full_rate": 0.29213483146067415,
+        "citation_scored": 84,
+        "citation_support_rate": 0.7321428571428571,
+        "citation_full_rate": 0.5,
+        "outside_refusal_rate": 0.8,
+        "answerable_refusal_rate": 0.0898876404494382,
+        "mean_generation_ms": 1075.0992307692309,
+        "mean_tokens": 1280.6826923076924,
+        "refusals": {
+          "answerable": {
+            "insufficient": 8
+          },
+          "outside": {
+            "guard": 8,
+            "insufficient": 4
+          }
+        }
+      },
+      {
+        "key": "structure_hybrid_rerank",
+        "label": "结构分块 + 融合检索 + 重排序",
+        "scored_count": 89,
+        "correctness_rate": 0.5955056179775281,
+        "correctness_full_rate": 0.3258426966292135,
+        "citation_scored": 86,
+        "citation_support_rate": 0.7034883720930233,
+        "citation_full_rate": 0.45348837209302323,
+        "outside_refusal_rate": 0.7333333333333333,
+        "answerable_refusal_rate": 0.07865168539325842,
+        "mean_generation_ms": 1324.9873076923077,
+        "mean_tokens": 1245.2115384615386,
+        "refusals": {
+          "answerable": {
+            "insufficient": 7
+          },
+          "outside": {
+            "guard": 10,
+            "insufficient": 1
+          }
+        }
+      }
+    ],
+    "direct_baseline": {
+      "label": "直接问答基线（无检索）",
+      "scored_count": 89,
+      "correctness_rate": 0.42134831460674155,
+      "correctness_full_rate": 0.15730337078651685,
+      "citation_scored": 0,
+      "citation_support_rate": null,
+      "citation_full_rate": null,
+      "outside_refusal_rate": 0,
+      "answerable_refusal_rate": null,
+      "mean_generation_ms": 712.1455769230769,
+      "mean_tokens": 145.23076923076923,
+      "outside_judged": 15
+    }
+  },
+  "categories": [
+    {
+      "group": "fixed_vector",
+      "category": "术语查询",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 0.9615384615384616,
+      "mrr": 0.7916666666666666,
+      "mean_retrieval_ms": 247.34657692307692,
+      "mean_generation_ms": 1366.7592307692307,
+      "mean_tokens": 2229.346153846154,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.038461538461538464,
+      "scored_count": 26,
+      "correctness_mean": 1.1923076923076923,
+      "correctness_rate": 0.5961538461538461,
+      "correctness_full_rate": 0.38461538461538464,
+      "citation_scored": 25,
+      "citation_support_mean": 1.2,
+      "citation_support_rate": 0.6,
+      "citation_full_rate": 0.32
+    },
+    {
+      "group": "fixed_vector",
+      "category": "知识比较",
+      "count": 21,
+      "answerable_count": 21,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.9285714285714286,
+      "mean_retrieval_ms": 160.65690476190477,
+      "mean_generation_ms": 1560.9752380952382,
+      "mean_tokens": 2235.6190476190477,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0,
+      "scored_count": 21,
+      "correctness_mean": 1.0952380952380953,
+      "correctness_rate": 0.5476190476190477,
+      "correctness_full_rate": 0.23809523809523808,
+      "citation_scored": 21,
+      "citation_support_mean": 1.2380952380952381,
+      "citation_support_rate": 0.6190476190476191,
+      "citation_full_rate": 0.23809523809523808
+    },
+    {
+      "group": "fixed_vector",
+      "category": "概念解释",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 0.9615384615384616,
+      "mrr": 0.8301282051282052,
+      "mean_retrieval_ms": 152.52207692307692,
+      "mean_generation_ms": 1507.398846153846,
+      "mean_tokens": 2284,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0,
+      "scored_count": 26,
+      "correctness_mean": 1.0384615384615385,
+      "correctness_rate": 0.5192307692307693,
+      "correctness_full_rate": 0.2692307692307692,
+      "citation_scored": 26,
+      "citation_support_mean": 1.2307692307692308,
+      "citation_support_rate": 0.6153846153846154,
+      "citation_full_rate": 0.38461538461538464
+    },
+    {
+      "group": "fixed_vector",
+      "category": "综合分析",
+      "count": 16,
+      "answerable_count": 16,
+      "outside_count": 0,
+      "hit_at_5": 0.9375,
+      "mrr": 0.8125,
+      "mean_retrieval_ms": 161.9005625,
+      "mean_generation_ms": 1535.355,
+      "mean_tokens": 2285.375,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0,
+      "scored_count": 16,
+      "correctness_mean": 1.1875,
+      "correctness_rate": 0.59375,
+      "correctness_full_rate": 0.25,
+      "citation_scored": 16,
+      "citation_support_mean": 1.1875,
+      "citation_support_rate": 0.59375,
+      "citation_full_rate": 0.25
+    },
+    {
+      "group": "fixed_vector",
+      "category": "资料外问题",
+      "count": 15,
+      "answerable_count": 0,
+      "outside_count": 15,
+      "hit_at_5": null,
+      "mrr": null,
+      "mean_retrieval_ms": 152.51673333333335,
+      "mean_generation_ms": 499.59133333333335,
+      "mean_tokens": 1037.6,
+      "outside_refusal_rate": 0.6666666666666666,
+      "answerable_refusal_rate": null,
+      "scored_count": 0,
+      "correctness_mean": null,
+      "correctness_rate": null,
+      "correctness_full_rate": null,
+      "citation_scored": 5,
+      "citation_support_mean": 0.6,
+      "citation_support_rate": 0.3,
+      "citation_full_rate": 0
+    },
+    {
+      "group": "structure_vector",
+      "category": "术语查询",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 0.9230769230769231,
+      "mrr": 0.8461538461538461,
+      "mean_retrieval_ms": 252.66134615384615,
+      "mean_generation_ms": 951.5215384615384,
+      "mean_tokens": 1336.8461538461538,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.15384615384615385,
+      "scored_count": 26,
+      "correctness_mean": 1.1923076923076923,
+      "correctness_rate": 0.5961538461538461,
+      "correctness_full_rate": 0.38461538461538464,
+      "citation_scored": 22,
+      "citation_support_mean": 1.4545454545454546,
+      "citation_support_rate": 0.7272727272727273,
+      "citation_full_rate": 0.5
+    },
+    {
+      "group": "structure_vector",
+      "category": "知识比较",
+      "count": 21,
+      "answerable_count": 21,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.8293650793650794,
+      "mean_retrieval_ms": 155.4852380952381,
+      "mean_generation_ms": 1367.6961904761904,
+      "mean_tokens": 1329.095238095238,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.09523809523809523,
+      "scored_count": 21,
+      "correctness_mean": 1.0952380952380953,
+      "correctness_rate": 0.5476190476190477,
+      "correctness_full_rate": 0.23809523809523808,
+      "citation_scored": 19,
+      "citation_support_mean": 1.263157894736842,
+      "citation_support_rate": 0.631578947368421,
+      "citation_full_rate": 0.3157894736842105
+    },
+    {
+      "group": "structure_vector",
+      "category": "概念解释",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.7948717948717948,
+      "mean_retrieval_ms": 157.12338461538462,
+      "mean_generation_ms": 1216.4073076923078,
+      "mean_tokens": 1448.8461538461538,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.15384615384615385,
+      "scored_count": 26,
+      "correctness_mean": 1,
+      "correctness_rate": 0.5,
+      "correctness_full_rate": 0.2692307692307692,
+      "citation_scored": 22,
+      "citation_support_mean": 1.4090909090909092,
+      "citation_support_rate": 0.7045454545454546,
+      "citation_full_rate": 0.45454545454545453
+    },
+    {
+      "group": "structure_vector",
+      "category": "综合分析",
+      "count": 16,
+      "answerable_count": 16,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.91875,
+      "mean_retrieval_ms": 166.9801875,
+      "mean_generation_ms": 1304.081875,
+      "mean_tokens": 1451.375,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.0625,
+      "scored_count": 16,
+      "correctness_mean": 1.125,
+      "correctness_rate": 0.5625,
+      "correctness_full_rate": 0.3125,
+      "citation_scored": 15,
+      "citation_support_mean": 1.3333333333333333,
+      "citation_support_rate": 0.6666666666666666,
+      "citation_full_rate": 0.3333333333333333
+    },
+    {
+      "group": "structure_vector",
+      "category": "资料外问题",
+      "count": 15,
+      "answerable_count": 0,
+      "outside_count": 15,
+      "hit_at_5": null,
+      "mrr": null,
+      "mean_retrieval_ms": 146.94853333333333,
+      "mean_generation_ms": 444.234,
+      "mean_tokens": 626.8,
+      "outside_refusal_rate": 0.6666666666666666,
+      "answerable_refusal_rate": null,
+      "scored_count": 0,
+      "correctness_mean": null,
+      "correctness_rate": null,
+      "correctness_full_rate": null,
+      "citation_scored": 5,
+      "citation_support_mean": 1.4,
+      "citation_support_rate": 0.7,
+      "citation_full_rate": 0.4
+    },
+    {
+      "group": "structure_bm25",
+      "category": "术语查询",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.8205128205128205,
+      "mean_retrieval_ms": 3.3535769230769232,
+      "mean_generation_ms": 990.4953846153846,
+      "mean_tokens": 1303.6923076923076,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.038461538461538464,
+      "scored_count": 26,
+      "correctness_mean": 1.3076923076923077,
+      "correctness_rate": 0.6538461538461539,
+      "correctness_full_rate": 0.46153846153846156,
+      "citation_scored": 25,
+      "citation_support_mean": 1.48,
+      "citation_support_rate": 0.74,
+      "citation_full_rate": 0.52
+    },
+    {
+      "group": "structure_bm25",
+      "category": "知识比较",
+      "count": 21,
+      "answerable_count": 21,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.834920634920635,
+      "mean_retrieval_ms": 3.4966666666666666,
+      "mean_generation_ms": 1460.9652380952382,
+      "mean_tokens": 1395.2857142857142,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.047619047619047616,
+      "scored_count": 21,
+      "correctness_mean": 1.0476190476190477,
+      "correctness_rate": 0.5238095238095238,
+      "correctness_full_rate": 0.23809523809523808,
+      "citation_scored": 20,
+      "citation_support_mean": 1.1,
+      "citation_support_rate": 0.55,
+      "citation_full_rate": 0.25
+    },
+    {
+      "group": "structure_bm25",
+      "category": "概念解释",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 0.9615384615384616,
+      "mrr": 0.7532051282051282,
+      "mean_retrieval_ms": 3.7146153846153847,
+      "mean_generation_ms": 1356.0934615384615,
+      "mean_tokens": 1487.8076923076924,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.038461538461538464,
+      "scored_count": 26,
+      "correctness_mean": 1.4615384615384615,
+      "correctness_rate": 0.7307692307692307,
+      "correctness_full_rate": 0.5384615384615384,
+      "citation_scored": 25,
+      "citation_support_mean": 1.44,
+      "citation_support_rate": 0.72,
+      "citation_full_rate": 0.48
+    },
+    {
+      "group": "structure_bm25",
+      "category": "综合分析",
+      "count": 16,
+      "answerable_count": 16,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.8958333333333334,
+      "mean_retrieval_ms": 5.4878125,
+      "mean_generation_ms": 1179.24375,
+      "mean_tokens": 1458.75,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.0625,
+      "scored_count": 16,
+      "correctness_mean": 1.0625,
+      "correctness_rate": 0.53125,
+      "correctness_full_rate": 0.1875,
+      "citation_scored": 15,
+      "citation_support_mean": 1.3333333333333333,
+      "citation_support_rate": 0.6666666666666666,
+      "citation_full_rate": 0.4
+    },
+    {
+      "group": "structure_bm25",
+      "category": "资料外问题",
+      "count": 15,
+      "answerable_count": 0,
+      "outside_count": 15,
+      "hit_at_5": null,
+      "mrr": null,
+      "mean_retrieval_ms": 3.4217333333333335,
+      "mean_generation_ms": 373.284,
+      "mean_tokens": 634.7333333333333,
+      "outside_refusal_rate": 0.8,
+      "answerable_refusal_rate": null,
+      "scored_count": 0,
+      "correctness_mean": null,
+      "correctness_rate": null,
+      "correctness_full_rate": null,
+      "citation_scored": 3,
+      "citation_support_mean": 1,
+      "citation_support_rate": 0.5,
+      "citation_full_rate": 0
+    },
+    {
+      "group": "structure_hybrid",
+      "category": "术语查询",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.9102564102564102,
+      "mean_retrieval_ms": 241.6561153846154,
+      "mean_generation_ms": 1026.753076923077,
+      "mean_tokens": 1356.923076923077,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.038461538461538464,
+      "scored_count": 26,
+      "correctness_mean": 1.3076923076923077,
+      "correctness_rate": 0.6538461538461539,
+      "correctness_full_rate": 0.46153846153846156,
+      "citation_scored": 25,
+      "citation_support_mean": 1.44,
+      "citation_support_rate": 0.72,
+      "citation_full_rate": 0.52
+    },
+    {
+      "group": "structure_hybrid",
+      "category": "知识比较",
+      "count": 21,
+      "answerable_count": 21,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.8587301587301587,
+      "mean_retrieval_ms": 141.48442857142857,
+      "mean_generation_ms": 1345.4909523809524,
+      "mean_tokens": 1394.142857142857,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.09523809523809523,
+      "scored_count": 21,
+      "correctness_mean": 1,
+      "correctness_rate": 0.5,
+      "correctness_full_rate": 0.19047619047619047,
+      "citation_scored": 19,
+      "citation_support_mean": 1.4210526315789473,
+      "citation_support_rate": 0.7105263157894737,
+      "citation_full_rate": 0.47368421052631576
+    },
+    {
+      "group": "structure_hybrid",
+      "category": "概念解释",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.8621794871794872,
+      "mean_retrieval_ms": 150.10423076923075,
+      "mean_generation_ms": 1185.9846153846154,
+      "mean_tokens": 1396.7307692307693,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.15384615384615385,
+      "scored_count": 26,
+      "correctness_mean": 1,
+      "correctness_rate": 0.5,
+      "correctness_full_rate": 0.2692307692307692,
+      "citation_scored": 22,
+      "citation_support_mean": 1.5454545454545454,
+      "citation_support_rate": 0.7727272727272727,
+      "citation_full_rate": 0.5454545454545454
+    },
+    {
+      "group": "structure_hybrid",
+      "category": "综合分析",
+      "count": 16,
+      "answerable_count": 16,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.96875,
+      "mean_retrieval_ms": 136.7505625,
+      "mean_generation_ms": 1317.5275,
+      "mean_tokens": 1482.9375,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.0625,
+      "scored_count": 16,
+      "correctness_mean": 1.125,
+      "correctness_rate": 0.5625,
+      "correctness_full_rate": 0.1875,
+      "citation_scored": 15,
+      "citation_support_mean": 1.4666666666666666,
+      "citation_support_rate": 0.7333333333333333,
+      "citation_full_rate": 0.4666666666666667
+    },
+    {
+      "group": "structure_hybrid",
+      "category": "资料外问题",
+      "count": 15,
+      "answerable_count": 0,
+      "outside_count": 15,
+      "hit_at_5": null,
+      "mrr": null,
+      "mean_retrieval_ms": 151.15613333333334,
+      "mean_generation_ms": 329.5593333333333,
+      "mean_tokens": 572.8,
+      "outside_refusal_rate": 0.8,
+      "answerable_refusal_rate": null,
+      "scored_count": 0,
+      "correctness_mean": null,
+      "correctness_rate": null,
+      "correctness_full_rate": null,
+      "citation_scored": 3,
+      "citation_support_mean": 1.3333333333333333,
+      "citation_support_rate": 0.6666666666666666,
+      "citation_full_rate": 0.3333333333333333
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "category": "术语查询",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 0.9615384615384616,
+      "mrr": 0.9230769230769231,
+      "mean_retrieval_ms": 3062.7229615384617,
+      "mean_generation_ms": 1238.5223076923078,
+      "mean_tokens": 1310.3461538461538,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.038461538461538464,
+      "scored_count": 26,
+      "correctness_mean": 1.3846153846153846,
+      "correctness_rate": 0.6923076923076923,
+      "correctness_full_rate": 0.46153846153846156,
+      "citation_scored": 25,
+      "citation_support_mean": 1.4,
+      "citation_support_rate": 0.7,
+      "citation_full_rate": 0.52
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "category": "知识比较",
+      "count": 21,
+      "answerable_count": 21,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.9523809523809523,
+      "mean_retrieval_ms": 2854.108761904762,
+      "mean_generation_ms": 1678.6433333333334,
+      "mean_tokens": 1383.095238095238,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.047619047619047616,
+      "scored_count": 21,
+      "correctness_mean": 1,
+      "correctness_rate": 0.5,
+      "correctness_full_rate": 0.19047619047619047,
+      "citation_scored": 20,
+      "citation_support_mean": 1.35,
+      "citation_support_rate": 0.675,
+      "citation_full_rate": 0.35
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "category": "概念解释",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.9038461538461539,
+      "mean_retrieval_ms": 2436.0852307692307,
+      "mean_generation_ms": 1442.8446153846153,
+      "mean_tokens": 1477.923076923077,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0.19230769230769232,
+      "scored_count": 26,
+      "correctness_mean": 1.1923076923076923,
+      "correctness_rate": 0.5961538461538461,
+      "correctness_full_rate": 0.38461538461538464,
+      "citation_scored": 21,
+      "citation_support_mean": 1.5238095238095237,
+      "citation_support_rate": 0.7619047619047619,
+      "citation_full_rate": 0.5238095238095238
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "category": "综合分析",
+      "count": 16,
+      "answerable_count": 16,
+      "outside_count": 0,
+      "hit_at_5": 1,
+      "mrr": 0.9375,
+      "mean_retrieval_ms": 2659.5264375,
+      "mean_generation_ms": 1704.846875,
+      "mean_tokens": 1407.5625,
+      "outside_refusal_rate": null,
+      "answerable_refusal_rate": 0,
+      "scored_count": 16,
+      "correctness_mean": 1.125,
+      "correctness_rate": 0.5625,
+      "correctness_full_rate": 0.1875,
+      "citation_scored": 16,
+      "citation_support_mean": 1.3125,
+      "citation_support_rate": 0.65625,
+      "citation_full_rate": 0.375
+    },
+    {
+      "group": "structure_hybrid_rerank",
+      "category": "资料外问题",
+      "count": 15,
+      "answerable_count": 0,
+      "outside_count": 15,
+      "hit_at_5": null,
+      "mrr": null,
+      "mean_retrieval_ms": 2660.618266666667,
+      "mean_generation_ms": 370.272,
+      "mean_tokens": 362.73333333333335,
+      "outside_refusal_rate": 0.7333333333333333,
+      "answerable_refusal_rate": null,
+      "scored_count": 0,
+      "correctness_mean": null,
+      "correctness_rate": null,
+      "correctness_full_rate": null,
+      "citation_scored": 4,
+      "citation_support_mean": 1.5,
+      "citation_support_rate": 0.75,
+      "citation_full_rate": 0.5
+    },
+    {
+      "group": "direct_baseline",
+      "category": "术语查询",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "mean_generation_ms": 555.1003846153847,
+      "mean_tokens": 123.38461538461539,
+      "outside_refusal_rate": null,
+      "outside_judged": 0,
+      "scored_count": 26,
+      "correctness_mean": 1.1538461538461537,
+      "correctness_rate": 0.5769230769230769,
+      "correctness_full_rate": 0.23076923076923078,
+      "citation_scored": 0,
+      "citation_support_mean": null,
+      "citation_support_rate": null,
+      "citation_full_rate": null
+    },
+    {
+      "group": "direct_baseline",
+      "category": "知识比较",
+      "count": 21,
+      "answerable_count": 21,
+      "outside_count": 0,
+      "mean_generation_ms": 687.7176190476191,
+      "mean_tokens": 139.95238095238096,
+      "outside_refusal_rate": null,
+      "outside_judged": 0,
+      "scored_count": 21,
+      "correctness_mean": 0.7619047619047619,
+      "correctness_rate": 0.38095238095238093,
+      "correctness_full_rate": 0.047619047619047616,
+      "citation_scored": 0,
+      "citation_support_mean": null,
+      "citation_support_rate": null,
+      "citation_full_rate": null
+    },
+    {
+      "group": "direct_baseline",
+      "category": "概念解释",
+      "count": 26,
+      "answerable_count": 26,
+      "outside_count": 0,
+      "mean_generation_ms": 824.785,
+      "mean_tokens": 155.19230769230768,
+      "outside_refusal_rate": null,
+      "outside_judged": 0,
+      "scored_count": 26,
+      "correctness_mean": 0.6923076923076923,
+      "correctness_rate": 0.34615384615384615,
+      "correctness_full_rate": 0.19230769230769232,
+      "citation_scored": 0,
+      "citation_support_mean": null,
+      "citation_support_rate": null,
+      "citation_full_rate": null
+    },
+    {
+      "group": "direct_baseline",
+      "category": "综合分析",
+      "count": 16,
+      "answerable_count": 16,
+      "outside_count": 0,
+      "mean_generation_ms": 1013.309375,
+      "mean_tokens": 204.8125,
+      "outside_refusal_rate": null,
+      "outside_judged": 0,
+      "scored_count": 16,
+      "correctness_mean": 0.6875,
+      "correctness_rate": 0.34375,
+      "correctness_full_rate": 0.125,
+      "citation_scored": 0,
+      "citation_support_mean": null,
+      "citation_support_rate": null,
+      "citation_full_rate": null
+    },
+    {
+      "group": "direct_baseline",
+      "category": "资料外问题",
+      "count": 15,
+      "answerable_count": 0,
+      "outside_count": 15,
+      "mean_generation_ms": 502.0733333333333,
+      "mean_tokens": 109.66666666666667,
+      "outside_refusal_rate": 0,
+      "outside_judged": 15,
+      "scored_count": 0,
+      "correctness_mean": null,
+      "correctness_rate": null,
+      "correctness_full_rate": null,
+      "citation_scored": 0,
+      "citation_support_mean": null,
+      "citation_support_rate": null,
+      "citation_full_rate": null
+    }
+  ],
+  "scoring": {
+    "gradable": 569,
+    "scored": 569,
+    "scorers": {
+      "AI 评审（Claude Opus 5.5，未经人工复核）": 538,
+      "规则判定：可回答问题被拒答，正确性记 0": 31
+    },
+    "provenance": "AI 评审（Claude Opus 5.5，未经人工复核）：538 条；规则判定：可回答问题被拒答，正确性记 0：31 条"
+  },
+  "ablation": {
+    "split": "test",
+    "dataset_sha256": "2602fe6079d5014a75c85fb3f589a853399aa0ebf72cf921702cc32b04789f7b",
+    "config": {
+      "embedding_model": "bge-m3",
+      "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "sizes": [
+        300,
+        600,
+        1000
+      ],
+      "overlap": 100,
+      "top_k": 5,
+      "candidates": 20,
+      "rrf_k": 60,
+      "reproduced_at": {
+        "chunk_size": 600,
+        "overlap": 100,
+        "fixed": true,
+        "structure": true
+      }
+    },
+    "definitions": {
+      "hit_at_5": "可回答问题中，前 5 个片段含标注原文（文件、页码与原文短语均匹配）的比例",
+      "mrr": "首个相关片段名次的倒数均值，未命中计 0",
+      "mean_context_chars": "前 5 个片段的总字符数（送入生成前、未按上下文预算截断）",
+      "redundancy_rate": "前 5 个片段中不含标注原文的片段字符占比，越低表示上下文越精炼"
+    },
+    "elapsed_s": 83.1,
+    "results": [
+      {
+        "chunk_size": 300,
+        "overlap": 100,
+        "chunks": {
+          "fixed": {
+            "count": 803,
+            "mean_chars": 299.03362391033625,
+            "cross_page": 502
+          },
+          "structure": {
+            "count": 890,
+            "mean_chars": 178.45505617977528,
+            "cross_page": 144
+          }
+        },
+        "groups": [
+          {
+            "key": "fixed_vector",
+            "label": "固定分块 + 向量",
+            "answerable_count": 89,
+            "hit_at_5": 0.9438202247191011,
+            "mrr": 0.802434456928839,
+            "mean_context_chars": 1498.4044943820224,
+            "redundancy_rate": 0.6114634021220563
+          },
+          {
+            "key": "structure_vector",
+            "label": "结构分块 + 向量",
+            "answerable_count": 89,
+            "hit_at_5": 0.9775280898876404,
+            "mrr": 0.8426966292134831,
+            "mean_context_chars": 1035.6629213483145,
+            "redundancy_rate": 0.6243226373188754
+          },
+          {
+            "key": "structure_bm25",
+            "label": "结构分块 + BM25",
+            "answerable_count": 89,
+            "hit_at_5": 0.9662921348314607,
+            "mrr": 0.7797752808988764,
+            "mean_context_chars": 1035.9662921348315,
+            "redundancy_rate": 0.6522803609107777
+          },
+          {
+            "key": "structure_hybrid",
+            "label": "结构分块 + 融合检索",
+            "answerable_count": 89,
+            "hit_at_5": 1,
+            "mrr": 0.8782771535580525,
+            "mean_context_chars": 1020.2359550561798,
+            "redundancy_rate": 0.6115458208117469
+          }
+        ]
+      },
+      {
+        "chunk_size": 600,
+        "overlap": 100,
+        "chunks": {
+          "fixed": {
+            "count": 324,
+            "mean_chars": 593.283950617284,
+            "cross_page": 222
+          },
+          "structure": {
+            "count": 682,
+            "mean_chars": 233.03812316715542,
+            "cross_page": 121
+          }
+        },
+        "groups": [
+          {
+            "key": "fixed_vector",
+            "label": "固定分块 + 向量",
+            "answerable_count": 89,
+            "hit_at_5": 0.9662921348314607,
+            "mrr": 0.8389513108614233,
+            "mean_context_chars": 2974.258426966292,
+            "redundancy_rate": 0.6133096607764668
+          },
+          {
+            "key": "structure_vector",
+            "label": "结构分块 + 向量",
+            "answerable_count": 89,
+            "hit_at_5": 0.9775280898876404,
+            "mrr": 0.8402621722846442,
+            "mean_context_chars": 1588.123595505618,
+            "redundancy_rate": 0.6078768153442378
+          },
+          {
+            "key": "structure_bm25",
+            "label": "结构分块 + BM25",
+            "answerable_count": 89,
+            "hit_at_5": 0.9887640449438202,
+            "mrr": 0.8177902621722847,
+            "mean_context_chars": 1618.573033707865,
+            "redundancy_rate": 0.6342912684946052
+          },
+          {
+            "key": "structure_hybrid",
+            "label": "结构分块 + 融合检索",
+            "answerable_count": 89,
+            "hit_at_5": 1,
+            "mrr": 0.8945692883895131,
+            "mean_context_chars": 1595.8651685393259,
+            "redundancy_rate": 0.6047116035329932
+          }
+        ]
+      },
+      {
+        "chunk_size": 1000,
+        "overlap": 100,
+        "chunks": {
+          "fixed": {
+            "count": 182,
+            "mean_chars": 978.1538461538462,
+            "cross_page": 145
+          },
+          "structure": {
+            "count": 622,
+            "mean_chars": 255.61414790996784,
+            "cross_page": 115
+          }
+        },
+        "groups": [
+          {
+            "key": "fixed_vector",
+            "label": "固定分块 + 向量",
+            "answerable_count": 89,
+            "hit_at_5": 0.9325842696629213,
+            "mrr": 0.80187265917603,
+            "mean_context_chars": 4957.123595505618,
+            "redundancy_rate": 0.6523029015716005
+          },
+          {
+            "key": "structure_vector",
+            "label": "结构分块 + 向量",
+            "answerable_count": 89,
+            "hit_at_5": 0.9775280898876404,
+            "mrr": 0.8617977528089887,
+            "mean_context_chars": 1917.3258426966293,
+            "redundancy_rate": 0.5996279980705639
+          },
+          {
+            "key": "structure_bm25",
+            "label": "结构分块 + BM25",
+            "answerable_count": 89,
+            "hit_at_5": 0.9887640449438202,
+            "mrr": 0.850936329588015,
+            "mean_context_chars": 1952.7977528089887,
+            "redundancy_rate": 0.629269474749681
+          },
+          {
+            "key": "structure_hybrid",
+            "label": "结构分块 + 融合检索",
+            "answerable_count": 89,
+            "hit_at_5": 1,
+            "mrr": 0.9095505617977528,
+            "mean_context_chars": 1925.8426966292134,
+            "redundancy_rate": 0.5801710038461357
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    "fig1_retrieval_comparison.png",
+    "fig2_category_breakdown.png",
+    "fig3_rag_vs_direct.png",
+    "fig4_latency_breakdown.png",
+    "fig5_chunk_sensitivity.png"
+  ],
+  "scoring_agreement": {
+    "scorer": "AI 评审（Claude Opus 5.5，未经人工复核）",
+    "procedure": "测试集 104 题按题号分为 8 批，每批 13 题；同一题各组的回答放在一起、顺序打乱、以不透明编号呈现，评分者看不到组别。每批另含下一批的 2 道题（共 16 题重叠），由两个独立的评分实例各评一次，用于计算一致性；正式分数取该题所属批次的评分。可回答问题被拒答的回答不送评，按规则记正确性 0；已拒答的资料外问题无需评分。评分规范见 RUBRIC.md。",
+    "metrics": {
+      "correctness": {
+        "pairs": 79,
+        "exact_agreement": 0.9494,
+        "cohen_kappa": 0.9075,
+        "quadratic_weighted_kappa": 0.9297
+      },
+      "citation_support": {
+        "pairs": 73,
+        "exact_agreement": 0.9041,
+        "cohen_kappa": 0.8325,
+        "quadratic_weighted_kappa": 0.8292
+      },
+      "direct_refused": {
+        "pairs": 2,
+        "exact_agreement": 1.0,
+        "cohen_kappa": null,
+        "quadratic_weighted_kappa": null
+      }
+    },
+    "pairs": 154
+  }
+}

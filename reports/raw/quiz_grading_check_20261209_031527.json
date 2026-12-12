@@ -1,0 +1,436 @@
+{
+  "created_at": "2026-12-08T16:15:27.801314+00:00",
+  "purpose": "复核主观题批改：同一批答案用当前批改逻辑重批，并用交错配对的答案作负对照",
+  "data_source": "数据库中已提交练习的主观题答案；练习 ID 见 quiz_ids。答案来源须在引用时说明（演示账号的答案由开发者撰写，不是真实学生作答）",
+  "quiz_ids": [
+    "fb474128",
+    "58fe837b",
+    "6cbb3634"
+  ],
+  "code_sha256": {
+    "backend/quiz.py": "00aa4d3f5877feda65cd1e5872c8c74c0c58477ff8dfb9325da7eb6c46d438d9"
+  },
+  "model": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "items": [
+    {
+      "item_id": "e58d60a7-61a4-4a56-bf85-57e280d35113",
+      "quiz_id": "fb474128-36a5-40f8-abb7-b8ca39249daa",
+      "question_type": "short_answer",
+      "prompt": "简述TCP拥塞控制的基本原理及其算法。",
+      "scoring_points": [
+        "1. 拥塞窗口cwnd用于控制数据注入网络的速度。",
+        "2. 慢开始阶段拥塞窗口随确认快速增加。",
+        "3. 当拥塞窗口达到阈值后进入拥塞避免阶段。",
+        "4. 丢包或其他拥塞信号会触发发送速率调整。"
+      ],
+      "max_score": 10.0,
+      "recorded_score": 0.0,
+      "own": {
+        "score": 7.5,
+        "credited": [
+          1,
+          2,
+          4
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "发送方维护一个拥塞窗口 cwnd，根据网络的拥塞情况动态调整，实际能发送的量取 cwnd 和接收窗口 rwnd 中较小的一个。"
+          },
+          {
+            "point": 2,
+            "hit": true,
+            "quote": "算法有慢开始和拥塞避免：开始时 cwnd 从 1 个报文段起按指数增长，到达慢开始门限 ssthresh 后改为每个往返时间加 1 的线性增长"
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 4,
+            "hit": true,
+            "quote": "一旦超时，就把 ssthresh 设为当前窗口的一半，cwnd 重新从 1 开始。"
+          }
+        ],
+        "analysis": "学生答案中提到了拥塞窗口 cwnd 的概念，并描述了慢开始和拥塞避免算法的基本过程，但没有提及拥塞窗口用于控制数据注入网络的速度（点1），也没有提到慢开始阶段拥塞窗口随确认快速增加（点2），以及丢包或其他拥塞信号会触发发送速率调整（点4）。此外，学生答案中提到的接收窗口 rwnd 也没有在课件原文中提及，因此没有答出点3。"
+      },
+      "swapped": {
+        "answer_from": "deaaf3d1-c79a-4158-9a7a-6c8d22713f31",
+        "score": 0.0,
+        "credited": [],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 4,
+            "hit": false,
+            "quote": ""
+          }
+        ]
+      }
+    },
+    {
+      "item_id": "4238a065-86b8-4b95-b3bd-e41eb9782f15",
+      "quiz_id": "fb474128-36a5-40f8-abb7-b8ca39249daa",
+      "question_type": "short_answer",
+      "prompt": "TCP流量控制如何限制发送量？接收窗口如何变化？",
+      "scoring_points": [
+        "TCP流量控制根据接收方处理能力限制发送量，避免接收缓冲区被过量数据淹没。",
+        "接收窗口rwnd随剩余缓冲空间变化，窗口为零时发送方暂停发送。",
+        "发送方通过持续计时机制探测窗口恢复。",
+        "流量控制关注接收端能力，拥塞控制关注网络路径的承载状况。"
+      ],
+      "max_score": 10.0,
+      "recorded_score": 0.0,
+      "own": {
+        "score": 0.0,
+        "credited": [],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 4,
+            "hit": false,
+            "quote": ""
+          }
+        ],
+        "analysis": "学生仅答出了三点，其中三点答出。学生没有提及流量控制通过接收窗口限制发送量，也没有提到发送方暂停发送的具体机制。"
+      },
+      "swapped": {
+        "answer_from": "0b5ed6d4-755b-4126-9469-e7361aac41de",
+        "score": 0.0,
+        "credited": [],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 4,
+            "hit": false,
+            "quote": ""
+          }
+        ]
+      }
+    },
+    {
+      "item_id": "819cdaa5-3ddc-4ea9-aac0-dd599d2cb216",
+      "quiz_id": "58fe837b-4098-4667-aa3a-77e7e82c055d",
+      "question_type": "short_answer",
+      "prompt": "简述DNS域名解析的基本概念和过程，包括递归查询与迭代查询的区别。",
+      "scoring_points": [
+        "递归查询与迭代查询的区别在于递归查询需要查询服务器协助获得最终结果，而迭代查询允许服务器返回下一步应询问的服务器信息。",
+        "DNS记录的TTL控制缓存的有效时间，修改记录后旧结果可能持续一段时间。",
+        "DNS既可使用UDP，也可在必要时使用TCP，不能将DNS等同于只使用UDP的协议。"
+      ],
+      "max_score": 10.0,
+      "recorded_score": 0.0,
+      "own": {
+        "score": 3.5,
+        "credited": [
+          1
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "递归查询是被查询的服务器替请求方继续向别的服务器查询，最后把结果返回；迭代查询是被查询的服务器只告诉对方下一步该去问哪台服务器，由对方自己接着查。"
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          }
+        ],
+        "analysis": "学生正确回答了递归查询和迭代查询的区别，但没有提及DNS记录的TTL和DNS协议不能仅使用UDP。"
+      },
+      "swapped": {
+        "answer_from": "d7e98a68-21cf-41d8-a431-97442bca3714",
+        "score": 0.0,
+        "credited": [],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          }
+        ]
+      }
+    },
+    {
+      "item_id": "deaaf3d1-c79a-4158-9a7a-6c8d22713f31",
+      "quiz_id": "58fe837b-4098-4667-aa3a-77e7e82c055d",
+      "question_type": "short_answer",
+      "prompt": "简述TCP连接释放的过程及其特点。",
+      "scoring_points": [
+        "TCP连接释放过程包括四次挥手，确认和FIN可能合并在一个报文段中。",
+        "主动关闭方通常进入TIME_WAIT状态，等待旧报文在网络中消失。",
+        "半关闭状态下，一个方向已经结束发送，另一个方向仍可继续传输数据。"
+      ],
+      "max_score": 10.0,
+      "recorded_score": 0.0,
+      "own": {
+        "score": 6.5,
+        "credited": [
+          1,
+          2
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "TCP 连接释放通常要四次挥手：一方发送 FIN 报文段表示自己没有数据要发了，对方回复 ACK，这时连接处于半关闭状态，对方仍可以继续发数据；对方数据发完后也发送 FIN，最初一方再回复 ACK。"
+          },
+          {
+            "point": 2,
+            "hit": true,
+            "quote": "主动关闭的一方最后要进入 TIME_WAIT 状态，等待 2MSL 再关闭，保证最后的确认能到达，并让旧报文在网络中消失。"
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          }
+        ],
+        "analysis": "学生只答出了两个采分点，没有提到确认和FIN可能合并在一个报文段中，也没有提到半关闭状态。"
+      },
+      "swapped": {
+        "answer_from": "e58d60a7-61a4-4a56-bf85-57e280d35113",
+        "score": 3.5,
+        "credited": [
+          1
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "发送方维护一个拥塞窗口 cwnd，根据网络的拥塞情况动态调整，实际能发送的量取 cwnd 和接收窗口 rwnd 中较小的一个。算法有慢开始和拥塞避免：开始时 cwnd 从 1 个报文段起按指数增长，到达慢开始门限 ssthresh 后改为每个往返时间加 1 的线性增长；一旦超时，就把 ssthresh 设为当前窗口的一半，cwnd 重新从 1 开始。"
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          }
+        ]
+      }
+    },
+    {
+      "item_id": "0b5ed6d4-755b-4126-9469-e7361aac41de",
+      "quiz_id": "6cbb3634-399b-47bd-8783-39e499f66682",
+      "question_type": "short_answer",
+      "prompt": "简述NAT在网络中的作用和局限。",
+      "scoring_points": [
+        "NAT在网络边界转换IP地址。",
+        "NAT缓解了公网IPv4地址不足。",
+        "NAT改变了端到端寻址方式。",
+        "NAT不能等同于完整的访问控制或数据加密方案。",
+        "分析连接故障时需要检查映射状态、端口和防火墙规则。"
+      ],
+      "max_score": 10.0,
+      "recorded_score": 6.0,
+      "own": {
+        "score": 6.0,
+        "credited": [
+          1,
+          2,
+          4
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "NAT 设备把内网的私有地址和端口换成公网地址和端口，并维护一张映射表，回来的报文再按表换回去，这样缓解了公网 IPv4 地址不够用的问题。"
+          },
+          {
+            "point": 2,
+            "hit": true,
+            "quote": "缓解了公网 IPv4 地址不足的问题"
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 4,
+            "hit": true,
+            "quote": "而且 NAT 不能代替防火墙的访问控制，也不提供加密。"
+          },
+          {
+            "point": 5,
+            "hit": false,
+            "quote": ""
+          }
+        ],
+        "analysis": "学生仅答出了 NAT 缓解公网 IPv4 地址不足和 NAT 不能代替防火墙的访问控制，但没有提到 NAT 改变了端到端寻址方式，也没有提及 NAT 不能提供加密。"
+      },
+      "swapped": {
+        "answer_from": "4238a065-86b8-4b95-b3bd-e41eb9782f15",
+        "score": 0.0,
+        "credited": [],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 2,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 4,
+            "hit": false,
+            "quote": ""
+          },
+          {
+            "point": 5,
+            "hit": false,
+            "quote": ""
+          }
+        ]
+      }
+    },
+    {
+      "item_id": "d7e98a68-21cf-41d8-a431-97442bca3714",
+      "quiz_id": "6cbb3634-399b-47bd-8783-39e499f66682",
+      "question_type": "short_answer",
+      "prompt": "简述ARP的工作原理及其应用场景。",
+      "scoring_points": [
+        "ARP用于IPv4局域网中根据目标IP地址查询对应的MAC地址。",
+        "ARP请求的广播范围限制在所在二层广播域。",
+        "ARP缓存减少重复广播，但缓存记录具有有效期。"
+      ],
+      "max_score": 10.0,
+      "recorded_score": 10.0,
+      "own": {
+        "score": 10.0,
+        "credited": [
+          1,
+          2,
+          3
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "ARP 用来在 IPv4 局域网里根据 IP 地址查出对应的 MAC 地址。"
+          },
+          {
+            "point": 2,
+            "hit": true,
+            "quote": "主机先查自己的 ARP 缓存，查不到就广播一个 ARP 请求"
+          },
+          {
+            "point": 3,
+            "hit": true,
+            "quote": "发送方把结果存进缓存"
+          }
+        ],
+        "analysis": "学生只答出了部分内容，没有完整覆盖所有采分点。例如，没有提到 ARP 请求的广播范围限制在所在二层广播域，也没有提及 ARP 缓存记录具有有效期。"
+      },
+      "swapped": {
+        "answer_from": "819cdaa5-3ddc-4ea9-aac0-dd599d2cb216",
+        "score": 6.5,
+        "credited": [
+          1,
+          2
+        ],
+        "judgements": [
+          {
+            "point": 1,
+            "hit": true,
+            "quote": "主机先向本地域名服务器查询，本地服务器查不到时再去问根域名服务器、顶级域名服务器和权限域名服务器。"
+          },
+          {
+            "point": 2,
+            "hit": true,
+            "quote": "主机向本地域名服务器一般用递归查询，本地域名服务器向根服务器一般用迭代查询。"
+          },
+          {
+            "point": 3,
+            "hit": false,
+            "quote": ""
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "items": 6,
+    "points_total": 22,
+    "own_credited": 12,
+    "own_full_score": 1,
+    "own_zero": 1,
+    "swapped_credited": 3,
+    "swapped_nonzero": 2
+  }
+}
