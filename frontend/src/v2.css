@@ -627,6 +627,24 @@
   white-space: nowrap;
 }
 
+/* 课程资料列表的阅读入口 */
+.open-document {
+  flex-shrink: 0;
+  gap: 5px;
+  margin-right: 4px;
+  padding: 0 9px;
+  height: 30px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--green);
+  background: var(--mint);
+  border-radius: 7px;
+}
+.open-document:hover:not(:disabled) {
+  color: var(--green-dark);
+  background: #dcece3;
+}
+
 /* 抽屉：原文翻页与高亮、版本告警 */
 .source-meta {
   display: flex;

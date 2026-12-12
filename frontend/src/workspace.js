@@ -87,8 +87,8 @@ export async function errorMessage(response) {
   }
 }
 
-/** 请求后端 API；401 时退出登录（登录接口本身除外）。 */
-export async function api(path, options = {}) {
+/** 统一处理数据和文件请求的认证与错误，登录失效时退出工作台。 */
+export async function request(path, options = {}) {
   const headers = {
     ...(s.token ? { Authorization: `Bearer ${s.token}` } : {}),
     ...options.headers,
@@ -102,6 +102,12 @@ export async function api(path, options = {}) {
       signOut(false);
     throw new Error(message);
   }
+  return response;
+}
+
+/** 读取后端接口返回的 JSON 数据。 */
+export async function api(path, options) {
+  const response = await request(path, options);
   return response.json();
 }
 
@@ -438,10 +444,7 @@ export async function inspectSource(evidence, page = evidence.page_start) {
 /** 使用认证请求下载资料、实验结果或标注模板。 */
 export async function download(path, filename) {
   try {
-    const response = await fetch(`/api${path}`, {
-      headers: { Authorization: `Bearer ${s.token}` },
-    });
-    if (!response.ok) throw new Error(await errorMessage(response));
+    const response = await request(path);
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement("a");
     link.href = url;

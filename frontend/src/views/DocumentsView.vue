@@ -3,6 +3,7 @@ import { ref } from "vue";
 import {
   AlertTriangle,
   ArrowUpRight,
+  BookOpen,
   Check,
   FileText,
   LibraryBig,
@@ -22,10 +23,12 @@ import {
   upload,
   visibleDocuments,
 } from "../workspace";
+import DocumentReader from "../components/DocumentReader.vue";
 import MeterBar from "../components/charts/MeterBar.vue";
 import { PROCESS_STAGES, STATUSES, date, isSlides } from "../lib/format";
 
 const input = ref(null);
+const reading = ref(null);
 const ACCEPT = ".pdf,.pptx,.ppt,.docx,.md,.txt";
 
 /** 打开文件选择器：新增资料或为指定资料上传新版本。 */
@@ -139,6 +142,16 @@ function progressLabel(item) {
           <td>
             <div class="table-actions">
               <button
+                class="open-document"
+                :aria-label="`打开文档 ${item.name}`"
+                aria-haspopup="dialog"
+                :title="item.current_version ? `打开文档 · v${item.current_version}` : '资料就绪后可打开'"
+                :disabled="!item.current_version"
+                @click="reading = item"
+              >
+                <BookOpen :size="15" /> 打开文档
+              </button>
+              <button
                 class="icon-button"
                 :aria-label="`查看 ${item.name}`"
                 title="查看版本、告警与分块"
@@ -174,6 +187,7 @@ function progressLabel(item) {
       <p>{{ s.search ? "试试其他名称。" : "上传后，系统会自动解析、分块并建立索引。" }}</p>
     </div>
   </div>
+  <DocumentReader v-if="reading" :item="reading" @close="reading = null" />
   <div class="info-strip">
     <ShieldCheck :size="19" />
     <p>
