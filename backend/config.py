@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     context_budget: int = 3000
     # 向量/融合模式拒答门槛：在真实课程语料开发集（26 题）上按可回答题与资料外题的最高相似度分界标定
     min_similarity: float = 0.54
+    # 实验入口默认关闭，表格恢复只作用于新建索引。
+    enable_evidence_study: bool = False
+    table_index: bool = False
+    evidence_plan_path: Path | None = None
     # -------------------- v2.0.0 上传、解析与 OCR -------------------- #
     max_upload_mb: int = Field(default=500, ge=1, validation_alias=AliasChoices("RAGQA_MAX_UPLOAD_MB", "MAX_UPLOAD_MB"))
     ocr_enabled: bool = True

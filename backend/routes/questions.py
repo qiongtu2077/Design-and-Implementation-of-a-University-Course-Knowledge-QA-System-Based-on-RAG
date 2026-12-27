@@ -8,6 +8,7 @@ from ..auth import current_user, existing_course, owned_course, teacher
 from ..db import connect, now, uid
 from ..qa import answer_question, ask_events, create_conversation
 from ..schemas import ConversationInput, ConversationUpdate, FeedbackInput, QuestionInput, ReviewInput
+from ..study import request_stage
 from . import knowledge
 
 router = APIRouter(prefix="/api", tags=["问答"])
@@ -30,6 +31,7 @@ def owned_conversation(conversation_id, user):
 def prepare(body, user):
     """提问前校验课程与对话归属，返回对话或 None。"""
     existing_course(body.course_id)
+    request_stage(body.evidence_mode, body.strategy, body.mode)
     if not body.conversation_id:
         return None
     conversation = owned_conversation(body.conversation_id, user)
@@ -41,7 +43,8 @@ def prepare(body, user):
 def turn(row):
     """历史问答行还原证据与配置快照。"""
     result = dict(row)
-    result.update(evidence=json.loads(result["evidence"]), config=json.loads(result["config"]), refused=bool(result["refused"]))
+    result.update(evidence=json.loads(result["evidence"]), config=json.loads(result["config"]),
+                  answer_details=json.loads(result["answer_details"]), refused=bool(result["refused"]))
     return result
 
 
@@ -49,7 +52,7 @@ def turn(row):
 @router.post("/questions")
 def ask(body: QuestionInput, user=Depends(current_user), service=Depends(knowledge)):
     """同步问答：检索并生成带有效来源的回答，供自动化测试与实验脚本调用。"""
-    return answer_question(service, user, body.course_id, body.question, body.strategy, body.mode, prepare(body, user))
+    return answer_question(service, user, body.course_id, body.question, body.strategy, body.mode, prepare(body, user), body.evidence_mode)
 
 
 @router.post("/questions/stream")
@@ -60,7 +63,7 @@ def ask_stream(body: QuestionInput, user=Depends(current_user), service=Depends(
     def events():
         """把问答流程事件编码为 SSE，模型或输入错误转换为可读的 error 事件。"""
         try:
-            for event, data in ask_events(service, user, body.course_id, body.question, body.strategy, body.mode, conversation, stream=True):
+            for event, data in ask_events(service, user, body.course_id, body.question, body.strategy, body.mode, conversation, stream=True, evidence_mode=body.evidence_mode):
                 yield sse(event, data)
         except httpx.HTTPError as error:
             yield sse("error", dict(detail=f"模型服务调用失败：{type(error).__name__}: {error}"))
@@ -92,9 +95,7 @@ def question_detail(question_id: str, user=Depends(current_user)):
         raise HTTPException(404, "问答不存在")
     if row["user_id"] != user["id"]:
         owned_course(row["course_id"], user)
-    result = dict(row)
-    result.update(evidence=json.loads(result["evidence"]), config=json.loads(result["config"]))
-    return result
+    return turn(row)
 
 
 # -------------------- 多轮对话 -------------------- #

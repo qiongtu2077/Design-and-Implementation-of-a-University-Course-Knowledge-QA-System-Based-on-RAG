@@ -59,6 +59,7 @@ def delete_course(course_id: str, confirm: str = "", user=Depends(teacher), serv
     if confirm != course["code"]:
         raise HTTPException(422, f"请输入课程代码「{course['code']}」确认删除")
     with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
         if db.execute("SELECT 1 FROM versions v JOIN documents d ON d.id=v.document_id WHERE d.course_id=? AND v.status IN ('queued','processing')", (course_id,)).fetchone():
             raise HTTPException(409, "课程资料仍在处理中，完成后可删除")
         if db.execute("SELECT 1 FROM experiments WHERE course_id=? AND status='running'", (course_id,)).fetchone():

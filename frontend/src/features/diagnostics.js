@@ -3,7 +3,7 @@ import { api, fail, navigate, onCourseChange, onReset, onTab, s } from "../works
 
 /** 检索诊断与分块对比状态。 */
 Object.assign(s, {
-  debug: { question: "", strategy: "structure", top_k: 5, result: null, busy: false },
+  debug: { question: "", strategy: "structure", top_k: 5, result: null, busy: false, enhanced: false },
   chunkView: { versionId: "", fixed: null, structure: null, busy: false, page: 0 },
 });
 
@@ -57,15 +57,20 @@ export async function runDebug() {
   if (debug.question.trim().length < 2) return;
   debug.busy = true;
   s.error = "";
+  const course = s.courseId;
+  const strategy = debug.strategy;
+  const enhanced = debug.enhanced && strategy === "structure" && s.system.evidence_study?.enabled;
   try {
-    debug.result = await api(`/courses/${s.courseId}/retrieve-debug`, {
+    const result = await api(`/courses/${course}/retrieve-debug`, {
       method: "POST",
       body: JSON.stringify({
         question: debug.question.trim(),
         strategy: debug.strategy,
+        evidence_mode: enhanced ? "enhanced" : "legacy",
         top_k: Number(debug.top_k),
       }),
     });
+    if (course === s.courseId && strategy === debug.strategy) debug.result = result;
   } catch (error) {
     fail(error);
   } finally {
@@ -75,6 +80,7 @@ export async function runDebug() {
 
 onCourseChange(() => {
   s.debug.result = null;
+  s.debug.enhanced = false;
   Object.assign(s.chunkView, { versionId: "", fixed: null, structure: null });
 });
 onTab("diagnostics", async () => {

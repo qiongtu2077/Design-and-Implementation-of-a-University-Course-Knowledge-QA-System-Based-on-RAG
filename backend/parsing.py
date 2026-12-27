@@ -13,6 +13,7 @@ import pymupdf
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 from .config import settings
+from .tables import Grid, annotate_pdf, eligible, record, table_records
 
 CORRUPT = "文件已损坏或并非有效的 PDF/PPTX/DOCX 文档，请检查原文件"
 ENCRYPTED = "文档已加密或禁止文本提取，请解除密码/权限保护后重新上传"
@@ -41,6 +42,8 @@ class Block:
     text: str
     heading: bool = False
     zone: str = ""
+    spans: list = field(default_factory=list)
+    grid: Grid | None = None
 
 
 @dataclass
@@ -51,6 +54,7 @@ class Page:
     heading: str = ""
     blocks: list = field(default_factory=list)
     ocr: bool = False
+    index_blocks: list = field(default_factory=list)
 
 
 @dataclass
@@ -105,10 +109,42 @@ def heading_text(line):
 
 
 def blocks_of(page):
-    """返回页面段落；直接以文本构造的页面按行推断标题。"""
-    if page.blocks:
-        return page.blocks
-    return [Block(line.strip(), is_heading_line(line)) for line in page.text.splitlines() if line.strip()]
+    """按页内确切顺序标记来源。纯文字页面也保留空行和前导空白的实际长度。"""
+    if page.index_blocks:
+        return page.index_blocks
+    if not page.blocks:
+        result = []
+        for match in re.finditer(r"[^\r\n]+", page.text):
+            text = match[0].strip()
+            if text:
+                start = match.start() + len(match[0]) - len(match[0].lstrip())
+                result.append(Block(text, is_heading_line(text), spans=[origin(page.number, start, len(text))]))
+        return result
+    offset = 0
+    for block in page.blocks:
+        if not block.spans:
+            block.spans = [origin(page.number, offset, len(block.text))]
+        offset += len(block.text) + 1
+    return page.blocks
+
+
+def origin(page, start, length, chunk_start=0, **metadata):
+    """创建原页与片段之间的码点区间，左闭右开。"""
+    return dict(page=page, page_start=start, page_end=start+length, chunk_start=chunk_start,
+                chunk_end=chunk_start+length, kind="text") | metadata
+
+
+def slice_spans(spans, start, end, target=0):
+    """同步裁剪片段和原页的对应区间，合成分隔符不计入原文。"""
+    clipped = []
+    for span in spans:
+        left, right = max(span["chunk_start"], start), min(span["chunk_end"], end)
+        if left >= right:
+            continue
+        page_start = span["page_start"] + left - span["chunk_start"]
+        clipped.append(dict(span, chunk_start=target+left-start, chunk_end=target+right-start,
+                            page_start=page_start, page_end=page_start+right-left))
+    return clipped
 
 
 def page_list(numbers, limit=12):
@@ -245,6 +281,8 @@ def pdf_blocks(page, style, report, number):
             y0, y1 = line["bbox"][1], line["bbox"][3]
             zone = "top" if y1 < height * 0.08 else "bottom" if y0 > height * 0.92 else ""
             lines.append(dict(text=text, size=size, bold=any(span["flags"] & 16 for span in spans), zone=zone, left=line["bbox"][0], right=line["bbox"][2], top=y0, bottom=y1, block=index))
+    if settings.table_index:
+        annotate_pdf(page, lines, report, number, normalize)
     sizes, edges = Counter(), {}
     for line in lines:
         if not line["zone"]:
@@ -260,12 +298,13 @@ def pdf_blocks(page, style, report, number):
         near = below or (joinable and line["left"] - previous["right"] <= size * 6)
         wrapped = below and previous["full"] and not previous["text"].endswith(SENTENCE_END)
         same = near and previous["block"] == line["block"] and previous["bold"] == line["bold"] and not classify(previous, local)
-        if wrapped or same:
+        if (wrapped or same) and previous.get("grid") is line.get("grid"):
             previous.update(text=join_lines(previous["text"], text), full=full, block=line["block"], right=line["right"], bottom=line["bottom"])
         else:
             previous = dict(line, full=full)
             paragraphs.append(previous)
-    blocks = [Block(item["text"], classify(item, local) and not item["zone"], item["zone"]) for item in paragraphs]
+    blocks = [Block(item["text"], classify(item, local) and not item["zone"], item["zone"], grid=item.get("grid"))
+              for item in paragraphs]
     return blocks, math_font
 
 
@@ -373,10 +412,18 @@ def parse_pptx(path, report, progress=None):
                 elif shape.has_text_frame:
                     blocks.extend(Block(normalize(paragraph.text)) for paragraph in shape.text_frame.paragraphs if normalize(paragraph.text))
                 elif shape.has_table:
-                    for row in shape.table.rows:
-                        cells = list(dict.fromkeys(normalize(cell.text) for cell in row.cells if normalize(cell.text)))
-                        if cells:
-                            blocks.append(Block(" | ".join(cells)))
+                    rows = [[normalize(cell.text) for cell in row.cells] for row in shape.table.rows]
+                    grid = None
+                    if settings.table_index:
+                        merged = any(cell.is_merge_origin or cell.is_spanned for row in shape.table.rows for cell in row.cells)
+                        if not merged and eligible(rows) and not any("|" in cell for row in rows for cell in row):
+                            grid = Grid(rows, "pptx")
+                        else:
+                            record(report, index, "合并单元格或无可靠表头，保留原行")
+                    for row in rows:
+                        cells = row if settings.table_index else list(dict.fromkeys(cell for cell in row if cell))
+                        if any(cells):
+                            blocks.append(Block(" | ".join(cells), grid=grid))
                 elif picture(shape):
                     pictures.append(shape)
 
@@ -560,7 +607,8 @@ def clean_pages(pages, report):
     total = len(pages)
     counts, margins, first, variants = Counter(), Counter(), {}, defaultdict(set)
     for page in pages:
-        page.blocks = [Block(normalize(block.text), block.heading, block.zone) for block in page.blocks if normalize(block.text)]
+        page.blocks = [Block(normalize(block.text), block.heading, block.zone, grid=block.grid)
+                       for block in page.blocks if normalize(block.text)]
         counts.update({digits_key(block.text) for block in page.blocks})
         margins.update({digits_key(block.text) for block in page.blocks if block.zone})
         for block in page.blocks:
@@ -573,6 +621,10 @@ def clean_pages(pages, report):
         kept = []
         for block in page.blocks:
             text, key = block.text, digits_key(block.text)
+            if block.grid is not None:
+                # 表格中的数值和列名不是页码或水印。
+                kept.append(block)
+                continue
             if PAGE_NUMBER.fullmatch(text):
                 continue
             if (block.zone and margins[key] >= 3) or (numbered_at and 4 <= len(text) <= 40 and counts[key] >= numbered_at and len(variants[key]) >= 3):
@@ -587,7 +639,34 @@ def clean_pages(pages, report):
             kept.append(block)
         page.blocks = kept
         page.text = "\n".join(block.text for block in kept)
+        # 页面文本在此处定稿，后续跨页、切分与重叠只变换片段侧坐标。
+        blocks_of(page)
+        if settings.table_index:
+            index_tables(page, report)
         page.heading = next((heading_text(block.text) for block in kept if block.heading), "")
+
+
+def index_tables(page, report):
+    """仅替换结构索引的可信表区。原页及固定分块始终使用页面文字。"""
+    grouped = defaultdict(list)
+    for block in page.blocks:
+        if block.grid is not None:
+            grouped[block.grid].append(block)
+    if not grouped:
+        return
+    records = {}
+    for grid, members in grouped.items():
+        values = table_records(grid, members, page.text, page.number, settings.chunk_size)
+        if values:
+            records[grid] = [Block(text, spans=spans) for text, spans in values]
+            record(report, page.number, "已恢复", grid)
+        else:
+            record(report, page.number, "单元格无法逐字对齐或超出片段长度，保留正文")
+    for block in page.blocks:
+        if block.grid not in records:
+            page.index_blocks.append(block)
+        elif block is grouped[block.grid][0]:
+            page.index_blocks.extend(records[block.grid])
 
 
 def finalize(pages, report):
@@ -619,6 +698,8 @@ def finalize(pages, report):
 def chunk_pages(pages, strategy, size=600, overlap=100):
     """按固定窗口或章节段落切分，同时保留准确的起止页面。"""
     chunks = []
+    if size <= 0 or not 0 <= overlap < size:
+        raise ValueError("分块长度必须为正且重叠必须小于分块长度")
     if strategy == "fixed":
         text = "\n".join(page.text for page in pages)
         spans, offset = [], 0
@@ -629,7 +710,10 @@ def chunk_pages(pages, strategy, size=600, overlap=100):
             end = min(start + size, len(text))
             covered = [page for left, right, page in spans if left < end and right > start]
             if covered and text[start:end].strip():
-                chunks.append(dict(text=text[start:end], heading=covered[0].heading, page_start=covered[0].number, page_end=covered[-1].number))
+                ranges = [origin(page.number, max(left, start)-left, min(right, end)-max(left, start), max(left, start)-start)
+                          for left, right, page in spans if max(left, start) < min(right, end)]
+                chunks.append(dict(text=text[start:end], heading=covered[0].heading, page_start=covered[0].number,
+                                   page_end=covered[-1].number, source_spans=ranges))
             if end == len(text):
                 break
         return chunks
@@ -639,20 +723,22 @@ def chunk_pages(pages, strategy, size=600, overlap=100):
 def structure_chunks(pages, size, overlap):
     """章节标题处切分并跨页续接同一章节（含重复上一页标题的幻灯片续页）；标题与其后正文合并，过长段落按窗口重叠切分。"""
     chunks, heading = [], ""
-    state = dict(text="", heading="", start=None, end=None, headings_only=False)
+    state = dict(text="", heading="", start=None, end=None, headings_only=False, spans=[])
 
-    def emit(text, start, end, chunk_heading):
+    def emit(text, start, end, chunk_heading, spans):
         """输出一个片段。"""
         if text.strip():
-            chunks.append(dict(text=text, heading=chunk_heading, page_start=start, page_end=end))
+            chunks.append(dict(text=text, heading=chunk_heading, page_start=start, page_end=end, source_spans=spans))
 
     def flush():
         """输出当前缓存并清空。"""
-        emit(state["text"], state["start"], state["end"], state["heading"])
-        state.update(text="", start=None, end=None, headings_only=False)
+        emit(state["text"], state["start"], state["end"], state["heading"], state["spans"])
+        state.update(text="", start=None, end=None, headings_only=False, spans=[])
 
-    def append(text, number, only_heading):
+    def append(text, number, only_heading, spans):
         """把段落追加到当前缓存，记录起止页。"""
+        target = len(state["text"]) + int(bool(state["text"]))
+        state["spans"].extend(slice_spans(spans, 0, len(text), target))
         if not state["text"]:
             state.update(text=text, start=number, headings_only=only_heading)
         else:
@@ -672,27 +758,29 @@ def structure_chunks(pages, size, overlap):
                 flush()
         for block in blocks:
             text = block.text
+            offset = 0
             if block.heading:
                 if state["text"] and (not state["headings_only"] or len(state["text"]) + len(text) + 1 > size):
                     flush()
                 heading = heading_text(text)
                 if len(text) > size:
                     text = text[:size]
-                append(text, page.number, True)
+                append(text, page.number, True, block.spans)
                 continue
             if state["text"] and len(state["text"]) + len(text) + 1 > size:
-                if state["headings_only"]:
+                if state["headings_only"] and len(state["text"]) + 1 < size and block.spans[0]["kind"] != "table":
                     # 标题不单独成块：与正文开头合并后再按窗口切分剩余部分。
                     room = size - len(state["text"]) - 1
-                    emit(state["text"] + "\n" + text[:room], state["start"], page.number, heading)
-                    text = text[max(room - overlap, room // 2, 1):]
-                    state.update(text="", start=None, end=None, headings_only=False)
+                    mapped = state["spans"] + slice_spans(block.spans, 0, room, size-room)
+                    emit(state["text"] + "\n" + text[:room], state["start"], page.number, heading, mapped)
+                    offset = max(room - overlap, room // 2, 1)
+                    state.update(text="", start=None, end=None, headings_only=False, spans=[])
                 else:
                     flush()
-            while len(text) > size:
-                emit(text[:size], page.number, page.number, heading)
-                text = text[size - overlap:]
-            append(text, page.number, False)
+            while len(text) - offset > size:
+                emit(text[offset:offset+size], page.number, page.number, heading, slice_spans(block.spans, offset, offset+size))
+                offset += size - overlap
+            append(text[offset:], page.number, False, slice_spans(block.spans, offset, len(text)))
     flush()
     return chunks
 

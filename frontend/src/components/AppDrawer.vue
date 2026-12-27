@@ -15,7 +15,7 @@ import {
 import { canManage, download, inspectSource, openModal, s } from "../workspace";
 import { compareVersion } from "../features/diagnostics";
 import MeterBar from "./charts/MeterBar.vue";
-import { highlightRanges, segments } from "../lib/highlight";
+import { sourceRanges, segments } from "../lib/highlight";
 import { PROCESS_STAGES, STATUSES, date, isSlides } from "../lib/format";
 
 const textBox = ref(null);
@@ -26,16 +26,14 @@ const drawer = computed(() => s.drawer);
 const parts = computed(() => {
   const source = drawer.value;
   if (source?.type !== "source") return [];
-  const evidence = source.evidence;
-  const inRange = evidence && source.number >= evidence.page_start && source.number <= (evidence.page_end || evidence.page_start);
-  const ranges = inRange ? highlightRanges(source.text, evidence.text) : [];
+  const ranges = source.snapshot ? [] : sourceRanges(source, source.evidence);
   return segments(source.text, ranges);
 });
 const highlighted = computed(() => parts.value.some((part) => part.mark));
 
 /** 打开或翻页后把第一处高亮滚动到视野中央。 */
 watch(
-  () => [drawer.value?.version_id, drawer.value?.number],
+  () => [drawer.value?.version_id, drawer.value?.number, drawer.value?.evidence],
   async () => {
     await nextTick();
     textBox.value?.querySelector("mark")?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -73,15 +71,16 @@ function details(version) {
 
       <template v-if="drawer.type === 'source'">
         <div class="source-meta">
-          <span class="tiny-badge">v{{ drawer.version }} · {{ isSlides(drawer.filename) ? "幻灯片" : "第" }} {{ drawer.number }}
+          <span v-if="drawer.snapshot" class="tiny-badge amber">原资料已删除，以下是回答时保存的原文</span>
+          <span v-else class="tiny-badge">v{{ drawer.version }} · {{ isSlides(drawer.filename) ? "幻灯片" : "第" }} {{ drawer.number }}
             {{ isSlides(drawer.filename) ? "" : "页" }} / 共 {{ drawer.total_pages }}</span
           >
           <span v-if="drawer.ocr" class="tiny-badge amber"><ScanText :size="11" /> OCR 识别</span>
-          <span v-if="highlighted" class="tiny-badge">已高亮证据片段</span>
+          <span v-if="highlighted" class="tiny-badge">{{ drawer.evidence?.source_spans?.length ? "已定位原文" : "片段近似定位" }}</span>
         </div>
         <h2>{{ drawer.document_name }}</h2>
         <p v-if="drawer.heading" class="source-heading">{{ drawer.heading }}</p>
-        <div class="source-pager">
+        <div v-if="!drawer.snapshot" class="source-pager">
           <button class="secondary small" :disabled="drawer.prev_page == null || paging" @click="turn(drawer.prev_page)">
             <ChevronLeft :size="14" /> 上一页
           </button>
@@ -92,10 +91,10 @@ function details(version) {
           </button>
         </div>
         <p ref="textBox" class="source-full-text"><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></p>
-        <p v-if="drawer.evidence && !highlighted && drawer.number >= drawer.evidence.page_start && drawer.number <= drawer.evidence.page_end" class="panel-note">
+        <p v-if="!drawer.snapshot && drawer.evidence && !highlighted && drawer.number >= drawer.evidence.page_start && drawer.number <= drawer.evidence.page_end" class="panel-note">
           证据片段经过分块重组，未能在本页逐字定位，请对照阅读。
         </p>
-        <button class="secondary" @click="download(`/versions/${drawer.version_id}/download`, drawer.filename)">
+        <button v-if="!drawer.snapshot" class="secondary" @click="download(`/versions/${drawer.version_id}/download`, drawer.filename)">
           <Download :size="16" /> 下载该版本原文件
         </button>
       </template>

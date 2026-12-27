@@ -100,7 +100,7 @@ export async function request(path, options = {}) {
     const message = await errorMessage(response);
     if (response.status === 401 && !path.startsWith("/auth/login"))
       signOut(false);
-    throw new Error(message);
+    throw Object.assign(new Error(message), { status: response.status });
   }
   return response;
 }
@@ -437,6 +437,10 @@ export async function inspectSource(evidence, page = evidence.page_start) {
     const source = await api(`/sources/${evidence.version_id}/${page}`);
     s.drawer = { ...source, type: "source", version_id: evidence.version_id, evidence };
   } catch (error) {
+    if (error.status === 404 && evidence.text) {
+      s.drawer = { ...evidence, type: "source", number: page, evidence, snapshot: true };
+      return;
+    }
     fail(error);
   }
 }

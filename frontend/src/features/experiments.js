@@ -16,11 +16,13 @@ import {
 Object.assign(s, {
   split: "test",
   generateAnswers: false,
+  studyProfile: "legacy",
+  comparison: null,
   dataset: null,
   experimentBusy: false,
   experimentId: "",
   experimentDetail: null,
-  experimentFilter: { group: "", bad: false, category: "", search: "" },
+  experimentFilter: { group: "", bad: false, category: "", search: "", review: "" },
   selectedItemId: "",
   scoreDraft: null,
   scorer: "",
@@ -44,6 +46,7 @@ export const visibleItems = computed(() => {
   return items.filter(
     (item) =>
       (!category || item.sample.category === category) &&
+      (s.experimentFilter.review === "" || (s.experimentFilter.review === "partial" ? item.answer_status === "partial" : item.review_pending)) &&
       (!keyword ||
         item.sample.question.toLowerCase().includes(keyword) ||
         item.sample.id.toLowerCase().includes(keyword)),
@@ -73,6 +76,8 @@ export async function loadExperimentDetail(id = currentExperiment.value?.id) {
 
 /** 切换查看的实验记录。 */
 export async function selectExperiment(id) {
+  s.experimentFilter.group = "";
+  s.comparison = null;
   s.experimentId = id;
   s.selectedItemId = "";
   try {
@@ -93,6 +98,7 @@ export async function applyFilter() {
 
 /** 选中一道题并准备评分草稿。 */
 export function selectItem(item) {
+  s.comparison = null;
   s.selectedItemId = item?.id || "";
   s.scoreDraft = item
     ? {
@@ -102,6 +108,19 @@ export function selectItem(item) {
         human_notes: item.human_notes || "",
       }
     : null;
+}
+
+/** 按需读取同一题的实际输入，切换记录时忽略过期响应。 */
+export async function loadComparison() {
+  const id = s.experimentDetail.id;
+  const itemId = s.selectedItemId;
+  const sample = selectedItem.value.sample_id;
+  try {
+    const data = await api(`/experiments/${id}/comparison?sample_id=${encodeURIComponent(sample)}`);
+    if (id === s.experimentDetail?.id && itemId === s.selectedItemId) s.comparison = data;
+  } catch (error) {
+    fail(error);
+  }
 }
 
 /** 导入教师提供的 JSON 标注文件。 */
@@ -115,9 +134,12 @@ export async function importDataset(file) {
   }
 }
 
-/** 启动后台实验（四组，启用重排时五组）。 */
+/** 按服务能力启动原方案或受控实验，当前请求确定组别。 */
 export async function startExperiment() {
   s.experimentBusy = true;
+  s.comparison = null;
+  s.selectedItemId = "";
+  s.scoreDraft = null;
   s.error = "";
   try {
     const experiment = await api("/experiments", {
@@ -126,10 +148,13 @@ export async function startExperiment() {
         course_id: s.courseId,
         split: s.split,
         generate_answers: s.generateAnswers,
+        study_profile: s.system.evidence_study?.enabled ? s.studyProfile : "legacy",
         dataset: s.dataset,
       }),
     });
     s.experimentId = experiment.id;
+    s.experimentFilter.group = "";
+    s.comparison = null;
     s.experimentDetail = null;
     await loadCourse();
     notify(`实验已开始：${experiment.groups} 组检索方案`);
@@ -162,8 +187,8 @@ export async function saveScore(next = false) {
     });
     Object.assign(item, {
       human_correctness: payload.human_correctness,
-      human_citation_support: payload.human_citation_support ?? item.human_citation_support,
-      direct_refused: payload.direct_refused ?? item.direct_refused,
+      human_citation_support: payload.human_citation_support,
+      direct_refused: payload.direct_refused,
       human_notes: payload.human_notes,
       scored_at: new Date().toISOString(),
       scored_by: s.scorer.trim() || `人工评分（${s.user.name}）`,
@@ -171,6 +196,9 @@ export async function saveScore(next = false) {
     const run = s.experiments.find((row) => row.id === s.experimentDetail.id);
     if (run) run.result = result;
     s.experimentDetail.result = result;
+    item.review_pending = item.sample.answerable
+      ? item.human_correctness == null || (item.refused === false && item.human_citation_support == null)
+      : item.group === "direct_baseline" ? item.direct_refused == null : item.refused === false && item.human_citation_support == null;
     notify("评分已保存，聚合指标已重算");
     if (next) {
       const index = visibleItems.value.findIndex((row) => row.id === item.id);
@@ -224,6 +252,8 @@ export async function deleteExperiment() {
 }
 
 onCourseChange(() => {
+  s.comparison = null;
+  s.studyProfile = "legacy";
   Object.assign(s, { dataset: null, experimentId: "", experimentDetail: null, selectedItemId: "", scoreDraft: null });
 });
 onTab("experiments", () => loadExperimentDetail());
@@ -236,4 +266,4 @@ onPoll(async () => {
     await loadExperimentDetail(run.id);
   else if (!detail || detail.id !== run.id) await loadExperimentDetail(run.id);
 });
-onReset(() => Object.assign(s, { experimentDetail: null, dataset: null }));
+onReset(() => Object.assign(s, { experimentDetail: null, dataset: null, comparison: null, studyProfile: "legacy" }));

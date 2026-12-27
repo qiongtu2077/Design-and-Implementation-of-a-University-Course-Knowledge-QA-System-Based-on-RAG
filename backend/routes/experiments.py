@@ -3,8 +3,8 @@ import json
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 from ..auth import current_user, owned_course, teacher
-from ..db import connect, now, uid
-from ..evaluation import active_groups, demo_dataset, experiment_items, export_csv, full_export, import_scores, run_experiment, update_scores, validate_dataset
+from ..db import connect, dumps, now, uid
+from ..evaluation import demo_dataset, experiment_items, export_csv, freeze_experiment, full_export, import_scores, run_experiment, update_scores
 from ..schemas import ExperimentInput, ScoresInput
 from . import knowledge
 
@@ -44,20 +44,21 @@ def create_experiment(body: ExperimentInput, background: BackgroundTasks, user=D
     """验证全部原文标注后启动后台实验（四组，启用重排时五组）。"""
     owned_course(body.course_id, user)
     dataset = body.dataset or demo_dataset()
-    validate_dataset(dataset, body.course_id)
     total = sum(1 for sample in dataset.samples if sample.split == body.split)
     if not total:
         raise HTTPException(422, f"数据集没有 {body.split} 样本")
     experiment_id = uid()
     with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
         if db.execute("SELECT 1 FROM versions v JOIN documents d ON d.id=v.document_id WHERE d.course_id=? AND v.status IN ('queued','processing')", (body.course_id,)).fetchone():
             raise HTTPException(409, "请等待课程资料处理完成后再运行实验")
         if db.execute("SELECT 1 FROM experiments WHERE course_id=? AND status='running'", (body.course_id,)).fetchone():
             raise HTTPException(409, "该课程已有实验在运行，请等待完成")
-        db.execute("INSERT INTO experiments(id,course_id,user_id,name,status,created_at,progress_stage,progress_total) VALUES(?,?,?,?,?,?,?,?)",
-                   (experiment_id, body.course_id, user["id"], dataset.name, "running", now(), "排队中", total))
-    background.add_task(run_experiment, service, experiment_id, body.course_id, dataset, body.split, body.generate_answers)
-    return {"id": experiment_id, "status": "running", "groups": len(active_groups(service))}
+        frozen = freeze_experiment(db, service, body.course_id, dataset, body.study_profile, body.generate_answers)
+        db.execute("INSERT INTO experiments(id,course_id,user_id,name,status,created_at,progress_stage,progress_total,result) VALUES(?,?,?,?,?,?,?,?,?)",
+                   (experiment_id, body.course_id, user["id"], dataset.name, "running", now(), "排队中", total, dumps(frozen.header())))
+    background.add_task(run_experiment, service, experiment_id, body.course_id, dataset, body.split, body.generate_answers, frozen)
+    return {"id": experiment_id, "status": "running", "groups": len(frozen.groups)}
 
 
 @router.get("/experiments")
@@ -87,6 +88,20 @@ def export_experiment(experiment_id: str, format: str = "json", user=Depends(tea
     if format != "csv":
         raise HTTPException(422, "format 只能为 json 或 csv")
     return Response(export_csv(experiment_id), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="scores-{experiment_id}.csv"'})
+
+
+@router.get("/experiments/{experiment_id}/comparison")
+def compare_sample(experiment_id: str, sample_id: str, user=Depends(teacher)):
+    """课程教师按题读取完整消息和决策轨迹，不将候选池下发给普通问答。"""
+    owned_experiment(experiment_id, user)
+    if not sample_id:
+        raise HTTPException(422, "请输入题号")
+    rows = experiment_items(experiment_id, include_messages=True, sample_id=sample_id)
+    if not rows:
+        raise HTTPException(404, "该实验没有此题")
+    with connect() as db:
+        candidate = db.execute("SELECT pool FROM experiment_candidates WHERE experiment_id=? AND sample_id=?", (experiment_id, sample_id)).fetchone()
+    return dict(sample_id=sample_id, groups=rows, pool=json.loads(candidate[0]) if candidate else None)
 
 
 @router.patch("/experiments/{experiment_id}/scores")

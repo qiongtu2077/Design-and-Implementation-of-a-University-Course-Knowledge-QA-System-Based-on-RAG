@@ -38,6 +38,7 @@ import {
 } from "../features/ask";
 import { STAGES, date, duration, isSlides, pageRange } from "../lib/format";
 import { markdown } from "../lib/markdown";
+import { sentenceSource } from "../lib/highlight";
 
 const suggestions = [
   "TCP 和 UDP 有什么区别？",
@@ -71,6 +72,12 @@ function openCitation(event, turn) {
   if (item) inspectSource(item);
 }
 
+/** 同一片段可在不同结论引用不同句子，只跳到本次实际引文。 */
+function openSentence(turn, number) {
+  const source = sentenceSource(turn, number);
+  if (source) inspectSource(source);
+}
+
 /** 选中一轮回答，证据侧栏随之切换。 */
 function focusTurn(id) {
   s.activeTurnId = id;
@@ -91,6 +98,8 @@ function guardNote(turn) {
   const guard = turn.config?.guard;
   if (!turn.refused || !guard) return "";
   if (guard.type === "no_evidence") return "未检索到相关片段";
+  if (guard.type === "no_schedule") return "材料提及此事，但未提供明确的时间或期限";
+  if (guard.type === "no_semantic_hit") return "入选片段没有进入语义检索候选，无法确认相关性";
   const bm25 = guard.type === "bm25_coverage";
   const show = (value) => (bm25 ? `${(value * 100).toFixed(0)}%` : value);
   const measure = `${bm25 ? "关键词覆盖率" : "最高语义相似度"} ${show(guard.value)}`;
@@ -211,10 +220,24 @@ function startRename(item) {
           <div class="answer-author">
             <span class="assistant-avatar"><BookOpen :size="20" /></span><strong>知课助教</strong
             ><span class="tiny-badge" :class="{ amber: turn.refused }">{{
-              turn.refused ? "依据不足" : "课程资料回答"
+              turn.answer_details?.status === "invalid" ? "引用无法核查" : turn.refused ? "依据不足" : turn.answer_details?.status === "partial" ? "部分作答" : "课程资料回答"
             }}</span>
           </div>
-          <div class="markdown" @click="openCitation($event, turn)" v-html="markdown(turn.answer, true)"></div>
+          <div v-if="!turn.refused && turn.answer_details?.items?.length" class="aspect-answer">
+            <section v-for="part in turn.answer_details.items" :key="part.aspect">
+              <h4 v-if="turn.answer_details.items.length > 1">{{ part.label }}</h4>
+              <p v-for="(claim, index) in part.statements" :key="index">
+                {{ claim.text }}<span v-if="claim.needs_calculation" class="panel-note">（推导值需核算）</span>
+                <button v-for="n in claim.sentence_ids" :key="n" class="source-jump" type="button"
+                  :aria-label="'查看依据 ' + n + '，第' + turn.answer_details.sources[n].pages.join('、') + '页'"
+                  @click.stop="openSentence(turn, n)">[{{ turn.answer_details.sources[n].evidence }}] 第{{ turn.answer_details.sources[n].pages.join('、') }}页</button>
+              </p>
+              <p v-if="part.blocked.length" class="panel-note">该项有引用未通过核查。</p>
+              <p v-else-if="!part.statements.length" class="panel-note">该项资料不足。</p>
+            </section>
+          </div>
+          <div v-else class="markdown" @click="openCitation($event, turn)" v-html="markdown(turn.answer, true)"></div>
+          <p v-if="turn.config?.fallback" class="panel-note">本轮使用原方案，{{ turn.config.fallback }}。</p>
           <p v-if="guardNote(turn)" class="guard-note">拒答依据：{{ guardNote(turn) }}</p>
           <div class="answer-footer">
             <span><Clock3 :size="13" /> {{ timing(turn) }} · {{ turn.tokens }} tokens</span>
@@ -320,7 +343,7 @@ function startRename(item) {
     ></textarea>
     <div class="composer-bottom">
       <button type="button" class="retrieval-select" :aria-expanded="s.showOptions" @click="s.showOptions = !s.showOptions">
-        <Layers :size="15" />{{ s.mode === "hybrid" ? "融合检索" : s.mode === "vector" ? "向量检索" : "关键词检索" }}<ChevronDown
+        <Layers :size="15" />{{ s.enhanced && s.system.evidence_study?.enabled ? "增强问答" : s.mode === "hybrid" ? "融合检索" : s.mode === "vector" ? "向量检索" : "关键词检索" }}<ChevronDown
           :size="13"
       /></button>
       <span class="composer-shortcut">Ctrl + Enter 发送</span>
@@ -340,17 +363,23 @@ function startRename(item) {
     </div>
     <div v-if="s.showOptions" class="retrieval-options">
       <label
-        >分块方式<select v-model="s.strategy">
+        >分块方式<select v-model="s.strategy" @change="s.enhanced = false">
           <option value="structure">结构感知分块</option>
           <option value="fixed">固定长度分块</option>
         </select></label
       ><label
-        >检索方式<select v-model="s.mode">
+        >检索方式<select v-model="s.mode" @change="s.enhanced = false">
           <option value="hybrid">BM25 + 向量 · RRF 融合</option>
           <option value="vector">向量语义检索</option>
           <option value="bm25">BM25 关键词检索</option>
         </select></label
       >
+      <label v-if="s.system.evidence_study?.enabled && s.strategy === 'structure' && s.mode === 'hybrid'">
+        证据组织<select v-model="s.enhanced" aria-label="证据组织">
+          <option :value="false">原方案</option>
+          <option :value="true">增强问答 · {{ s.system.evidence_study.stages[s.system.evidence_study.stage] }}</option>
+        </select>
+      </label>
     </div>
   </form>
 
@@ -382,3 +411,18 @@ function startRename(item) {
     </div>
   </template>
 </template>
+
+<style scoped>
+.aspect-answer { overflow-wrap: anywhere; line-height: 1.85; }
+.aspect-answer section + section { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.aspect-answer p, .aspect-answer h4 { margin: 4px 0; }
+.source-jump { padding: 2px 7px; margin-inline-start: 5px; color: var(--green-dark); background: var(--mint); border-radius: 6px; font-size: 12px; }
+.retrieval-options { flex-wrap: wrap; }
+.retrieval-options label { min-width: min(100%, 145px); }
+@media (max-width: 520px) {
+  .page-heading { flex-wrap: wrap; gap: 12px; }
+  .page-heading .conversation-controls { width: 100%; justify-content: space-between; }
+  .page-heading h2 { white-space: nowrap; }
+  .page-heading .tiny-badge { white-space: normal; }
+}
+</style>

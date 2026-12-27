@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--split", choices=["dev", "test"], default="test")
     parser.add_argument("--dataset", type=Path)
     parser.add_argument("--generate", action="store_true")
+    parser.add_argument("--study-profile", choices=["legacy", "ablation", "confirmation"], default="legacy")
     parser.add_argument("--output", type=Path, default=ROOT / "reports" / "raw")
     args = parser.parse_args()
     with httpx.Client(base_url=args.base_url, timeout=180, trust_env=False) as client:
@@ -26,7 +27,7 @@ def main():
         client.headers["Authorization"] = "Bearer " + response.json()["token"]
         courses = client.get("/api/courses").json()
         course = next(item for item in courses if item["code"] == args.course_code)
-        payload = dict(course_id=course["id"], split=args.split, generate_answers=args.generate)
+        payload = dict(course_id=course["id"], split=args.split, generate_answers=args.generate, study_profile=args.study_profile)
         if args.dataset:
             payload["dataset"] = json.loads(args.dataset.read_text(encoding="utf-8"))
         response = client.post("/api/experiments", json=payload)

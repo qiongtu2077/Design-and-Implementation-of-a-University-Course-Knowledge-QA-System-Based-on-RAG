@@ -49,6 +49,7 @@ class QuestionInput(BaseModel):
     question: str = Field(min_length=2, max_length=1000)
     strategy: Literal["fixed", "structure"] = "structure"
     mode: Literal["vector", "bm25", "hybrid"] = "hybrid"
+    evidence_mode: Literal["legacy", "enhanced"] = "legacy"
     conversation_id: str | None = None
 
 
@@ -91,6 +92,7 @@ class RetrieveDebugInput(BaseModel):
     question: str = Field(min_length=2, max_length=1000)
     strategy: Literal["fixed", "structure"] = "structure"
     top_k: int = Field(default=5, ge=1, le=20)
+    evidence_mode: Literal["legacy", "enhanced"] = "legacy"
 
 
 class Reference(BaseModel):
@@ -138,6 +140,7 @@ class ExperimentInput(BaseModel):
     split: Literal["dev", "test"] = "test"
     generate_answers: bool = False
     dataset: Dataset | None = None
+    study_profile: Literal["legacy", "ablation", "confirmation"] = "legacy"
 
 
 class ScoreItem(BaseModel):

@@ -2,6 +2,26 @@
 
 基于检索增强生成（RAG）的本地课程知识问答系统。Vue 3 前端、FastAPI 后端、SQLite 业务库、Qdrant Local 向量库；通过本机 Ollama 中的 BGE-M3 完成嵌入、Qwen2.5:3b 完成回答生成、出题与批改。所有资料、问答与模型推理都在本机完成。
 
+## 试用逐项回答与原文定位
+
+系统保留原有默认问答。要在独立资料库中验证新功能，可在本机 Ollama 已就绪、项目依赖已安装的情况下，在仓库根目录打开 PowerShell。下面的配置只影响当前终端，新建的资料库需要先上传资料。
+
+```powershell
+. .\scripts\ActivateEvidence.ps1
+$env:RAGQA_DATA_DIR = 'reports/raw/course-evidence/local-preview/data'
+$env:RAGQA_ENABLE_EVIDENCE_STUDY = 'true'
+$env:RAGQA_TABLE_INDEX = 'true'
+npm.cmd --prefix frontend run build
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8010
+```
+
+1. 在教师端创建课程并上传课件，等待资料就绪。旧分块没有页内位置，历史证据仍能查看，新版精确定位需要重新入库。
+2. 在「检索诊断」中选择结构分块，勾选「同时预览证据筛选过程」。观察同题的原排名、被合并的片段和新增覆盖方面。
+3. 在「课程问答」里点开「融合检索」，把「证据组织」切到增强问答。点击答案旁的页码核对引文。校验能确认来源和部分字面约束，结论的语义仍需核对。
+4. 在「对比实验」中选择「逐项对照」，导入与当前课程原文匹配的标注文件。对照原始检索、去重、互补选取、完整单元、分项生成和原句引用。选择单题可以对比模型实际收到的材料。
+
+详见[原文映射与接口](文档/开发文档/04%20系统设计与实现.md)和[实验、盲评及恢复规程](文档/开发文档/05%20测试与实验说明.md)。默认实验入口关闭，关闭试用终端不会改写日常配置。
+
 ## 快速运行
 
 前置条件：Windows 10/11、[uv](https://docs.astral.sh/uv/getting-started/installation/)、Node.js 20.19+、已运行的本机 Ollama（已在 0.40 系列上验证），建议使用 NVIDIA 显卡（已在 RTX 4060 Laptop 8 GB 上验证嵌入与生成均为 100% GPU 推理）。两个模型约占 3.1 GB 磁盘空间。

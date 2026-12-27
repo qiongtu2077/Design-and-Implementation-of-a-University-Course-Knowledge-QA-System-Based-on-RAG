@@ -9,6 +9,7 @@ from ..config import settings
 from ..db import connect, now, uid
 from ..parsing import NO_SOFFICE, SUPPORTED, find_soffice
 from ..schemas import RetrieveDebugInput
+from ..study import request_stage
 from . import knowledge
 
 router = APIRouter(prefix="/api", tags=["课程资料"])
@@ -36,6 +37,7 @@ def with_json(row):
 
 def upload_target(db, course_id, filename, document_id):
     """确定新资料或新版本的目标，返回 (资料 ID, 版本号, 是否新资料)。"""
+    ensure_writable(db, course_id)
     if document_id:
         document = db.execute("SELECT * FROM documents WHERE id=? AND course_id=?", (document_id, course_id)).fetchone()
         if not document:
@@ -46,6 +48,12 @@ def upload_target(db, course_id, filename, document_id):
     if db.execute("SELECT 1 FROM documents WHERE course_id=? AND name=?", (course_id, filename)).fetchone():
         raise HTTPException(409, "同名资料已存在，请使用更新版本")
     return uid(), 1, True
+
+
+def ensure_writable(db, course_id):
+    """保护已冻结的实验语料，上传落盘前和登记时都检查。"""
+    if db.execute("SELECT 1 FROM experiments WHERE course_id=? AND status='running'", (course_id,)).fetchone():
+        raise HTTPException(409, "课程实验进行中，请等待完成后再修改资料")
 
 
 @router.get("/courses/{course_id}/documents")
@@ -83,6 +91,7 @@ def upload_document(course_id: str, background: BackgroundTasks, file: UploadFil
         if not size:
             raise HTTPException(422, "请选择非空的资料文件")
         with connect() as db:
+            db.execute("BEGIN IMMEDIATE")
             document_id, version, new = upload_target(db, course_id, filename, document_id)
             if new:
                 db.execute("INSERT INTO documents(id,course_id,name,current_version,created_at) VALUES(?,?,?,?,?)", (document_id, course_id, filename, 0, now()))
@@ -108,10 +117,12 @@ def document_versions(document_id: str, user=Depends(current_user)):
 def retry_document(version_id: str, background: BackgroundTasks, user=Depends(teacher), service=Depends(knowledge)):
     """重试最新的失败版本，成功前保留旧版索引。"""
     with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
         version = db.execute("SELECT v.*,d.course_id FROM versions v JOIN documents d ON d.id=v.document_id WHERE v.id=?", (version_id,)).fetchone()
         if not version:
             raise HTTPException(404, "资料版本不存在")
         owned_course(version["course_id"], user)
+        ensure_writable(db, version["course_id"])
         latest = db.execute("SELECT MAX(version) FROM versions WHERE document_id=?", (version["document_id"],)).fetchone()[0]
         if version["status"] != "failed" or version["version"] != latest:
             raise HTTPException(409, "仅可重试最新的失败版本")
@@ -124,6 +135,7 @@ def retry_document(version_id: str, background: BackgroundTasks, user=Depends(te
 def delete_document(document_id: str, user=Depends(teacher), service=Depends(knowledge)):
     """删除资料、原文件与所有版本向量，保留历史问答证据快照。"""
     with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
         document = db.execute("SELECT * FROM documents WHERE id=?", (document_id,)).fetchone()
         if not document:
             raise HTTPException(404, "资料不存在")
@@ -133,8 +145,9 @@ def delete_document(document_id: str, user=Depends(teacher), service=Depends(kno
             raise HTTPException(409, "资料仍在处理中，完成后可删除")
         if db.execute("SELECT 1 FROM experiments WHERE course_id=? AND status='running'", (document["course_id"],)).fetchone():
             raise HTTPException(409, "课程实验进行中，完成后可删除资料")
-        service.delete_vectors([version["id"] for version in versions])
         db.execute("DELETE FROM documents WHERE id=?", (document_id,))
+    # 先撤销发布，向量清理不能与长写锁互相等待。
+    service.delete_vectors([version["id"] for version in versions])
     for version in versions:
         stored_path(version["path"]).unlink(missing_ok=True)
     return {"ok": True}
@@ -150,8 +163,8 @@ def version_chunks(version_id: str, strategy: str = "structure", user=Depends(te
         if not version:
             raise HTTPException(404, "资料版本不存在")
         owned_course(version["course_id"], user)
-        rows = db.execute("SELECT id,heading,page_start,page_end,text FROM chunks WHERE version_id=? AND strategy=? ORDER BY rowid", (version_id, strategy)).fetchall()
-    chunks = [dict(row, seq=index, char_len=len(row["text"])) for index, row in enumerate(rows, 1)]
+        rows = db.execute("SELECT id,heading,page_start,page_end,text,source_spans FROM chunks WHERE version_id=? AND strategy=? ORDER BY rowid", (version_id, strategy)).fetchall()
+    chunks = [dict(row, seq=index, char_len=len(row["text"]), source_spans=json.loads(row["source_spans"])) for index, row in enumerate(rows, 1)]
     lengths = [chunk["char_len"] for chunk in chunks]
     return dict(version_id=version_id, version=version["version"], document_name=version["document_name"], strategy=strategy, count=len(chunks),
                 cross_page=sum(1 for chunk in chunks if chunk["page_end"] > chunk["page_start"]), with_heading=sum(1 for chunk in chunks if chunk["heading"]),
@@ -186,4 +199,5 @@ def download_document(version_id: str, user=Depends(current_user)):
 def retrieve_debug(course_id: str, body: RetrieveDebugInput, user=Depends(teacher), service=Depends(knowledge)):
     """检索诊断：同一问题 BM25 / 向量 / RRF 三路前 N 名的分数明细，不调用生成模型。"""
     owned_course(course_id, user)
-    return service.debug_rankings(course_id, body.question, body.strategy, body.top_k)
+    request_stage(body.evidence_mode, body.strategy, "hybrid")
+    return service.debug_rankings(course_id, body.question, body.strategy, body.top_k, enhanced=body.evidence_mode == "enhanced")

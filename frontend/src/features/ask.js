@@ -17,6 +17,7 @@ Object.assign(s, {
   question: "",
   strategy: "structure",
   mode: "hybrid",
+  enhanced: false,
   showOptions: false,
   conversations: [],
   conversation: null,
@@ -52,7 +53,7 @@ export function streamedText(pending) {
     .sort((left, right) => left.index - right.index)
     .map(
       (claim) =>
-        `${claim.text} ${claim.citations.map((number) => `[${number}]`).join("")}`,
+        claim.item ? claim.text : `${claim.text} ${claim.citations.map((number) => `[${number}]`).join("")}`,
     )
     .join("\n\n");
 }
@@ -165,6 +166,7 @@ function apply(pending, event, data) {
       pending.claims.push(claim);
     }
     claim.text += data.text;
+    if (data.item) claim.item = data.item;
     claim.citations = data.citations;
   } else if (event === "error") throw new Error(data.detail);
 }
@@ -219,6 +221,7 @@ export async function ask(text = s.question) {
         question,
         strategy: s.strategy,
         mode: s.mode,
+        evidence_mode: s.enhanced && s.system.evidence_study?.enabled && s.strategy === "structure" && s.mode === "hybrid" ? "enhanced" : "legacy",
         conversation_id: s.conversation.id,
       }),
       signal: local.signal,
@@ -239,6 +242,7 @@ export async function ask(text = s.question) {
     loadCourse().catch(() => {});
   } catch (error) {
     pending.stage = "failed";
+    pending.claims = [];
     pending.error =
       error.name === "AbortError"
         ? "已停止生成，本轮未保存。"
@@ -263,6 +267,7 @@ export function retryPending() {
 
 onCourseChange(() => {
   stopAsking();
+  s.enhanced = false;
   resetConversation();
   s.conversations = [];
   loadConversations().catch(() => {});
@@ -270,5 +275,6 @@ onCourseChange(() => {
 onTab("ask", () => loadConversations());
 onReset(() => {
   stopAsking();
+  s.enhanced = false;
   Object.assign(s, { conversations: [], conversation: null, turns: [], pending: null, question: "" });
 });

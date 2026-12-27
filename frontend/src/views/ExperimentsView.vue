@@ -7,6 +7,7 @@ import {
   currentExperiment,
   importDataset,
   importScores,
+  loadComparison,
   saveScore,
   selectExperiment,
   selectItem,
@@ -27,7 +28,7 @@ const result = computed(() => s.experimentDetail?.id === run.value?.id ? s.exper
 const groups = computed(() => result.value.groups || []);
 const direct = computed(() => result.value.direct_summary);
 const generated = computed(() => groups.value.some((group) => group.mean_generation_ms != null));
-const planned = computed(() => [
+const original = computed(() => [
   { key: "fixed_vector", label: "固定分块 + 向量", note: "基础 RAG" },
   { key: "structure_vector", label: "结构分块 + 向量", note: "比较分块方式" },
   { key: "structure_bm25", label: "结构分块 + BM25", note: "比较关键词与语义" },
@@ -37,14 +38,28 @@ const planned = computed(() => [
     : []),
 ]);
 
+/** 配置区预览即将运行的组，已完成的统计只从实验快照取值。 */
+const planned = computed(() => {
+  const study = s.system.evidence_study;
+  if (!study?.enabled || s.studyProfile === "legacy") return original.value;
+  if (s.studyProfile === "confirmation") {
+    return [original.value[2], original.value[3], {key: study.stage, label: study.stages[study.stage], note: "冻结方案"},
+      {key: "direct_baseline", label: "直接回答", note: "无课程证据"}];
+  }
+  return Object.entries(study.stages).slice(0, s.generateAnswers ? 6 : 3).map(([key, label], index) => ({
+    key, label, note: ["同批候选", "排除严格重复", "补充遗漏方面", "只取完整原文", "允许部分回答", "原句编号核对"][index],
+  }));
+});
+
 /** 组别序列：颜色跟随组别键。 */
 const series = computed(() =>
   groups.value.map((group) => ({ key: group.key, label: group.label, color: GROUP_COLORS[group.key] || "#7d8a83" })),
 );
 const byKey = computed(() => Object.fromEntries(groups.value.map((group) => [group.key, group])));
 const labels = computed(() => ({
+  ...Object.fromEntries((result.value.group_plan || []).map((group) => [group.key, group.label])),
   ...Object.fromEntries(groups.value.map((group) => [group.key, group.label])),
-  direct_baseline: "直接问答基线（无检索）",
+  ...(direct.value ? { direct_baseline: "直接问答基线（无检索）" } : {}),
 }));
 
 /** 图一：两个检索指标并列。 */
@@ -96,7 +111,8 @@ const levels = [
 /** 逐题列表行的状态摘要。 */
 function itemStatus(item) {
   if (!item.generated) return item.sample.answerable ? (item.hit ? `命中 #${item.rank}` : "未命中") : "资料外";
-  if (item.scored_at) return "已评分";
+  if (item.refused && !item.sample.answerable) return "已拒答";
+  if (!item.review_pending) return "已评分";
   return "待评分";
 }
 
@@ -125,7 +141,7 @@ async function pickedDataset(event) {
     <span class="tiny-badge"><FlaskConical :size="13" /> 指标全部来自实际运行与评分</span>
   </div>
 
-  <div class="experiment-groups" :class="{ five: planned.length === 5 }">
+  <div class="experiment-groups" :class="{ five: planned.length === 5, six: planned.length === 6 }">
     <div v-for="(group, index) in planned" :key="group.key">
       <span>GROUP 0{{ index + 1 }}</span><i class="group-swatch" :style="{ background: GROUP_COLORS[group.key] }"></i
       ><Layers :size="23" /><strong>{{ group.label }}</strong><small>{{ group.note }}</small>
@@ -153,14 +169,21 @@ async function pickedDataset(event) {
       ><input ref="datasetInput" type="file" hidden accept=".json" @change="pickedDataset" />
     </div>
     <div class="experiment-options">
+      <label v-if="s.system.evidence_study?.enabled">实验方案
+        <select v-model="s.studyProfile" aria-label="实验方案" @change="s.generateAnswers = s.studyProfile !== 'legacy'">
+          <option value="legacy">原实验</option>
+          <option value="ablation">逐项对照</option>
+          <option v-if="s.system.evidence_study.frozen" value="confirmation">冻结方案复验</option>
+        </select>
+      </label>
       <label
         >问题划分<select v-model="s.split">
           <option value="test">测试集</option>
           <option value="dev">开发集</option>
         </select></label
       ><label class="checkbox-label"
-        ><input v-model="s.generateAnswers" type="checkbox" /><span
-          >同时运行回答生成与直接问答基线<small>将调用本地生成模型，耗时较长；完成后在下方逐题评分。</small></span
+        ><input v-model="s.generateAnswers" type="checkbox" :disabled="s.studyProfile === 'confirmation'" /><span
+          >{{ s.studyProfile === "ablation" ? "同时对比分项与原句回答" : "同时运行回答生成与直接问答基线" }}<small>将调用本地生成模型，完成后可逐题评分。</small></span
         ></label
       ><button
         class="primary"
@@ -220,7 +243,7 @@ async function pickedDataset(event) {
           <template v-if="result.config.rerank?.enabled"> · 重排 {{ result.config.rerank.model }}（候选 {{ result.config.rerank.candidates }}）</template>
         </dd>
       </div>
-      <div v-if="result.scoring"><dt>评分来源</dt><dd>{{ result.scoring.provenance }}（{{ result.scoring.scored }} / {{ result.scoring.gradable }} 条已评）</dd></div>
+      <div v-if="result.scoring?.gradable != null"><dt>评分来源</dt><dd>{{ result.scoring.provenance }}（{{ result.scoring.scored }} / {{ result.scoring.gradable }} 条已评）</dd></div>
     </dl>
 
     <template v-if="groups.length">
@@ -236,6 +259,7 @@ async function pickedDataset(event) {
                 <th>正确性均分</th>
                 <th>满分率</th>
                 <th>引用支持率</th>
+                <th>双满分</th>
                 <th>资料外拒答率</th>
                 <th>平均生成耗时</th>
                 <th>平均 Token</th>
@@ -252,6 +276,7 @@ async function pickedDataset(event) {
                 <td class="tabular">{{ group.correctness_mean == null ? "未评分" : `${decimal(group.correctness_mean, 2)} / 2（${group.scored_count} 题）` }}</td>
                 <td class="tabular">{{ percent(group.correctness_full_rate) }}</td>
                 <td class="tabular">{{ percent(group.citation_support_rate) }}</td>
+                <td class="tabular">{{ group.joint_full_count == null ? "待评" : group.joint_full_count + " / " + group.answerable_count }}</td>
                 <td class="tabular">{{ percent(group.outside_refusal_rate) }}</td>
                 <td class="tabular">{{ duration(group.mean_generation_ms) }}</td>
                 <td class="tabular">{{ group.mean_tokens == null ? "—" : Math.round(group.mean_tokens) }}</td>
@@ -265,6 +290,7 @@ async function pickedDataset(event) {
               <td class="tabular">{{ direct.correctness_mean == null ? "未评分" : `${decimal(direct.correctness_mean, 2)} / 2（${direct.scored_count} 题）` }}</td>
               <td class="tabular">{{ percent(direct.correctness_full_rate) }}</td>
               <td>无引用</td>
+              <td>—</td>
               <td class="tabular">{{ direct.outside_refusal_rate == null ? `未评定` : percent(direct.outside_refusal_rate) }}</td>
               <td class="tabular">{{ duration(direct.mean_generation_ms) }}</td>
               <td class="tabular">{{ direct.mean_tokens == null ? "—" : Math.round(direct.mean_tokens) }}</td>
@@ -305,8 +331,8 @@ async function pickedDataset(event) {
           />
         </section>
         <section v-if="generated" class="wide">
-          <h4>RAG 与直接问答</h4>
-          <p class="chart-note">正确率 = 正确性均分 / 2，评分来源见上方实验信息；资料外拒答率：RAG 组为系统拒答比例，直接问答由评分者判定。未评分的组别不显示柱形。</p>
+          <h4>{{ direct ? "检索增强与直接问答" : "各方案回答质量" }}</h4>
+          <p class="chart-note">得分率为正确性均分除以 2。资料外拒答率按系统拒答统计，直接问答由评分者判定。未评分的组别不显示柱形。</p>
           <GroupedBars
             :categories="comparisonCategories"
             :series="comparisonSeries"
@@ -343,6 +369,9 @@ async function pickedDataset(event) {
         <option value="">全部题型</option>
         <option v-for="name in categoryNames" :key="name" :value="name">{{ name }}</option>
       </select>
+      <select v-model="s.experimentFilter.review" aria-label="按回答状态筛选">
+        <option value="">全部状态</option><option value="partial">部分作答</option><option value="pending">评分未齐</option>
+      </select>
       <label class="checkbox-label inline"><input v-model="s.experimentFilter.bad" type="checkbox" @change="applyFilter" /><span>只看失败案例</span></label>
       <input v-model="s.experimentFilter.search" class="score-search" placeholder="搜索题目或编号" aria-label="搜索题目" />
       <label class="scorer-field"
@@ -370,6 +399,23 @@ async function pickedDataset(event) {
           <span v-if="selectedItem.group !== 'direct_baseline'" class="tiny-badge">{{ selectedItem.hit ? `首个相关 #${selectedItem.rank}` : selectedItem.sample.answerable ? "前 5 未命中" : "无标注证据" }} · {{ duration(selectedItem.retrieval_ms) }}</span>
         </header>
         <h4>{{ selectedItem.sample.question }}</h4>
+        <button type="button" class="secondary small" :disabled="s.experimentBusy || run.status === 'running' || s.experimentDetail.id !== run.id"
+          @click="s.comparison ? s.comparison = null : loadComparison()">
+          {{ s.comparison ? "收起同题对比" : "对照各组回答与模型输入" }}
+        </button>
+        <section v-if="s.comparison?.sample_id === selectedItem.sample_id" class="sample-comparison">
+          <details v-for="entry in s.comparison.groups" :key="entry.id">
+            <summary>{{ labels[entry.group] }} · {{ entry.refused ? "拒答" : entry.generated ? "已作答" : "仅检索" }}</summary>
+            <p>{{ entry.answer }}</p>
+            <p v-if="entry.trace?.fallback">回退原因 · {{ entry.trace.fallback }}</p>
+            <p v-if="entry.trace?.repeated">去除 {{ entry.trace.repeated }} 个重复候选</p>
+            <p v-if="entry.trace?.parts?.aspects">待答项 · {{ entry.trace.parts.aspects.join(' / ') }}</p>
+            <div v-for="(message, index) in entry.messages" :key="index">
+              <strong>{{ message.role === "system" ? "系统提示" : "模型输入" }}</strong><pre>{{ message.content }}</pre>
+            </div>
+            <p v-if="!entry.messages.length">本条记录没有发送回答请求或未保存输入。</p>
+          </details>
+        </section>
         <div class="reference-block">
           <p><strong>参考答案</strong>{{ selectedItem.sample.reference_answer || "（资料外问题，期望拒答）" }}</p>
           <p v-for="ref in selectedItem.sample.references" :key="ref.quote" class="reference-quote">
@@ -431,3 +477,13 @@ async function pickedDataset(event) {
     </p>
   </div>
 </template>
+
+<style scoped>
+.sample-comparison { margin-block: 12px; }
+.sample-comparison details { border-bottom: 1px solid var(--line); padding-block: 10px; }
+.sample-comparison summary { cursor: pointer; color: var(--green-dark); }
+.sample-comparison p, .sample-comparison pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.75; }
+.sample-comparison pre { background: var(--mint); padding: 12px; border-radius: 8px; }
+.experiment-groups.six { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); }
+.experiment-options, .score-filters { flex-wrap: wrap; }
+</style>

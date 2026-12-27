@@ -100,3 +100,34 @@ export function segments(text, ranges) {
   if (cursor < text.length) parts.push({ text: text.slice(cursor), mark: false });
   return parts;
 }
+
+
+/** 把后端按码点存储的位置转换成浏览器索引，逐段核对版本和原文。 */
+export function sourceRanges(page, evidence) {
+  if (!evidence || page.version_id !== evidence.version_id || page.number < evidence.page_start || page.number > evidence.page_end)
+    return [];
+  if (!evidence.source_spans?.length) return highlightRanges(page.text, evidence.text);
+  const offsets = [0];
+  // 单个表情可能占两个 UTF-16 单元，禁止直接把后端偏移传给 slice。
+  for (const char of page.text) offsets.push(offsets.at(-1) + char.length);
+  const quote = Array.from(evidence.text);
+  const found = [];
+  for (const span of evidence.source_spans) {
+    if (span.page !== page.number) continue;
+    const start = offsets[span.page_start];
+    const end = offsets[span.page_end];
+    if (start == null || end == null || start >= end || span.chunk_start < 0 || span.chunk_end > quote.length) return [];
+    if (page.text.slice(start, end) !== quote.slice(span.chunk_start, span.chunk_end).join("")) return [];
+    found.push([start, end]);
+  }
+  return merge(found, page.text);
+}
+
+/** 按本轮原句取到片段元数据，禁止用同编号的其他版本替代。 */
+export function sentenceSource(turn, number) {
+  const ref = turn.answer_details?.sources?.[number];
+  if (!ref) return null;
+  const evidence = turn.evidence.find((item) => item.number === ref.evidence && item.version_id === ref.version_id);
+  if (!evidence || !ref.pages.length) return null;
+  return { ...evidence, text: ref.text, source_spans: ref.source_spans, page_start: ref.pages[0], page_end: ref.pages.at(-1), sentence: number };
+}

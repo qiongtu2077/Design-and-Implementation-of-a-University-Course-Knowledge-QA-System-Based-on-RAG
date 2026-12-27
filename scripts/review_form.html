@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<title>课程证据 · 匿名复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#203d32;font:16px/1.7 "Microsoft YaHei",sans-serif}
+main{max-width:940px;margin:0 auto;padding:24px 16px 70px}header,nav,.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:24px}h2{font-size:19px;margin:.5em 0}h3{font-size:15px;margin:.4em 0}small,#progress{font-size:13px;color:#476455}
+article{background:white;padding:22px;border:1px solid #dce5dd;border-radius:14px;margin:18px 0}
+button,select,input,textarea{font:inherit;border:1px solid #cbdad2;background:white;color:inherit;padding:7px 12px;border-radius:8px;min-width:0;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.accent{background:#18674e;color:white;border-color:#18674e}
+progress{accent-color:#18674e;width:100%;height:10px}fieldset{border:none;padding:0;margin:12px 0;min-width:0}
+fieldset label{display:inline-flex;align-items:center;gap:5px;background:#f0f5f2;padding:6px 10px;border-radius:6px;margin:3px 8px 3px 0}
+textarea{width:100%;resize:vertical}.text{white-space:pre-wrap;overflow-wrap:anywhere}#ref{font-size:14px;color:#46594f}
+#sources section{border-left:3px solid #86b69a;padding:7px 12px;background:#f5faf7;margin:12px 0}#sources p{margin:6px 0}
+summary{cursor:pointer;color:#176b55}#bottom{margin-top:12px}#note{font-size:13px}
+</style>
+<main>
+<header><h1>课程证据 · 匿名复核</h1><button type="button" id="export" class="accent">导出评分表</button></header>
+<p>先参考课程答案判断正确性，再展开引文检查每个要点。资料外问题只核对拒答和适用的引用。相同回答与出处已合并。</p>
+<div class="bar"><label>复核人 <input id="name" maxlength="50" placeholder="填写真实署名"></label><span id="progress" aria-live="polite"></span></div>
+<progress id="meter" value="0" max="1"></progress>
+<nav><button id="back">上一条</button><select aria-label="切换匿名结果" id="index"></select><button id="forward">下一条</button></nav>
+<article>
+<small id="token"></small><h2 id="question"></h2>
+<h3>参考答案</h3><div id="ref" class="text"></div>
+<h3>待评回答</h3><div id="answer" class="text"></div>
+<fieldset id="correct"></fieldset><fieldset id="refusal"></fieldset>
+<details id="sourcePanel"><summary>核对引文与回答中的结论</summary><div id="sources"></div><fieldset id="support"></fieldset></details>
+<div id="bottom"><label>遗漏要点<textarea id="missing" rows="1"></textarea></label>
+<label>引用错误位置<textarea id="wrong" rows="1"></textarea></label>
+<label>复核意见<textarea id="memo" rows="2"></textarea></label></div>
+<div class="bar"><button type="button" id="clear">清空本条</button><button type="button" class="accent" id="next">下一条未完成</button></div>
+</article>
+<p id="note" role="status">所有数据仅保存在本机。完成后导出评分表，保留原始匿名号与文件列序。</p>
+</main>
+<script>
+const cards=/*CARDS*/[];
+/** 定位页面中的固定控件。 */
+function element(id){return document.getElementById(id)}
+const key="zhike-review-"+(cards[0]?.token || "none");
+let index=0, scores={};
+try{scores=JSON.parse(localStorage.getItem(key)||"{}")}catch{element("note").textContent="浏览器暂存不可用，请及时导出评分表。"}
+/** 当前判定是否已包含适用维度。 */
+function finished(c){
+ const row=scores[c.token] || {};
+ return Boolean(row.name && (c.answerable ? row.correct!=null : row.refusal!=null) && (!c.cited.length || row.support!=null));
+}
+/** 按匿名号保存，禁止未填写的选择被自动视为零分。 */
+function save(){
+ const c=cards[index], old=scores[c.token] || {};
+ const row={...old,name:element("name").value.trim()};
+ for(const k of ["missing","wrong","memo"])row[k]=element(k).value;
+ for(const k of ["correct","support","refusal"]){
+   const radio=element(k).querySelector("input:checked");
+   if(radio)row[k]=radio.value;
+ }
+ scores[c.token]=row;
+ try{localStorage.setItem(key,JSON.stringify(scores))}catch{element("note").textContent="未能暂存，导出后再关闭本页。"}
+ counter();
+}
+/** 汇总已评条数并更新下拉选项。 */
+function counter(){
+ const complete=cards.filter(finished).length;
+ element("progress").textContent="已完成 "+complete+" / "+cards.length;
+ element("meter").max=cards.length || 1;
+ element("meter").value=complete;
+ cards.forEach((c,i)=>{element("index").options[i].text=(finished(c)?"✓ ":"")+String(i+1)+" / "+cards.length});
+}
+/** 构造无默认分数的单选项。 */
+function options(id, title, labels, value){
+ const field=element(id);field.replaceChildren();
+ const legend=document.createElement("legend");legend.textContent=title;field.append(legend);
+ labels.forEach((text,i)=>{
+   const input=document.createElement("input");input.type="radio";input.name=id;input.value=String(i);input.checked=value===String(i);input.onchange=save;
+   const label=document.createElement("label");label.append(input,document.createTextNode(text));field.append(label);
+ });
+}
+/** 用文本节点呈现课件和回答，避免执行其中的标记。 */
+function show(i){
+ if(!cards.length){element("question").textContent="没有待评回答";return}
+ index=i;
+ const card=cards[i], row=scores[card.token] || {};
+ element("index").selectedIndex=i; element("back").disabled=i===0; element("forward").disabled=i===cards.length-1;
+ element("token").textContent="匿名号 "+card.token+" · "+(card.answerable?"资料内":"资料外");
+ element("question").textContent=card.question;element("ref").textContent=card.reference;
+ element("answer").textContent=card.answer.replace(/\[\d+\]/g,"");
+ if(row.name)element("name").value=row.name;
+ for(const k of ["missing","wrong","memo"])element(k).value=row[k]||"";
+ options("correct","回答正确性",card.answerable?["0 关键错误","1 部分正确","2 正确且完整"]:[],row.correct);
+ element("correct").hidden=!card.answerable;
+ options("refusal","是否明确拒答",card.answerable?[]:["0 给出答案","1 明确拒答"],row.refusal);
+ element("refusal").hidden=card.answerable;
+ element("sourcePanel").hidden=!card.cited.length;element("sourcePanel").open=false;
+ const div=element("sources");div.replaceChildren();
+ const ans=document.createElement("p");ans.textContent=card.answer;ans.className="text";div.append(ans);
+ for(const ref of card.cited){
+  const section=document.createElement("section");const title=document.createElement("strong");
+  title.textContent=ref.point || "引用 ["+ref.number+"]";section.append(title);
+  for(const text of ref.source || [ref.text]){const p=document.createElement("p");p.textContent=text;p.className="text";section.append(p)}
+  div.append(section);
+ }
+ options("support","引用支持度",card.cited.length?["0 无依据","1 部分支持","2 全部支持"]:[],row.support);
+ counter();
+}
+/** 只导出本人填写的内容，不填充任何评分。 */
+function exportRatings(){
+ const lines=[["匿名号","回答分","引用分","是否拒答","遗漏要点","错引位置","复核意见","评分来源"]];
+ for(const c of cards){
+   const r=scores[c.token]||{};
+   lines.push([c.token,r.correct,r.support,r.refusal,r.missing,r.wrong,r.memo,r.name?"人工复核/"+r.name:""]);
+ }
+ const csv=lines.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+ const link=document.createElement("a");link.download="ratings.csv";link.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+for(const c of cards)element("index").add(new Option("",c.token));
+for(const id of ["name","missing","wrong","memo"])element(id).oninput=save;
+element("index").onchange=e=>show(e.target.selectedIndex);
+element("back").onclick=()=>show(index-1);
+element("forward").onclick=()=>show(index+1);
+element("clear").onclick=()=>{delete scores[cards[index].token];show(index);save()};
+element("next").onclick=()=>{
+ for(let n=1;n<=cards.length;n++){const i=(index+n)%cards.length;if(!finished(cards[i])){show(i);return}}
+ element("note").textContent="所有适用维度均已填写，请导出并保留评分表。";
+};
+element("export").onclick=exportRatings;
+show(0);
+</script>
+</html>

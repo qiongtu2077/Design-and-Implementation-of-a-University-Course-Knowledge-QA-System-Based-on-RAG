@@ -76,6 +76,14 @@ CREATE TABLE IF NOT EXISTS experiment_items (
  human_notes TEXT NOT NULL DEFAULT '', scored_by TEXT NOT NULL DEFAULT '', scored_at TEXT,
  UNIQUE(experiment_id,group_key,sample_id));
 CREATE INDEX IF NOT EXISTS idx_experiment_items ON experiment_items(experiment_id,group_key,seq);
+CREATE TABLE IF NOT EXISTS experiment_candidates (
+ experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+ sample_id TEXT NOT NULL, strategy TEXT NOT NULL, corpus_digest TEXT NOT NULL,
+ pool TEXT NOT NULL, PRIMARY KEY(experiment_id,sample_id,strategy,corpus_digest));
+CREATE TABLE IF NOT EXISTS experiment_score_history (
+ id INTEGER PRIMARY KEY, experiment_id TEXT NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
+ group_key TEXT NOT NULL, sample_id TEXT NOT NULL, before_json TEXT NOT NULL, after_json TEXT NOT NULL,
+ scorer TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS quizzes (
  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), course_id TEXT NOT NULL, class_id TEXT,
  topic TEXT NOT NULL, knowledge_points TEXT NOT NULL, question_types TEXT NOT NULL, question_count INTEGER NOT NULL,
@@ -96,18 +104,21 @@ CREATE INDEX IF NOT EXISTS idx_quiz_items_quiz ON quiz_items(quiz_id,seq);
 
 # 已有业务库平滑升级：只追加带默认值的新列，不删除、不重建任何历史数据表。
 COLUMNS = {
-    "questions": [("conversation_id", "TEXT"), ("turn_index", "INTEGER NOT NULL DEFAULT 1"), ("retrieval_query", "TEXT NOT NULL DEFAULT ''")],
+    "questions": [("conversation_id", "TEXT"), ("turn_index", "INTEGER NOT NULL DEFAULT 1"), ("retrieval_query", "TEXT NOT NULL DEFAULT ''"),
+                  ("answer_details", "TEXT NOT NULL DEFAULT '{}'")],
+    "chunks": [("source_spans", "TEXT NOT NULL DEFAULT '[]'")],
     "versions": [("progress_current", "INTEGER NOT NULL DEFAULT 0"), ("progress_total", "INTEGER NOT NULL DEFAULT 0"),
                  ("progress_stage", "TEXT NOT NULL DEFAULT ''"), ("warnings", "TEXT NOT NULL DEFAULT '[]'"), ("details", "TEXT NOT NULL DEFAULT '{}'")],
     "experiments": [("progress_current", "INTEGER NOT NULL DEFAULT 0"), ("progress_total", "INTEGER NOT NULL DEFAULT 0"), ("progress_stage", "TEXT NOT NULL DEFAULT ''")],
     "pages": [("ocr", "INTEGER NOT NULL DEFAULT 0")],
     # 逐题检索分阶段耗时（查询嵌入 / BM25 / 向量查询 / 融合 / 重排），旧实验为空对象；
     # 依据充分性门槛记录（度量、实际值、门槛、是否放行）与拒答来源（guard / insufficient / unverified），旧实验为空。
-    "experiment_items": [("timing", "TEXT NOT NULL DEFAULT '{}'"), ("guard", "TEXT NOT NULL DEFAULT '{}'"), ("refusal_reason", "TEXT NOT NULL DEFAULT ''")],
+    "experiment_items": [("timing", "TEXT NOT NULL DEFAULT '{}'"), ("guard", "TEXT NOT NULL DEFAULT '{}'"), ("refusal_reason", "TEXT NOT NULL DEFAULT ''"),
+                         ("trace", "TEXT NOT NULL DEFAULT '{}'")],
 }
 ITEM_FIELDS = ("rank", "retrieval_ms", "retrieved", "generated", "answer", "citations", "refused", "tokens", "generation_ms",
                "messages", "human_correctness", "human_citation_support", "direct_refused", "human_notes", "scored_by", "scored_at", "timing",
-               "guard", "refusal_reason")
+               "guard", "refusal_reason", "trace")
 
 
 def uid():
@@ -152,7 +163,8 @@ def insert_experiment_item(db, experiment_id, group_key, seq, row):
                   generation_ms=row.get("generation_ms", 0) or 0, messages=dumps(row.get("messages", [])),
                   human_correctness=row.get("human_correctness"), human_citation_support=row.get("human_citation_support"),
                   direct_refused=row.get("direct_refused"), human_notes=row.get("human_notes") or "", scored_by=row.get("scored_by") or "", scored_at=row.get("scored_at"),
-                  timing=dumps(row.get("timing") or {}), guard=dumps(row.get("guard") or {}), refusal_reason=row.get("refusal_reason") or "")
+                  timing=dumps(row.get("timing") or {}), guard=dumps(row.get("guard") or {}), refusal_reason=row.get("refusal_reason") or "",
+                  trace=dumps(row.get("trace") or {}))
     db.execute(f"""INSERT INTO experiment_items(id,experiment_id,group_key,seq,sample_id,sample,{",".join(ITEM_FIELDS)})
         VALUES(?,?,?,?,?,?,{",".join("?" * len(ITEM_FIELDS))})
         ON CONFLICT(experiment_id,group_key,sample_id) DO UPDATE SET {",".join(f"{name}=excluded.{name}" for name in ITEM_FIELDS)}""",

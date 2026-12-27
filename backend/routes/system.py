@@ -5,6 +5,7 @@ from ..auth import current_user, teacher
 from ..config import VERSION, save_model_settings, settings
 from ..parsing import find_soffice
 from ..schemas import ModelSettingsInput
+from ..study import capabilities
 from . import knowledge
 
 router = APIRouter(prefix="/api", tags=["系统"])
@@ -28,7 +29,8 @@ def status_payload(request, service):
     except httpx.HTTPError as exception:
         ready, names, chat_models, running, error = False, [], [], [], f"Ollama 服务不可用：{exception}"
     reranker = service.reranker
-    return dict(ready=ready, error=error, version=VERSION, installed=names, running=running, gpu_active=bool(running) and all(item["gpu_percent"] == 100 for item in running),
+    return dict(ready=ready, error=error, version=VERSION, installed=names, running=running, evidence_study=capabilities(),
+                gpu_active=bool(running) and all(item["gpu_percent"] == 100 for item in running),
                 chat_model=settings.chat_model, embedding_model=settings.embed_model, vector_database="Qdrant Local", business_database="SQLite",
                 chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap, context_budget=settings.context_budget, min_similarity=settings.min_similarity,
                 bm25_min_coverage=settings.bm25_min_coverage, history_turns=settings.history_turns, chat_models=chat_models, keep_alive=settings.keep_alive,

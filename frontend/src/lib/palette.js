@@ -10,6 +10,11 @@ export const GROUP_COLORS = {
   structure_bm25: "#1f9a7a",
   structure_hybrid: "#c99a1a",
   structure_hybrid_rerank: "#8b5fd0",
+  dedup: "#3a78c2",
+  complement: "#1f9a7a",
+  units: "#e0782f",
+  aspects: "#8b5fd0",
+  sentences: "#864c68",
   direct_baseline: "#d0577f",
 };
 

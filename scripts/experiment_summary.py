@@ -19,7 +19,8 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 RETRIEVAL_FIELDS = ("answerable_count", "hit_at_5", "mrr", "mean_retrieval_ms")
 ANSWER_FIELDS = ("scored_count", "correctness_rate", "correctness_full_rate", "citation_scored", "citation_support_rate", "citation_full_rate",
-                 "outside_refusal_rate", "answerable_refusal_rate", "mean_generation_ms", "mean_tokens")
+                 "outside_refusal_rate", "answerable_refusal_rate", "mean_generation_ms", "mean_tokens",
+                 "joint_full_count", "partial_count", "pending_count")
 
 
 def sha256(path):

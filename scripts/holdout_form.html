@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>独立题集 · 课程复核</title>
+<style>
+:root{font:16px/1.7 "Microsoft YaHei",sans-serif;background:#f5f7f3;color:#203d32}*{box-sizing:border-box}
+main{width:min(100%,900px);padding:18px;margin:auto}h1{font-size:24px}h2{font-size:17px;margin:7px 0}
+small,summary{color:#456358}article{margin:18px auto;padding:18px;background:white;border:1px solid #dae4de;border-radius:14px;overflow-wrap:anywhere}
+article:has(input:checked){border-color:#458f6c}input,button{padding:9px;border:1px solid #9bb8ab;border-radius:8px;font:inherit;max-width:100%}
+button{background:#18674e;color:white;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+label{display:block;margin-top:10px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+footer{border-top:1px solid #b1c7bb;margin-top:20px;padding:16px 0}footer p{font-size:14px}
+nav{position:sticky;top:0;padding:12px;background:#e4f2eb;display:flex;gap:12px;align-items:center;flex-wrap:wrap}progress{accent-color:#18674e;flex:1}
+</style>
+<main>
+<h1>独立验证题集 · 人工核对</h1>
+<p>请逐题检查问题、参考答案和原文。资料外问题需确认课件中确实缺少答案。若与已有题目考查同一事实，或原文有误，请先记下题号并修改原题集，重新校验后再签署。</p>
+<nav><span id="count"></span><progress id="progress"></progress><button id="next">下一道未核对</button></nav>
+<div id="questions"></div>
+<footer>
+<label>复核人 <input id="name" maxlength="50" placeholder="真实署名"></label>
+<label><input type="checkbox" id="agree"> 已核对全部候选题及出处，确认没有用于调参或与旧题重复。</label>
+<p id="notice">勾选后仅保留在当前浏览器。完成后导出 approval.json，放回本页所在目录。导出文件绑定本次题集摘要。</p>
+<button id="export" disabled>导出审定文件</button>
+</footer>
+</main>
+<script>
+const data=/*REVIEW*/{};
+const list=document.getElementById("questions"), confirmBox=document.getElementById("agree"), signed=document.getElementById("name");
+const storage="holdout-"+data.digest;
+const inputs=[];
+let previous=[];
+try{previous=JSON.parse(localStorage.getItem(storage)||"[]")}catch{previous=[]}
+/** 使用文本节点插入课程资料，避免执行外来标签。 */
+function add(parent,tag,text){
+ const element=document.createElement(tag);element.textContent=text;parent.appendChild(element);return element;
+}
+/** 只在全部核对且明确署名后允许导出。 */
+function refresh(){
+ const ids=inputs.filter(input=>input.checked).map(input=>input.value);
+ document.getElementById("count").textContent="已逐题核对 "+ids.length+" / "+inputs.length;
+ const bar=document.getElementById("progress");bar.max=inputs.length;bar.value=ids.length;
+ document.getElementById("export").disabled=!confirmBox.checked||ids.length!==inputs.length||signed.value.trim().length===0;
+ try{localStorage.setItem(storage,JSON.stringify(ids))}catch{document.getElementById("notice").textContent="此浏览器无法保存核对进度，请在当前页面完成。"}
+}
+for(const sample of data.questions){
+ const article=add(list,"article","");
+ add(article,"small",sample.id+" · "+sample.category);
+ add(article,"h2",sample.question);
+ add(article,"p",sample.reference_answer);
+ for(const ref of sample.references){
+   add(article,"div",ref.document_name+" 第 "+ref.page+" 页 · "+ref.quote);
+ }
+ const label=add(article,"label",""), input=add(label,"input","");
+ input.type="checkbox";input.value=sample.id;input.checked=previous.includes(sample.id);input.onchange=refresh;
+ label.append(" 已核对这一题");inputs.push(input);
+}
+signed.oninput=confirmBox.onchange=refresh;
+document.getElementById("next").onclick=()=>{const target=inputs.find(input=>!input.checked)||signed;target.scrollIntoView({block:"center"});target.focus({preventScroll:true})};
+document.getElementById("export").onclick=()=>{
+ const content=JSON.stringify({dataset:data.digest,reviewer:signed.value.trim(),confirmed:true,checked:inputs.map(input=>input.value)},null,2);
+ const a=document.createElement("a");a.download="approval.json";a.href=URL.createObjectURL(new Blob([content],{type:"application/json"}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+refresh();
+</script>
+</html>
